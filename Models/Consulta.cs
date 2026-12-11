@@ -11,7 +11,8 @@ public sealed record ConsultaRequest(
     double RaioKm = 30,
     Caixa? Caixa = null,
     decimal ValorDeclarado = 0,
-    decimal LimiteMelhorEnvioKg = 300);
+    decimal LimiteMelhorEnvioKg = 300,
+    string? Produto = "livros");
 
 // ---------- Saída ----------
 
@@ -58,4 +59,5 @@ public sealed record ConsultaResponse(
     double RaioKm,
     ResultadoTabela Tabela,
     ResultadoMelhorEnvio MelhorEnvio,
+    ResultadoCorreios Correios,
     MelhorOpcao? MelhorOpcao);

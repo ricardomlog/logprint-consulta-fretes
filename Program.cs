@@ -14,6 +14,7 @@ builder.Services.AddMemoryCache();
 builder.Services.AddSingleton<ConfiguracaoService>();
 builder.Services.AddSingleton(sp => sp.GetRequiredService<ConfiguracaoService>().MelhorEnvio);
 builder.Services.AddSingleton<TabelaFretesService>();
+builder.Services.AddSingleton<CorreiosImpressoService>();
 builder.Services.AddHttpClient<ViaCepClient>(c => c.Timeout = TimeSpan.FromSeconds(10));
 builder.Services.AddHttpClient<MelhorEnvioClient>(c => c.Timeout = TimeSpan.FromSeconds(20));
 builder.Services.AddScoped<ConsultaService>();
@@ -55,8 +56,9 @@ app.UseStaticFiles();
 
 // ---------------- Consulta ----------------
 
-app.MapGet("/api/health", (TabelaFretesService t) => Results.Ok(new
+app.MapGet("/api/health", (TabelaFretesService t, CorreiosImpressoService cor) => Results.Ok(new
 {
+    correios = new { nome = cor.Tabela.Nome, vigencia = cor.Tabela.Vigencia, produtos = cor.Tabela.Produtos },
     ok = true,
     senhaObrigatoria = cfg.SenhaConsultaDefinida,
     melhorEnvio = new { ambiente = cfg.MelhorEnvio.Ambiente, tokenConfigurado = cfg.MelhorEnvio.Configurado, cepOrigem = cfg.MelhorEnvio.CepOrigem },
@@ -153,6 +155,17 @@ app.MapPost("/api/admin/testar", async (HttpContext c, MelhorEnvioClient me, Can
     {
         return Results.Ok(new { ok = false, erro = $"Sem resposta do Melhor Envio: {e.Message}", servicos = Array.Empty<object>() });
     }
+});
+
+app.MapGet("/api/admin/correios", (HttpContext c, CorreiosImpressoService cor) =>
+    cfg.SessaoValida(Sessao(c), Admin) ? Results.Ok(new { tabela = cor.Tabela, editada = cor.Editada })
+        : Results.Json(new { erro = "Sessão expirada." }, statusCode: 401));
+
+app.MapPut("/api/admin/correios", (HttpContext c, TabelaCorreios t, CorreiosImpressoService cor) =>
+{
+    if (!cfg.SessaoValida(Sessao(c), Admin)) return Results.Json(new { erro = "Sessão expirada." }, statusCode: 401);
+    var erros = cor.Salvar(t);
+    return erros.Count > 0 ? Results.BadRequest(new { erro = string.Join(" ", erros) }) : Results.Ok(new { tabela = cor.Tabela, editada = cor.Editada });
 });
 
 app.Run();

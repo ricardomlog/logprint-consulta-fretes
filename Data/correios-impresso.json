@@ -1,0 +1,221 @@
+{
+ "nome": "Correios · Impresso (Pacote Platinum)",
+ "vigencia": "2026-04-12",
+ "pesoMaxObjetoKg": 10,
+ "produtos": [
+  {
+   "id": "livros",
+   "nome": "Livros"
+  },
+  {
+   "id": "didaticos",
+   "nome": "Apostilas e materiais didáticos"
+  },
+  {
+   "id": "revistas",
+   "nome": "Revistas e jornais"
+  },
+  {
+   "id": "catalogos",
+   "nome": "Catálogos"
+  },
+  {
+   "id": "guias",
+   "nome": "Guias e fascículos"
+  },
+  {
+   "id": "formularios",
+   "nome": "Formulários não preenchidos"
+  },
+  {
+   "id": "prospectos",
+   "nome": "Prospectos e materiais informativos ou promocionais"
+  },
+  {
+   "id": "outro",
+   "nome": "Outro produto (não é impresso)"
+  }
+ ],
+ "modalidades": [
+  {
+   "id": "impresso-nacional",
+   "nome": "Impresso Nacional",
+   "codigo": "MFD/Estampa 2013-3 · Chancela 2011-7",
+   "comRegistro": false,
+   "produtosAceitos": [
+    "livros",
+    "didaticos",
+    "revistas",
+    "catalogos",
+    "guias",
+    "formularios",
+    "prospectos"
+   ],
+   "adicionalPorKg": 6.21,
+   "observacoes": {}
+  },
+  {
+   "id": "registro-modico",
+   "nome": "Impresso Registro Módico (a faturar)",
+   "codigo": "2019-2",
+   "comRegistro": true,
+   "produtosAceitos": [
+    "livros",
+    "didaticos"
+   ],
+   "adicionalPorKg": null,
+   "observacoes": {
+    "didaticos": "Material didático só vale no Registro Módico quando postado por escola de ensino por correspondência e destinado aos seus alunos."
+   }
+  }
+ ],
+ "faixas": [
+  {
+   "ateGramas": 20,
+   "precos": [
+    1.68,
+    7.58
+   ]
+  },
+  {
+   "ateGramas": 50,
+   "precos": [
+    2.47,
+    8.37
+   ]
+  },
+  {
+   "ateGramas": 100,
+   "precos": [
+    3.2,
+    9.1
+   ]
+  },
+  {
+   "ateGramas": 150,
+   "precos": [
+    3.89,
+    9.79
+   ]
+  },
+  {
+   "ateGramas": 200,
+   "precos": [
+    4.68,
+    10.58
+   ]
+  },
+  {
+   "ateGramas": 250,
+   "precos": [
+    5.31,
+    11.21
+   ]
+  },
+  {
+   "ateGramas": 300,
+   "precos": [
+    6.1,
+    12.0
+   ]
+  },
+  {
+   "ateGramas": 350,
+   "precos": [
+    6.78,
+    12.68
+   ]
+  },
+  {
+   "ateGramas": 400,
+   "precos": [
+    7.57,
+    13.47
+   ]
+  },
+  {
+   "ateGramas": 450,
+   "precos": [
+    8.31,
+    14.21
+   ]
+  },
+  {
+   "ateGramas": 500,
+   "precos": [
+    9.09,
+    14.99
+   ]
+  },
+  {
+   "ateGramas": 550,
+   "precos": [
+    9.62,
+    15.52
+   ]
+  },
+  {
+   "ateGramas": 600,
+   "precos": [
+    10.35,
+    16.25
+   ]
+  },
+  {
+   "ateGramas": 650,
+   "precos": [
+    10.98,
+    16.88
+   ]
+  },
+  {
+   "ateGramas": 700,
+   "precos": [
+    11.51,
+    17.41
+   ]
+  },
+  {
+   "ateGramas": 750,
+   "precos": [
+    12.14,
+    18.04
+   ]
+  },
+  {
+   "ateGramas": 800,
+   "precos": [
+    12.78,
+    18.68
+   ]
+  },
+  {
+   "ateGramas": 850,
+   "precos": [
+    13.45,
+    19.35
+   ]
+  },
+  {
+   "ateGramas": 900,
+   "precos": [
+    14.24,
+    20.14
+   ]
+  },
+  {
+   "ateGramas": 950,
+   "precos": [
+    14.82,
+    20.72
+   ]
+  },
+  {
+   "ateGramas": 1000,
+   "precos": [
+    15.4,
+    21.3
+   ]
+  }
+ ]
+}

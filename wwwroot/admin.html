@@ -58,6 +58,13 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--green);outline-
 .res li{display:flex;justify-content:space-between;gap:12px;padding:8px 12px;border-radius:8px;background:var(--mist);font-size:15px}
 .res li.x{background:var(--redbg);color:var(--red)}
 code{background:var(--mist);padding:1px 6px;border-radius:6px;font-size:14px}
+.tb{width:100%;border-collapse:collapse;margin-top:12px;font-size:15px}
+.tb th{text-align:left;font-size:13px;color:var(--mute);padding:6px 8px;border-bottom:2px solid var(--line);vertical-align:bottom}
+.tb td{padding:4px 8px;border-bottom:1px solid var(--line)}
+.tb td input{height:38px;width:100%;max-width:130px;border:1.5px solid var(--line);border-radius:8px;padding:0 10px;font-size:15px;background:var(--card);color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+.tb tr.ad td{background:var(--mist);font-weight:600}
+.scroll{overflow-x:auto}
+input[type=date],input.num{height:46px;border:1.5px solid var(--line);border-radius:10px;padding:0 12px;font-size:16px;background:var(--card);color:var(--ink);width:100%}
 </style>
 <main class="wrap">
 
@@ -108,6 +115,21 @@ code{background:var(--mist);padding:1px 6px;border-radius:6px;font-size:14px}
     <div class="btns"><button class="btn" type="submit">Salvar Melhor Envio</button><button class="btn sec" type="button" id="b-test">Testar conexão</button></div>
     <p class="msg" id="m-me" aria-live="polite"></p>
     <ul class="res" id="r-test"></ul>
+   </form>
+  </section>
+
+  <section class="card">
+   <h2>Correios · contrato de impressos</h2>
+   <p class="sub" id="co-status"></p>
+   <form id="f-co">
+    <div class="row">
+     <div><label for="co-vig">Vigência da tabela</label><input id="co-vig" type="date"></div>
+     <div><label for="co-max">Peso máximo por objeto (kg)</label><input id="co-max" class="num" type="text" inputmode="decimal"></div>
+    </div>
+    <div class="scroll"><table class="tb" id="co-tb"></table></div>
+    <p class="hint">Preços em R$ por objeto. Use vírgula ou ponto. Campo vazio = preço não cadastrado (a opção mostra o aviso em vez de calcular).</p>
+    <div class="btns"><button class="btn" type="submit">Salvar tabela dos Correios</button></div>
+    <p class="msg" id="m-co" aria-live="polite"></p>
    </form>
   </section>
 
@@ -175,7 +197,29 @@ function render(c){
  $('c-status').innerHTML=c.senhaConsultaDefinida?'<span class="st ok">Consulta protegida por senha</span>':'<span class="st no">Consulta aberta: qualquer pessoa com o link vê os preços</span>';
  $('c-rm').checked=false;
 }
-async function carregar(){const c=await api('/api/admin/config');mostrar('cfg');render(c)}
+async function carregar(){const c=await api('/api/admin/config');mostrar('cfg');render(c);await carregarCorreios()}
+let COR=null;
+const fmtN=v=>v==null?'':Number(v).toFixed(2).replace('.',',');
+const lerN=t=>{t=String(t).trim();if(t==='')return null;if(t.includes(','))t=t.replace(/\./g,'').replace(',','.');const n=Number(t);return Number.isFinite(n)?n:NaN};
+function renderCorreios(r){
+ COR=r.tabela;const t=COR;
+ $('co-status').innerHTML=`${esc(t.nome)} · <span class="st ${r.editada?'wa':'ok'}">${r.editada?'Tabela editada no painel':'Tabela original'}</span>`+
+  t.modalidades.filter(m=>m.adicionalPorKg==null).map(m=>`<span class="st no">${esc(m.nome)}: falta o kg adicional</span>`).join('');
+ $('co-vig').value=t.vigencia;$('co-max').value=String(t.pesoMaxObjetoKg).replace('.',',');
+ let ant=0;
+ $('co-tb').innerHTML=`<thead><tr><th>Peso do objeto</th>${t.modalidades.map(m=>`<th>${esc(m.nome)}<br><span style="font-weight:400">${esc(m.codigo)}</span></th>`).join('')}</tr></thead><tbody>${
+  t.faixas.map((f,i)=>{const lbl=i===0?`Até ${f.ateGramas} g`:`Mais de ${ant} até ${f.ateGramas} g`;ant=f.ateGramas;
+   return `<tr><td>${lbl}</td>${f.precos.map((p,j)=>`<td><input data-f="${i}" data-m="${j}" inputmode="decimal" aria-label="${esc(lbl)} · ${esc(t.modalidades[j].nome)}" value="${fmtN(p)}"></td>`).join('')}</tr>`}).join('')}
+  <tr class="ad"><td>kg ou fração adicional (acima de ${ant/1000} kg)</td>${t.modalidades.map((m,j)=>`<td><input data-ad="${j}" inputmode="decimal" aria-label="kg adicional · ${esc(m.nome)}" value="${fmtN(m.adicionalPorKg)}"></td>`).join('')}</tr></tbody>`;
+}
+async function carregarCorreios(){try{renderCorreios(await api('/api/admin/correios'))}catch(err){if(err.message!=='401')setMsg('m-co',err.message,'e')}}
+$('f-co').addEventListener('submit',e=>{e.preventDefault();const b=e.submitter;
+ const t=JSON.parse(JSON.stringify(COR));let ruim=false;
+ for(const inp of $('co-tb').querySelectorAll('input')){const v=lerN(inp.value);if(Number.isNaN(v)){ruim=true;inp.focus();break}
+  if(inp.dataset.ad!=null)t.modalidades[+inp.dataset.ad].adicionalPorKg=v;else t.faixas[+inp.dataset.f].precos[+inp.dataset.m]=v}
+ if(ruim)return setMsg('m-co','Há um valor que não é número.','e');
+ t.vigencia=$('co-vig').value;t.pesoMaxObjetoKg=lerN($('co-max').value);
+ ocupado(b,async()=>{try{renderCorreios(await api('/api/admin/correios',{method:'PUT',body:JSON.stringify(t)}));setMsg('m-co','Tabela dos Correios salva.','s')}catch(err){if(err.message!=='401')setMsg('m-co',err.message,'e')}})});
 
 $('f-setup').addEventListener('submit',e=>{e.preventDefault();const b=e.submitter;
  if($('s-p1').value!==$('s-p2').value)return setMsg('m-setup','As senhas não conferem.','e');

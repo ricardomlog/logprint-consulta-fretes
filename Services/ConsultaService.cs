@@ -6,7 +6,8 @@ public sealed class ConsultaInvalidaException(string msg) : Exception(msg);
 
 /// <summary>Junta a tabela de parceiros e o Melhor Envio numa única resposta.</summary>
 public sealed class ConsultaService(
-    TabelaFretesService tabela, ViaCepClient viaCep, MelhorEnvioClient melhorEnvio, MelhorEnvioOptions meOpt)
+    TabelaFretesService tabela, ViaCepClient viaCep, MelhorEnvioClient melhorEnvio, MelhorEnvioOptions meOpt,
+    CorreiosImpressoService correios)
 {
     public async Task<ConsultaResponse> ConsultarAsync(ConsultaRequest req, CancellationToken ct)
     {
@@ -38,7 +39,10 @@ public sealed class ConsultaService(
         var caixa = req.Caixa ?? new Caixa();
         var me = await CotarMelhorEnvioAsync(cep, req, caixa, ct);
 
-        return new ConsultaResponse(destino, req.PesoKg, raio, tab, me, Comparar(tab, me));
+        // 4. Correios · contrato de impressos (só livros, apostilas e afins).
+        var cor = correios.Calcular(req.PesoKg, req.Produto, caixa.PesoMaxKg, req.LimiteMelhorEnvioKg);
+
+        return new ConsultaResponse(destino, req.PesoKg, raio, tab, me, cor, Comparar(tab, me, cor));
     }
 
     private async Task<ResultadoMelhorEnvio> CotarMelhorEnvioAsync(string? cep, ConsultaRequest req, Caixa caixa, CancellationToken ct)
@@ -56,7 +60,7 @@ public sealed class ConsultaService(
         return new(erro is null, erro, amb, vol, servicos);
     }
 
-    private static MelhorOpcao? Comparar(ResultadoTabela tab, ResultadoMelhorEnvio me)
+    private static MelhorOpcao? Comparar(ResultadoTabela tab, ResultadoMelhorEnvio me, ResultadoCorreios cor)
     {
         var candidatos = new List<MelhorOpcao>();
 
@@ -76,6 +80,12 @@ public sealed class ConsultaService(
                 $"{s.Transportadora} {s.Servico}".Trim(), s.Preco!.Value,
                 s.PrazoDias is null ? null : $"Prazo de {s.PrazoDias} dia(s) úteis"));
 
-        return candidatos.OrderBy(c => c.Preco).FirstOrDefault();
+        var c = cor.Opcoes.Where(o => o.Total is not null && o.Erro is null).OrderBy(o => o.Total).FirstOrDefault();
+        if (c is not null)
+            candidatos.Add(new MelhorOpcao("correios", $"Correios {c.Nome}", c.Total!.Value,
+                $"{cor.Objetos} objeto(s) de {cor.PesoPorObjetoKg:0.###} kg" + (c.ComRegistro ? " · com registro" : " · sem registro")
+                + (c.Observacao is null ? "" : " · " + c.Observacao)));
+
+        return candidatos.OrderBy(x => x.Preco).FirstOrDefault();
     }
 }

@@ -28,8 +28,9 @@ button,input{font:inherit}
 .chips-st{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
 .st{font-size:13px;font-weight:600;padding:4px 10px;border-radius:99px;background:#04150c;color:#d9ffe9}
 .st.off{background:#fff3;color:#04150c;border:1px solid #04150c}
-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1fr) minmax(0,.7fr) auto;gap:12px;align-items:end}
-@media(max-width:860px){form{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.f-city,.f-go,.f-cfg{grid-column:1/-1}}
+form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.8fr) minmax(0,1.5fr) minmax(0,.9fr) minmax(0,.7fr) auto;gap:12px;align-items:end}
+.top select{width:100%;height:48px;border:2px solid #04150c;border-radius:10px;padding:0 10px;font-size:16px;background:#fff;color:#0b0b10}
+@media(max-width:960px){form{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.f-city,.f-go,.f-cfg,.f-prod{grid-column:1/-1}}
 label{display:block;font-size:13px;font-weight:600;margin-bottom:4px;color:#04150c}
 .field{position:relative}
 .top input{width:100%;height:48px;border:2px solid #04150c;border-radius:10px;padding:0 14px;font-size:16px;background:#fff;color:#0b0b10}
@@ -50,7 +51,7 @@ input:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid
 <header class="top">
  <div class="wrap">
   <h1>Consulta de fretes</h1>
-  <p>Informe o CEP ou a cidade e o peso. A busca compara as cotações dos parceiros (raio de 30 km) com as encomendas do Melhor Envio.</p>
+  <p>Informe o CEP ou a cidade, o tipo de produto e o peso. A busca compara a tabela dos parceiros (raio de 30 km), o Melhor Envio e o contrato de impressos dos Correios.</p>
   <div class="chips-st" id="status"></div>
   <form id="f" autocomplete="off">
    <div><label for="cep">CEP de destino</label><input id="cep" inputmode="numeric" maxlength="9" placeholder="00000-000"></div>
@@ -59,19 +60,20 @@ input:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid
     <input id="city" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sug" placeholder="Preenchida pelo CEP, ou digite">
     <ul id="sug" role="listbox"></ul>
    </div>
+   <div class="f-prod"><label for="prod">Tipo de produto</label><select id="prod"></select></div>
    <div><label for="peso">Peso (kg)</label><input id="peso" type="number" inputmode="decimal" min="0.1" step="any" placeholder="Ex.: 120"></div>
    <div><label for="raio">Raio (km)</label><input id="raio" type="number" inputmode="numeric" min="1" max="300" step="1" value="30"></div>
    <div class="f-go"><button class="go" type="submit" id="go">Buscar frete</button></div>
-   <details class="f-cfg"><summary>Caixa padrão e opções do Melhor Envio</summary>
+   <details class="f-cfg"><summary>Caixa padrão e opções de encomenda</summary>
     <div class="cfg">
      <div><label for="cx-c">Comprimento (cm)</label><input id="cx-c" type="number" value="40" min="1"></div>
      <div><label for="cx-l">Largura (cm)</label><input id="cx-l" type="number" value="30" min="1"></div>
      <div><label for="cx-a">Altura (cm)</label><input id="cx-a" type="number" value="30" min="1"></div>
      <div><label for="cx-p">Peso máx. por caixa (kg)</label><input id="cx-p" type="number" value="20" min="0.1" step="any"></div>
      <div><label for="vd">Valor declarado (R$)</label><input id="vd" type="number" value="0" min="0" step="any"></div>
-     <div><label for="lim">Cotar no Melhor Envio até (kg)</label><input id="lim" type="number" value="300" min="1"></div>
+     <div><label for="lim">Cotar encomendas até (kg)</label><input id="lim" type="number" value="300" min="1"></div>
     </div>
-    <p class="hint">O peso total é dividido em caixas iguais dessa medida. Valores padrão de exemplo: ajuste para a caixa de livros que vocês usam.</p>
+    <p class="hint">O peso total é dividido em caixas iguais dessa medida (no contrato dos Correios, no máximo 10 kg por objeto). Valores padrão de exemplo: ajuste para a caixa de livros que vocês usam.</p>
    </details>
   </form>
   <p id="msg" aria-live="polite">Carregando…</p>
@@ -152,6 +154,7 @@ tbody tr:hover,tbody tr.sel{background:var(--mist)}
 .tag{font-size:12px;font-weight:600;color:var(--gdeep);margin-left:6px;white-space:nowrap}
 </style>
 <section class="wrap me" id="me" hidden></section>
+<section class="wrap me" id="cor" hidden></section>
 <section class="wrap opts" id="opts" hidden></section>
 
 <style>
@@ -169,7 +172,8 @@ tbody tr:hover,tbody tr.sel{background:var(--mist)}
    <li><b>Destino</b>O CEP é convertido em cidade e código IBGE pelo ViaCEP. Sem CEP, vale a cidade escolhida na lista.</li>
    <li><b>Tabela de parceiros</b>Menor faixa de veículo que comporta o peso. Cidade exata; senão cidades cotadas no raio, em linha reta; senão pedido de cotação.</li>
    <li><b>Melhor Envio</b>Com CEP e peso até o limite, divide o peso nas caixas padrão e cota online (Correios, Jadlog e outras).</li>
-   <li><b>Melhor opção</b>O menor preço entre a tabela e o Melhor Envio. Referências de cidades vizinhas aparecem marcadas.</li>
+   <li><b>Correios · impressos</b>Contrato para livros, apostilas e afins: preço por objeto até 10 kg, pela faixa de peso. Outros produtos não entram.</li>
+   <li><b>Melhor opção</b>O menor preço entre as três fontes. Referências de cidades vizinhas aparecem marcadas.</li>
   </ol>
   <p class="foot"><span id="foot"></span> <a href="/admin.html" style="color:inherit">Área administrativa</a></p>
  </div>
@@ -197,6 +201,7 @@ const msg=$('msg');
 
 function renderStatus(){
  const me=HEALTH.melhorEnvio;
+ $('prod').innerHTML=HEALTH.correios.produtos.map(p=>`<option value="${esc(p.id)}">${esc(p.nome)}</option>`).join('');
  $('status').innerHTML=`<span class="st">Tabela: ${HEALTH.baseFretes.cotacoes} cotações · ${HEALTH.baseFretes.cidades} cidades</span>`+
   (me.tokenConfigurado?`<span class="st">Melhor Envio: ${esc(me.ambiente)}</span>`:`<span class="st off">Melhor Envio: token não configurado</span>`);
  $('foot').textContent=`Transportadoras da tabela: ${HEALTH.baseFretes.transportadoras.join(', ')}. Base atualizada em ${HEALTH.baseFretes.atualizadoEm.split('-').reverse().join('/')}. Origem: Log&Print Vinhedo, CEP ${me.cepOrigem.replace(/(\d{5})(\d{3})/,'$1-$2')}.`;
@@ -254,11 +259,11 @@ function gather(){
  const n=id=>+$(id).value;
  return {cep:cepEl.value.replace(/\D/g,'')||null,pesoKg:n('peso'),raioKm:n('raio')||30,
   caixa:{comprimentoCm:n('cx-c'),larguraCm:n('cx-l'),alturaCm:n('cx-a'),pesoMaxKg:n('cx-p')},
-  valorDeclarado:n('vd')||0,limiteMelhorEnvioKg:n('lim')||300};
+  valorDeclarado:n('vd')||0,limiteMelhorEnvioKg:n('lim')||300,produto:$('prod').value||null};
 }
 function restore(s){if(s.cep){cepEl.value=s.cep.replace(/(\d{5})(\d{3})/,'$1-$2')}if(s.ibge)choose(s.ibge);$('peso').value=s.pesoKg??'';$('raio').value=s.raioKm??30;
  if(s.caixa){$('cx-c').value=s.caixa.comprimentoCm;$('cx-l').value=s.caixa.larguraCm;$('cx-a').value=s.caixa.alturaCm;$('cx-p').value=s.caixa.pesoMaxKg}
- if(s.valorDeclarado!=null)$('vd').value=s.valorDeclarado;if(s.limiteMelhorEnvioKg)$('lim').value=s.limiteMelhorEnvioKg}
+ if(s.produto)$('prod').value=s.produto;if(s.valorDeclarado!=null)$('vd').value=s.valorDeclarado;if(s.limiteMelhorEnvioKg)$('lim').value=s.limiteMelhorEnvioKg}
 $('f').addEventListener('submit',e=>{e.preventDefault();submit()});
 async function submit(){
  const q=gather();
@@ -284,7 +289,7 @@ function banner(s){
  return `<div class="banner b-cotar"><h2>Tabela de parceiros: sem referência para ${esc(t)}</h2><p>Nenhuma cidade cotada para ${kg(s.pesoKg)} kg num raio de ${s.raioKm} km.${T.cidadeNaBase?' '+esc(t)+' só tem cotação até '+kg(T.capacidadeMaxCidadeKg)+' kg.':''}${T.cotadaMaisProxima?' A cidade cotada mais próxima é '+esc(T.cotadaMaisProxima.cidade)+', a '+T.cotadaMaisProxima.distanciaKm.toFixed(0)+' km.':''}</p></div>`;
 }
 function best(s){const b=s.melhorOpcao;if(!b)return '';
- return `<div class="best"><span class="lbl">Melhor opção encontrada · ${b.fonte==='tabela'?'tabela de parceiros':'Melhor Envio'}</span><span class="num">${brl(b.preco)}</span><b>${esc(b.descricao)}</b>${b.observacao?`<span class="o">${esc(b.observacao)}</span>`:''}</div>`}
+ return `<div class="best"><span class="lbl">Melhor opção encontrada · ${{tabela:'tabela de parceiros',melhorEnvio:'Melhor Envio',correios:'Correios (contrato de impressos)'}[b.fonte]||esc(b.fonte)}</span><span class="num">${brl(b.preco)}</span><b>${esc(b.descricao)}</b>${b.observacao?`<span class="o">${esc(b.observacao)}</span>`:''}</div>`}
 function copyBox(s){return `<div class="copybox"><pre id="req">${esc(s.tabela.textoPedidoCotacao)}</pre><button class="btn" type="button" id="cp">Copiar pedido de cotação</button></div>`}
 function detail(s,o){
  const r=o.cotacao,ps=r.precos.filter(v=>v!=null),mx=Math.max(...ps),mn=Math.min(...ps),two=ps.length>1;
@@ -328,11 +333,20 @@ function meSection(s){
   `<ul class="svc">${ok.map((x,i)=>`<li class="${i===0?'top1':''}"><span><span class="n">${esc(x.transportadora)}</span> <span class="s">${esc(x.servico)}</span></span><span class="pz">${x.prazoDias!=null?x.prazoDias+' dia(s) úteis':''}</span><span class="pr">${brl(x.preco)}</span></li>`).join('')}
   ${bad.map(x=>`<li class="err"><span><span class="n">${esc(x.transportadora)}</span> <span class="s">${esc(x.servico)} — ${esc(x.erro||'sem preço')}</span></span></li>`).join('')}</ul>`;
 }
+function corSection(s){
+ const C=s.correios,vig=C.vigencia.split('-').reverse().join('/');
+ const head=`<div class="me-head"><h3>Correios · contrato de impressos</h3><span class="amb">vigência ${esc(vig)}</span></div>`;
+ if(!C.aplicavel)return head+`<p class="skip">${esc(C.motivo)}</p>`;
+ return head+`<p class="meta" style="margin-top:0">${esc(C.produto)} · ${C.objetos} objeto(s) de ${kg(C.pesoPorObjetoKg)} kg</p><ul class="svc">${
+  C.opcoes.map((o,i)=>o.total==null?`<li class="err"><span><span class="n">${esc(o.nome)}</span> <span class="s">— ${esc(o.erro||'sem preço')}</span></span></li>`
+  :`<li class="${i===0?'top1':''}"><span><span class="n">${esc(o.nome)}</span> <span class="s">${o.comRegistro?'com registro':'sem registro'} · ${brl(o.precoPorObjeto)} por objeto${o.observacao?' · '+esc(o.observacao):''}</span></span><span class="pz">${esc(o.codigo)}</span><span class="pr">${brl(o.total)}</span></li>`).join('')}</ul>`;
+}
 function render(){
  const s=cur,T=s.tabela,o=T.opcoes.find(x=>x.ibge===selIbge);
  const left=o?detail(s,o):`<article class="card"><p class="eyebrow">Tabela de parceiros · pedido de cotação</p><h3 class="city">${esc(s.destino.nome+'/'+s.destino.uf)} · ${kg(s.pesoKg)} kg</h3><p class="meta">Destino a cerca de ${s.destino.distanciaVinhedoKm.toFixed(0)} km de Vinhedo em linha reta.</p>${copyBox(s)}</article>`;
  $('res').innerHTML=best(s)+banner(s)+`<div class="grid">${left}${radar(s)}</div>`;
  const me=$('me');me.hidden=false;me.innerHTML=meSection(s);
+ const co=$('cor');co.hidden=false;co.innerHTML=corSection(s);
  const op=$('opts');
  if(T.opcoes.length>1||(T.opcoes.length===1&&T.status!=='exata')){op.hidden=false;
   op.innerHTML=`<h3>Tabela de parceiros · opções no raio de ${s.raioKm} km</h3><table class="stack"><thead><tr><th>Cidade</th><th class="r">Distância</th><th>Veículo</th><th class="r">Melhor preço</th><th>Transportadora</th><th>Cotações</th></tr></thead><tbody>${

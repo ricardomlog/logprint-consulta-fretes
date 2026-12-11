@@ -1,10 +1,14 @@
 # Consulta de fretes — Log&Print
 
-ASP.NET Core (.NET 10, Minimal API), sem pacotes NuGet externos. Junta duas fontes:
+ASP.NET Core (.NET 10, Minimal API), sem pacotes NuGet externos. Junta três fontes:
 
 1. **Tabela de parceiros** (`Data/fretes.json`): cotações de lotação por cidade × faixa de veículo.
    Cidade exata → cidades cotadas no raio (linha reta, padrão 30 km) → pedido de cotação.
 2. **Melhor Envio** (API): encomendas (Correios, Jadlog etc.) para pesos menores, a partir do CEP.
+3. **Correios · contrato de impressos** (`Data/correios-impresso.json`): Impresso Nacional e Registro Módico,
+   preço por objeto (faixas até 1 kg + kg adicional até 10 kg). Só para livros, apostilas e afins; o Registro
+   Módico aceita apenas livros e material didático. A tabela é editável no painel (vigência, preços, kg adicional)
+   e a versão editada fica em `DATA_DIR/correios-impresso.json`.
 
 ## Estrutura
 
@@ -16,6 +20,8 @@ Services/TabelaFretesService.cs motor da tabela (raio, faixa, escolha)
 Services/MelhorEnvioClient.cs   POST /api/v2/me/shipment/calculate + cache de 30 min
 Services/ViaCepClient.cs        CEP → cidade, UF, código IBGE
 Services/ConsultaService.cs     orquestra tudo e escolhe a melhor opção
+Services/CorreiosImpressoService.cs  contrato de impressos dos Correios
+Services/ConfiguracaoService.cs painel: config.json, senhas (hash) e sessões
 Services/Geo.cs                 Haversine e dados da origem (Vinhedo)
 Data/municipios.json            5.571 municípios IBGE com lat/lon
 Data/fretes.json                base da tabela de parceiros
@@ -67,11 +73,12 @@ POST /api/frete/consultar
   "raioKm": 30,
   "caixa": { "comprimentoCm": 40, "larguraCm": 30, "alturaCm": 30, "pesoMaxKg": 20 },
   "valorDeclarado": 1500,
-  "limiteMelhorEnvioKg": 300
+  "limiteMelhorEnvioKg": 300,
+  "produto": "livros"            // livros | didaticos | revistas | catalogos | guias | formularios | prospectos | outro
 }
 ```
 
-A resposta traz `destino`, `tabela` (status `exata` | `proxima` | `cotar` | `acima`, opções no raio, texto do pedido de cotação), `melhorEnvio` (serviços com preço, prazo ou erro) e `melhorOpcao`.
+A resposta traz `destino`, `tabela` (status `exata` | `proxima` | `cotar` | `acima`, opções no raio, texto do pedido de cotação), `melhorEnvio` (serviços com preço, prazo ou erro), `correios` (modalidades com preço por objeto e total) e `melhorOpcao`.
 
 Regras do Melhor Envio: só é consultado com CEP e peso até `limiteMelhorEnvioKg`. O peso é dividido em caixas iguais (`ceil(peso / pesoMaxKg)`) e enviado como `products` com `quantity`. O preço usado é `custom_price` (com os descontos da conta), senão `price`.
 
