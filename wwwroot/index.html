@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Consulta de fretes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#07130d);--ink:light-dark(#0b0b10,#e6f2eb);--mute:light-dark(#56615b,#9fb5a9);--mist:light-dark(#eafaf2,#0d2419);--line:light-dark(#d9e5de,#1e3b2d);--green:#00a862;--gdeep:light-dark(#00804b,#3fd18f);--amber:light-dark(#a86a00,#f2b54a);--ambg:light-dark(#fff4dc,#2a200b);--red:light-dark(#b42318,#ff8a80);--redbg:light-dark(#fdecea,#2b1210);--card:light-dark(#fff,#0a1a12);--blue:light-dark(#1d4ed8,#8ab4ff)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Space Grotesk",Inter,sans-serif;font-weight:500}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:20px}
+button,input{font:inherit}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0!important;padding:3px 0!important;padding-inline-start:8em!important;text-align:start!important}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.top{background:var(--green);color:#04150c;padding:26px 0 28px}
+.top h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 6px;color:#04150c}
+.top p{margin:0 0 14px;max-width:70ch;color:#06301b}
+.chips-st{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.st{font-size:13px;font-weight:600;padding:4px 10px;border-radius:99px;background:#04150c;color:#d9ffe9}
+.st.off{background:#fff3;color:#04150c;border:1px solid #04150c}
+form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1fr) minmax(0,.7fr) auto;gap:12px;align-items:end}
+@media(max-width:860px){form{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.f-city,.f-go,.f-cfg{grid-column:1/-1}}
+label{display:block;font-size:13px;font-weight:600;margin-bottom:4px;color:#04150c}
+.field{position:relative}
+.top input{width:100%;height:48px;border:2px solid #04150c;border-radius:10px;padding:0 14px;font-size:16px;background:#fff;color:#0b0b10}
+input:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.go{height:48px;padding:0 26px;border:0;border-radius:10px;background:#04150c;color:#fff;font-weight:600;cursor:pointer;width:100%}
+.go:hover{background:#163026}.go:disabled{opacity:.6;cursor:wait}
+#sug{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:5;margin:0;padding:4px;list-style:none;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px rgb(0 0 0/.18);display:none}
+#sug li{padding:10px 12px;border-radius:8px;cursor:pointer;display:flex;justify-content:space-between;gap:10px}
+#sug li[aria-selected=true],#sug li:hover{background:var(--mist)}
+#sug small{color:var(--gdeep);font-weight:600;white-space:nowrap}
+.f-cfg{grid-column:1/-1}
+.f-cfg summary{cursor:pointer;font-weight:600;min-height:40px;display:inline-flex;align-items:center;color:#04150c}
+.cfg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:10px;margin-top:6px}
+.cfg input{height:44px}
+.hint{font-size:13px;color:#06301b;margin:4px 0 0}
+#msg{margin:12px 0 0;font-weight:600;min-height:1.4em;color:#04150c}
+</style>
+<header class="top">
+ <div class="wrap">
+  <h1>Consulta de fretes</h1>
+  <p>Informe o CEP ou a cidade e o peso. A busca compara as cotações dos parceiros (raio de 30 km) com as encomendas do Melhor Envio.</p>
+  <div class="chips-st" id="status"></div>
+  <form id="f" autocomplete="off">
+   <div><label for="cep">CEP de destino</label><input id="cep" inputmode="numeric" maxlength="9" placeholder="00000-000"></div>
+   <div class="field f-city">
+    <label for="city">Cidade de destino</label>
+    <input id="city" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sug" placeholder="Preenchida pelo CEP, ou digite">
+    <ul id="sug" role="listbox"></ul>
+   </div>
+   <div><label for="peso">Peso (kg)</label><input id="peso" type="number" inputmode="decimal" min="0.1" step="any" placeholder="Ex.: 120"></div>
+   <div><label for="raio">Raio (km)</label><input id="raio" type="number" inputmode="numeric" min="1" max="300" step="1" value="30"></div>
+   <div class="f-go"><button class="go" type="submit" id="go">Buscar frete</button></div>
+   <details class="f-cfg"><summary>Caixa padrão e opções do Melhor Envio</summary>
+    <div class="cfg">
+     <div><label for="cx-c">Comprimento (cm)</label><input id="cx-c" type="number" value="40" min="1"></div>
+     <div><label for="cx-l">Largura (cm)</label><input id="cx-l" type="number" value="30" min="1"></div>
+     <div><label for="cx-a">Altura (cm)</label><input id="cx-a" type="number" value="30" min="1"></div>
+     <div><label for="cx-p">Peso máx. por caixa (kg)</label><input id="cx-p" type="number" value="20" min="0.1" step="any"></div>
+     <div><label for="vd">Valor declarado (R$)</label><input id="vd" type="number" value="0" min="0" step="any"></div>
+     <div><label for="lim">Cotar no Melhor Envio até (kg)</label><input id="lim" type="number" value="300" min="1"></div>
+    </div>
+    <p class="hint">O peso total é dividido em caixas iguais dessa medida. Valores padrão de exemplo: ajuste para a caixa de livros que vocês usam.</p>
+   </details>
+  </form>
+  <p id="msg" aria-live="polite">Carregando…</p>
+ </div>
+</header>
+
+<style>
+#login{padding:40px 0}
+#login .card{max-width:420px}
+#login input{width:100%;height:48px;border:2px solid var(--ink);border-radius:10px;padding:0 14px;font-size:16px;background:var(--card);color:var(--ink);margin:6px 0 12px}
+#login label{color:var(--ink)}
+</style>
+<section class="wrap" id="login" hidden>
+ <form class="card" id="lf"><h2 style="margin-top:0">Acesso</h2><label for="pw">Senha de acesso</label><input id="pw" type="password" autocomplete="current-password"><button class="btn" type="submit">Entrar</button><p class="meta" id="lmsg"></p></form>
+</section>
+
+<style>
+#res{padding-block:24px 8px}
+.banner{border-radius:12px;padding:14px 18px;margin-bottom:16px;border:1px solid var(--line)}
+.banner h2{margin:0 0 2px;font-size:clamp(22px,3vw,28px);line-height:1.15}
+.banner p{margin:0;color:var(--mute)}
+.b-exata{background:var(--mist);border-color:var(--green)}
+.b-proxima{background:var(--ambg);border-color:var(--amber)}
+.b-cotar{background:var(--redbg);border-color:var(--red)}
+.best{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline;background:#04150c;color:#eafff3;border-radius:14px;padding:16px 20px;margin-bottom:20px}
+.best .lbl{font-size:14px;color:#9ee6bf;width:100%}
+.best .num{font-size:clamp(34px,5vw,46px);line-height:1;color:#4ff0a0}
+.best b{font-size:18px}.best span.o{color:#b9d8c7;font-size:14px}
+.grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.eyebrow{font-size:14px;color:var(--mute);margin:0}
+.city{font-size:24px;margin:2px 0 10px;line-height:1.15}
+.price{font-size:clamp(40px,6vw,56px);line-height:1;margin:6px 0 4px;color:var(--gdeep)}
+.who{font-weight:600;margin:0 0 10px}
+.pill{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;border:1px solid currentColor}
+.p-baixa{color:var(--amber)}.p-ok{color:var(--gdeep)}
+.meta{color:var(--mute);font-size:14px;margin:10px 0 0}
+.up{background:var(--ambg);border-radius:8px;padding:8px 12px;font-size:14px;margin:10px 0 0}
+.bars{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.bars li{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
+.track{height:12px;background:var(--mist);border-radius:6px;overflow:hidden}
+.fill{display:block;height:100%;border-radius:6px;background:var(--mute)}
+.fill.min{background:var(--green)}.fill.max{background:var(--amber)}
+.none{color:var(--mute);font-style:italic}
+.vals{font-variant-numeric:tabular-nums;white-space:nowrap}
+.copybox{margin-top:16px}
+.copybox pre{white-space:pre-wrap;background:var(--mist);border-radius:10px;padding:12px 14px;font:14px/1.5 Inter,sans-serif;margin:0 0 10px}
+.btn{height:44px;padding:0 18px;border-radius:10px;border:2px solid var(--ink);background:transparent;color:var(--ink);font-weight:600;cursor:pointer}
+.btn:hover{background:var(--mist)}
+figure{margin:0}
+#radar{width:100%;max-width:420px;display:block;margin:0 auto}
+figcaption{font-size:13px;color:var(--mute);text-align:center;margin-top:6px}
+</style>
+<main class="wrap" id="res" aria-live="polite"></main>
+
+<style>
+.me{padding-block:4px 20px}
+.me h3,.opts h3{font-size:22px;margin:8px 0 10px}
+.me-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline}
+.amb{font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--ambg);color:var(--amber)}
+.svc{display:grid;gap:8px;margin:10px 0 0;padding:0;list-style:none}
+.svc li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px 16px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.svc li.top1{border-color:var(--green);background:var(--mist)}
+.svc .n{font-weight:600}.svc .s{color:var(--mute);font-size:14px}
+.svc .pz{font-size:14px;color:var(--mute);white-space:nowrap}
+.svc .pr{font-family:"Space Grotesk",sans-serif;font-size:20px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.svc li.err{grid-template-columns:minmax(0,1fr)}
+.svc li.err .s{color:var(--red)}
+.skip{background:var(--mist);border-radius:10px;padding:12px 14px;color:var(--mute)}
+.opts{padding-block:8px 28px}
+table{width:100%;border-collapse:collapse}
+th{font-size:13px;text-align:left;color:var(--mute);font-weight:600;padding:8px 10px;border-bottom:2px solid var(--line)}
+td{padding:10px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+td.r,th.r{text-align:right}
+tbody tr{cursor:pointer}
+tbody tr:hover,tbody tr.sel{background:var(--mist)}
+.tag{font-size:12px;font-weight:600;color:var(--gdeep);margin-left:6px;white-space:nowrap}
+</style>
+<section class="wrap me" id="me" hidden></section>
+<section class="wrap opts" id="opts" hidden></section>
+
+<style>
+.how{background:var(--mist);padding:30px 0 36px;margin-top:10px}
+.how h2{font-size:26px;margin:0 0 14px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin:0;padding:0;list-style:none}
+.steps li{background:var(--card);border-radius:12px;padding:14px 16px;font-size:15px}
+.steps b{display:block;font-family:"Space Grotesk",sans-serif;font-weight:600;margin-bottom:4px}
+.foot{font-size:13px;color:var(--mute);margin-top:16px}
+</style>
+<section class="how">
+ <div class="wrap">
+  <h2>Como a busca decide</h2>
+  <ol class="steps">
+   <li><b>Destino</b>O CEP é convertido em cidade e código IBGE pelo ViaCEP. Sem CEP, vale a cidade escolhida na lista.</li>
+   <li><b>Tabela de parceiros</b>Menor faixa de veículo que comporta o peso. Cidade exata; senão cidades cotadas no raio, em linha reta; senão pedido de cotação.</li>
+   <li><b>Melhor Envio</b>Com CEP e peso até o limite, divide o peso nas caixas padrão e cota online (Correios, Jadlog e outras).</li>
+   <li><b>Melhor opção</b>O menor preço entre a tabela e o Melhor Envio. Referências de cidades vizinhas aparecem marcadas.</li>
+  </ol>
+  <p class="foot" id="foot"></p>
+ </div>
+</section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl=v=>v==null?'':Number(v).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const kg=v=>Number(v).toLocaleString('pt-BR');
+const norm=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/['’\-]/g,' ').replace(/\s+/g,' ').trim();
+const veic=c=>String(c).replace(/^\d+ - /,'');
+let SENHA='';try{SENHA=localStorage.getItem('frete.senha')||''}catch(_){}
+let HEALTH=null,MUN=[],MUNBY=new Map(),UFS=new Set(),chosen=null,cur=null,selIbge=null,active=-1;
+
+async function api(path,opts={}){
+ const r=await fetch(path,{...opts,headers:{'Content-Type':'application/json','X-Senha':SENHA,...(opts.headers||{})}});
+ if(r.status===401){showLogin('Senha inválida ou expirada.');throw new Error('401')}
+ const body=await r.json().catch(()=>({}));
+ if(!r.ok)throw new Error(body.erro||body.detail||('Erro '+r.status));
+ return body;
+}
+const msg=$('msg');
+
+function renderStatus(){
+ const me=HEALTH.melhorEnvio;
+ $('status').innerHTML=`<span class="st">Tabela: ${HEALTH.baseFretes.cotacoes} cotações · ${HEALTH.baseFretes.cidades} cidades</span>`+
+  (me.tokenConfigurado?`<span class="st">Melhor Envio: ${esc(me.ambiente)}</span>`:`<span class="st off">Melhor Envio: token não configurado</span>`);
+ $('foot').textContent=`Transportadoras da tabela: ${HEALTH.baseFretes.transportadoras.join(', ')}. Base atualizada em ${HEALTH.baseFretes.atualizadoEm.split('-').reverse().join('/')}. Origem: Log&Print Vinhedo, CEP ${me.cepOrigem.replace(/(\d{5})(\d{3})/,'$1-$2')}.`;
+}
+function showLogin(t){$('login').hidden=false;$('lmsg').textContent=t||'';$('pw').focus();msg.textContent=''}
+$('lf').addEventListener('submit',async e=>{e.preventDefault();SENHA=$('pw').value;try{localStorage.setItem('frete.senha',SENHA)}catch(_){}$('login').hidden=true;await loadMun()});
+
+async function loadMun(){
+ try{
+  const list=await api('/api/municipios');
+  MUN=list.map(([ibge,nome,uf,cot])=>({ibge,nome,uf,cot:!!cot,k:norm(nome)}));
+  MUNBY=new Map(MUN.map(m=>[m.ibge,m]));UFS=new Set(MUN.map(m=>m.uf));
+  msg.textContent='';
+  let last=null;try{last=JSON.parse(localStorage.getItem('frete.last'))}catch(_){}
+  if(last){restore(last);if(last.ibge||last.cep)submit()}
+ }catch(e){if(e.message!=='401')msg.textContent='Não foi possível carregar: '+e.message}
+}
+
+/* ---- autocompletar ---- */
+const city=$('city'),sug=$('sug');
+function parseQ(q){let n=norm(q),uf=null;const mm=n.match(/^(.*?)[\s\/,]+([a-z]{2})$/);if(mm&&UFS.has(mm[2].toUpperCase())){n=mm[1];uf=mm[2].toUpperCase()}return {n,uf}}
+function suggest(q){const {n,uf}=parseQ(q);if(!n)return [];const sc=x=>(x.k===n?0:x.k.startsWith(n)?1:2)-(x.cot?.5:0);
+ return MUN.filter(x=>(!uf||x.uf===uf)&&x.k.includes(n)).sort((a,b)=>sc(a)-sc(b)||a.k.localeCompare(b.k)).slice(0,8)}
+const nmu=m=>m.nome+'/'+m.uf;
+function showSug(){const list=suggest(city.value);active=-1;
+ sug.innerHTML=list.map((x,j)=>`<li role="option" id="o${j}" data-i="${x.ibge}" aria-selected="false"><span>${esc(nmu(x))}</span>${x.cot?'<small>tem cotação</small>':''}</li>`).join('');
+ const on=list.length>0&&document.activeElement===city;sug.style.display=on?'block':'none';city.setAttribute('aria-expanded',on)}
+function choose(ibge){chosen=ibge;const m=MUNBY.get(ibge);if(m)city.value=nmu(m);sug.style.display='none';city.setAttribute('aria-expanded','false')}
+city.addEventListener('input',()=>{chosen=null;$('cep').value='';showSug()});
+city.addEventListener('blur',()=>setTimeout(()=>{sug.style.display='none'},150));
+city.addEventListener('keydown',e=>{const items=[...sug.children];if(sug.style.display!=='block'||!items.length)return;
+ if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();active=(active+(e.key==='ArrowDown'?1:-1)+items.length)%items.length;items.forEach((li,j)=>li.setAttribute('aria-selected',j===active));city.setAttribute('aria-activedescendant','o'+active)}
+ else if(e.key==='Enter'&&active>=0){e.preventDefault();choose(+items[active].dataset.i)}else if(e.key==='Escape')sug.style.display='none'});
+sug.addEventListener('mousedown',e=>{const li=e.target.closest('li');if(li){e.preventDefault();choose(+li.dataset.i)}});
+function resolveCity(){
+ if(chosen!=null&&MUNBY.get(chosen)&&nmu(MUNBY.get(chosen))===city.value)return chosen;
+ const {n,uf}=parseQ(city.value),list=suggest(city.value);
+ if(!list.length)return {err:'Cidade não encontrada. Confira a grafia ou escolha da lista.'};
+ const ex=MUN.filter(x=>x.k===n&&(!uf||x.uf===uf));
+ if(ex.length===1)return ex[0].ibge;
+ if(ex.length>1)return {err:'Há mais de uma cidade com esse nome. Escolha a cidade com a UF na lista.'};
+ if(list.length===1)return list[0].ibge;
+ return {err:'Escolha a cidade na lista de sugestões.'};
+}
+
+/* ---- CEP ---- */
+const cepEl=$('cep');
+cepEl.addEventListener('input',()=>{let d=cepEl.value.replace(/\D/g,'').slice(0,8);cepEl.value=d.length>5?d.slice(0,5)+'-'+d.slice(5):d;if(d.length===8)lookupCep(d)});
+async function lookupCep(d){try{const e=await api('/api/cep/'+d);choose(e.ibge);msg.textContent=''}catch(e){if(e.message!=='401')msg.textContent=e.message}}
+
+/* ---- consulta ---- */
+function gather(){
+ const n=id=>+$(id).value;
+ return {cep:cepEl.value.replace(/\D/g,'')||null,pesoKg:n('peso'),raioKm:n('raio')||30,
+  caixa:{comprimentoCm:n('cx-c'),larguraCm:n('cx-l'),alturaCm:n('cx-a'),pesoMaxKg:n('cx-p')},
+  valorDeclarado:n('vd')||0,limiteMelhorEnvioKg:n('lim')||300};
+}
+function restore(s){if(s.cep){cepEl.value=s.cep.replace(/(\d{5})(\d{3})/,'$1-$2')}if(s.ibge)choose(s.ibge);$('peso').value=s.pesoKg??'';$('raio').value=s.raioKm??30;
+ if(s.caixa){$('cx-c').value=s.caixa.comprimentoCm;$('cx-l').value=s.caixa.larguraCm;$('cx-a').value=s.caixa.alturaCm;$('cx-p').value=s.caixa.pesoMaxKg}
+ if(s.valorDeclarado!=null)$('vd').value=s.valorDeclarado;if(s.limiteMelhorEnvioKg)$('lim').value=s.limiteMelhorEnvioKg}
+$('f').addEventListener('submit',e=>{e.preventDefault();submit()});
+async function submit(){
+ const q=gather();
+ if(!q.cep){const m=resolveCity();if(typeof m==='object'){msg.textContent=m.err;city.focus();showSug();return}q.ibge=m}
+ else if(q.cep.length!==8){msg.textContent='CEP inválido: use 8 dígitos.';return}
+ if(!(q.pesoKg>0)){msg.textContent='Informe o peso em kg.';$('peso').focus();return}
+ $('go').disabled=true;msg.textContent='Consultando…';
+ try{
+  cur=await api('/api/frete/consultar',{method:'POST',body:JSON.stringify(q)});
+  q.ibge=cur.destino.ibge;choose(cur.destino.ibge);
+  try{localStorage.setItem('frete.last',JSON.stringify(q))}catch(_){}
+  selIbge=cur.tabela.escolhidaIbge;msg.textContent='';render();
+ }catch(e){if(e.message!=='401')msg.textContent=e.message}
+ finally{$('go').disabled=false}
+}
+
+/* ---- render ---- */
+function banner(s){
+ const t=s.destino.nome+'/'+s.destino.uf,T=s.tabela;
+ if(T.status==='exata')return `<div class="banner b-exata"><h2>Tabela de parceiros: cotação para ${esc(t)}</h2><p>${kg(s.pesoKg)} kg → ${esc(veic(T.classeNecessaria))}</p></div>`;
+ if(T.status==='proxima'){const o=T.opcoes.find(x=>x.ibge===T.escolhidaIbge);return `<div class="banner b-proxima"><h2>${esc(t)} não tem cotação na tabela — referência: ${esc(o.cidade+'/'+o.uf)}, a ${o.distanciaKm.toFixed(0)} km</h2><p>${T.opcoes.length} ${T.opcoes.length>1?'cidades cotadas':'cidade cotada'} no raio de ${s.raioKm} km para ${kg(s.pesoKg)} kg.${T.cidadeNaBase?' '+esc(t)+' só tem cotação até '+kg(T.capacidadeMaxCidadeKg)+' kg.':''}</p></div>`}
+ if(T.status==='acima')return `<div class="banner b-cotar"><h2>Peso acima de uma carreta (27.000 kg)</h2><p>Não há faixa de veículo para ${kg(s.pesoKg)} kg. Necessário cotar ${esc(t)}.</p></div>`;
+ return `<div class="banner b-cotar"><h2>Tabela de parceiros: sem referência para ${esc(t)}</h2><p>Nenhuma cidade cotada para ${kg(s.pesoKg)} kg num raio de ${s.raioKm} km.${T.cidadeNaBase?' '+esc(t)+' só tem cotação até '+kg(T.capacidadeMaxCidadeKg)+' kg.':''}${T.cotadaMaisProxima?' A cidade cotada mais próxima é '+esc(T.cotadaMaisProxima.cidade)+', a '+T.cotadaMaisProxima.distanciaKm.toFixed(0)+' km.':''}</p></div>`;
+}
+function best(s){const b=s.melhorOpcao;if(!b)return '';
+ return `<div class="best"><span class="lbl">Melhor opção encontrada · ${b.fonte==='tabela'?'tabela de parceiros':'Melhor Envio'}</span><span class="num">${brl(b.preco)}</span><b>${esc(b.descricao)}</b>${b.observacao?`<span class="o">${esc(b.observacao)}</span>`:''}</div>`}
+function copyBox(s){return `<div class="copybox"><pre id="req">${esc(s.tabela.textoPedidoCotacao)}</pre><button class="btn" type="button" id="cp">Copiar pedido de cotação</button></div>`}
+function detail(s,o){
+ const r=o.cotacao,ps=r.precos.filter(v=>v!=null),mx=Math.max(...ps),mn=Math.min(...ps),two=ps.length>1;
+ const bars=HEALTH.baseFretes.transportadoras.map((c,i)=>{const v=r.precos[i];
+  if(v==null)return `<li><span>${esc(c)}</span><span class="none">sem cotação</span><span></span></li>`;
+  const k=v===mn?'min':two&&v===mx?'max':'';
+  return `<li><span>${esc(c)}</span><span class="track"><span class="fill ${k}" style="width:${(v/mx*100).toFixed(1)}%"></span></span><span class="vals">${brl(v)}</span></li>`}).join('');
+ const baixa=/BAIXA/.test(r.confiabilidade);
+ return `<article class="card">
+  <p class="eyebrow">${o.distanciaKm===0?'Tabela de parceiros · cotação de':'Tabela de parceiros · referência de'}</p>
+  <h3 class="city">${esc(o.cidade+'/'+o.uf)}${o.distanciaKm>0?` <span class="eyebrow">· a ${o.distanciaKm.toFixed(0)} km de ${esc(s.destino.nome)}</span>`:''}</h3>
+  <p class="eyebrow">${esc(r.classe)}</p>
+  <p class="price num">${brl(r.melhorPreco)}</p>
+  <p class="who">${esc(r.transportadoraRecomendada)}</p>
+  <span class="pill ${baixa?'p-baixa':'p-ok'}">${baixa?'Confiabilidade baixa · 1 cotação':'Aceitável · '+r.numFornecedores+' cotações'}</span>
+  ${o.veiculoAcima?`<p class="up">Sem veículo de ${esc(veic(s.tabela.classeNecessaria))} nessa cidade. Usando o próximo veículo cotado: ${esc(veic(r.classe))}.</p>`:''}
+  <ul class="bars">${bars}</ul>
+  <p class="meta">Média das cotações ${brl(r.media)}${r.distanciaKmTabela!=null?' · '+r.distanciaKmTabela+' km de Vinhedo (tabela)':''}</p>
+  ${s.tabela.status!=='exata'||baixa?copyBox(s):''}
+ </article>`;
+}
+function radar(s){
+ const R=s.raioKm,t=s.destino,cx=210,cy=200,sc=150/R,co=Math.cos(t.lat*Math.PI/180),placed=[];
+ const pts=[...s.tabela.opcoes.map(o=>({ibge:o.ibge,nome:o.cidade,lat:o.lat,lon:o.lon,ok:true})),...s.tabela.outrasNoRaio.map(o=>({ibge:o.ibge,nome:o.cidade.replace(/\/\w\w$/,''),lat:o.lat,lon:o.lon,ok:false}))];
+ const dots=pts.filter(p=>p.ibge!==t.ibge).map(p=>{const X=cx+(p.lon-t.lon)*co*111.32*sc,Y=cy-(p.lat-t.lat)*110.57*sc,sel=p.ibge===selIbge;
+  const L=placed.find(q=>Math.abs(q.x-X)<90&&Math.abs(q.y-Y)<13);const LY=L?(Y<L.y?L.y-14:L.y+14):Y+4;placed.push({x:X,y:LY});
+  return `<circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="${sel?8:5}" fill="${p.ok?'var(--green)':'var(--mute)'}" stroke="${sel?'var(--ink)':'none'}" stroke-width="2"/><text x="${(X+9).toFixed(1)}" y="${LY.toFixed(1)}" font-size="12" fill="var(--ink)">${esc(p.nome)}</text>`}).join('');
+ return `<figure class="card"><svg id="radar" viewBox="0 0 420 400" role="img" aria-label="Cidades cotadas no raio de ${R} km">
+  <circle cx="${cx}" cy="${cy}" r="150" fill="var(--mist)" stroke="var(--line)"/><circle cx="${cx}" cy="${cy}" r="75" fill="none" stroke="var(--line)" stroke-dasharray="4 4"/>
+  <text x="${cx}" y="${cy-154}" text-anchor="middle" font-size="12" fill="var(--mute)">${R} km</text><text x="${cx}" y="${cy-79}" text-anchor="middle" font-size="12" fill="var(--mute)">${R/2} km</text>
+  ${dots}<circle cx="${cx}" cy="${cy}" r="6" fill="var(--red)"/><text x="${cx}" y="${cy+22}" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">${esc(t.nome)}</text>
+ </svg><figcaption>Verde: cotada para esse peso · cinza: cotada só para outros pesos · linha reta</figcaption></figure>`;
+}
+function meSection(s){
+ const M=s.melhorEnvio;
+ const head=`<div class="me-head"><h3>Melhor Envio · encomendas</h3><span class="amb">ambiente: ${esc(M.ambiente)}</span></div>`;
+ if(!M.consultado&&!M.servicos.length)return head+`<p class="skip">${esc(M.motivo)}</p>`;
+ const v=M.volumes,ok=M.servicos.filter(x=>!x.erro&&x.preco!=null),bad=M.servicos.filter(x=>x.erro||x.preco==null);
+ return head+(v?`<p class="meta" style="margin-top:0">${v.quantidade} caixa(s) de ${v.caixa.comprimentoCm}×${v.caixa.larguraCm}×${v.caixa.alturaCm} cm com ${kg(v.pesoPorVolumeKg)} kg cada · CEP ${esc(s.destino.cep.replace(/(\d{5})(\d{3})/,'$1-$2'))}</p>`:'')+
+  (M.motivo?`<p class="skip">${esc(M.motivo)}</p>`:'')+
+  `<ul class="svc">${ok.map((x,i)=>`<li class="${i===0?'top1':''}"><span><span class="n">${esc(x.transportadora)}</span> <span class="s">${esc(x.servico)}</span></span><span class="pz">${x.prazoDias!=null?x.prazoDias+' dia(s) úteis':''}</span><span class="pr">${brl(x.preco)}</span></li>`).join('')}
+  ${bad.map(x=>`<li class="err"><span><span class="n">${esc(x.transportadora)}</span> <span class="s">${esc(x.servico)} — ${esc(x.erro||'sem preço')}</span></span></li>`).join('')}</ul>`;
+}
+function render(){
+ const s=cur,T=s.tabela,o=T.opcoes.find(x=>x.ibge===selIbge);
+ const left=o?detail(s,o):`<article class="card"><p class="eyebrow">Tabela de parceiros · pedido de cotação</p><h3 class="city">${esc(s.destino.nome+'/'+s.destino.uf)} · ${kg(s.pesoKg)} kg</h3><p class="meta">Destino a cerca de ${s.destino.distanciaVinhedoKm.toFixed(0)} km de Vinhedo em linha reta.</p>${copyBox(s)}</article>`;
+ $('res').innerHTML=best(s)+banner(s)+`<div class="grid">${left}${radar(s)}</div>`;
+ const me=$('me');me.hidden=false;me.innerHTML=meSection(s);
+ const op=$('opts');
+ if(T.opcoes.length>1||(T.opcoes.length===1&&T.status!=='exata')){op.hidden=false;
+  op.innerHTML=`<h3>Tabela de parceiros · opções no raio de ${s.raioKm} km</h3><table class="stack"><thead><tr><th>Cidade</th><th class="r">Distância</th><th>Veículo</th><th class="r">Melhor preço</th><th>Transportadora</th><th>Cotações</th></tr></thead><tbody>${
+   T.opcoes.map(x=>`<tr data-i="${x.ibge}" tabindex="0" class="${x.ibge===selIbge?'sel':''}"><td>${esc(x.cidade+'/'+x.uf)}${x.ibge===T.maisBarataIbge&&T.opcoes.length>1?'<span class="tag">mais barata</span>':''}</td><td class="r">${x.distanciaKm===0?'exata':x.distanciaKm.toFixed(0)+' km'}</td><td>${esc(veic(x.cotacao.classe))}${x.veiculoAcima?' ↑':''}</td><td class="r">${brl(x.cotacao.melhorPreco)}</td><td>${esc(x.cotacao.transportadoraRecomendada)}</td><td>${x.cotacao.numFornecedores}</td></tr>`).join('')}</tbody></table>${T.opcoes.some(x=>x.veiculoAcima)?'<p class="meta">↑ veículo acima do necessário, porque a faixa exata não foi cotada nessa cidade.</p>':''}`;
+ }else{op.hidden=true;op.innerHTML=''}
+}
+document.addEventListener('click',e=>{
+ if(e.target.id==='cp'){const b=e.target;navigator.clipboard.writeText($('req').textContent).then(()=>{b.textContent='Copiado'},()=>{const rg=document.createRange();rg.selectNodeContents($('req'));const sl=getSelection();sl.removeAllRanges();sl.addRange(rg);b.textContent='Selecionado — use Ctrl+C'});return}
+ const tr=e.target.closest('#opts tbody tr');if(tr){selIbge=+tr.dataset.i;render();$('res').scrollIntoView({block:'start'})}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'){const tr=e.target.closest?.('#opts tbody tr');if(tr){selIbge=+tr.dataset.i;render()}}});
+
+fetch('/api/health').then(r=>r.json()).then(h=>{HEALTH=h;renderStatus();
+ if(h.senhaObrigatoria&&!SENHA)showLogin();else loadMun();
+}).catch(()=>{msg.textContent='Servidor indisponível.'});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,7932 @@
+{
+ "atualizadoEm": "2026-12-11",
+ "origem": "fretes.xlsx",
+ "transportadoras": [
+  "Anderson Rodrigues",
+  "Marcelo Josias",
+  "Trans Tefanin",
+  "Walter e Valdir"
+ ],
+ "cotacoes": [
+  {
+   "ibge": 3501608,
+   "cidadePlanilha": "Americana",
+   "capacidadeKg": 600,
+   "classe": "01 - Leve até 600 kg",
+   "precos": [
+    null,
+    null,
+    null,
+    371.42
+   ],
+   "melhorPreco": 371.42,
+   "transportadoraRecomendada": "Walter e Valdir",
+   "numFornecedores": 1,
+   "media": 371.42,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 58
+  },
+  {
+   "ibge": 3501608,
+   "cidadePlanilha": "Americana",
+   "capacidadeKg": 1500,
+   "classe": "02 - Leve até 1.500 kg",
+   "precos": [
+    null,
+    null,
+    966.39,
+    null
+   ],
+   "melhorPreco": 966.39,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 966.39,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 58
+  },
+  {
+   "ibge": 3501608,
+   "cidadePlanilha": "Americana",
+   "capacidadeKg": 6000,
+   "classe": "04 - Toco até 6.000 kg",
+   "precos": [
+    null,
+    null,
+    1416.26,
+    null
+   ],
+   "melhorPreco": 1416.26,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1416.26,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 58
+  },
+  {
+   "ibge": 3501608,
+   "cidadePlanilha": "Americana",
+   "capacidadeKg": 14000,
+   "classe": "05 - Truck até 14.000 kg",
+   "precos": [
+    null,
+    null,
+    1499.57,
+    null
+   ],
+   "melhorPreco": 1499.57,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1499.57,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 58
+  },
+  {
+   "ibge": 3501608,
+   "cidadePlanilha": "Americana",
+   "capacidadeKg": 27000,
+   "classe": "06 - Carreta até 27.000 kg",
+   "precos": [
+    null,
+    null,
+    2082.73,
+    null
+   ],
+   "melhorPreco": 2082.73,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 2082.73,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 58
+  },
+  {
+   "ibge": 3501905,
+   "cidadePlanilha": "Amparo",
+   "capacidadeKg": 1500,
+   "classe": "02 - Leve até 1.500 kg",
+   "precos": [
+    null,
+    null,
+    1083.02,
+    null
+   ],
+   "melhorPreco": 1083.02,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1083.02,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 61
+  },
+  {
+   "ibge": 3501905,
+   "cidadePlanilha": "Amparo",
+   "capacidadeKg": 6000,
+   "classe": "04 - Toco até 6.000 kg",
+   "precos": [
+    null,
+    null,
+    1416.26,
+    null
+   ],
+   "melhorPreco": 1416.26,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1416.26,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 61
+  },
+  {
+   "ibge": 3501905,
+   "cidadePlanilha": "Amparo",
+   "capacidadeKg": 14000,
+   "classe": "05 - Truck até 14.000 kg",
+   "precos": [
+    null,
+    null,
+    1499.57,
+    null
+   ],
+   "melhorPreco": 1499.57,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1499.57,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 61
+  },
+  {
+   "ibge": 3501905,
+   "cidadePlanilha": "Amparo",
+   "capacidadeKg": 27000,
+   "classe": "06 - Carreta até 27.000 kg",
+   "precos": [
+    null,
+    null,
+    2082.73,
+    null
+   ],
+   "melhorPreco": 2082.73,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 2082.73,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 61
+  },
+  {
+   "ibge": 3502101,
+   "cidadePlanilha": "Andradina",
+   "capacidadeKg": 1500,
+   "classe": "02 - Leve até 1.500 kg",
+   "precos": [
+    null,
+    null,
+    3498.99,
+    null
+   ],
+   "melhorPreco": 3498.99,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 3498.99,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 587
+  },
+  {
+   "ibge": 3502101,
+   "cidadePlanilha": "Andradina",
+   "capacidadeKg": 6000,
+   "classe": "04 - Toco até 6.000 kg",
+   "precos": [
+    null,
+    null,
+    5331.79,
+    null
+   ],
+   "melhorPreco": 5331.79,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 5331.79,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 587
+  },
+  {
+   "ibge": 3502101,
+   "cidadePlanilha": "Andradina",
+   "capacidadeKg": 14000,
+   "classe": "05 - Truck até 14.000 kg",
+   "precos": [
+    null,
+    null,
+    6164.89,
+    null
+   ],
+   "melhorPreco": 6164.89,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 6164.89,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 587
+  },
+  {
+   "ibge": 3502101,
+   "cidadePlanilha": "Andradina",
+   "capacidadeKg": 27000,
+   "classe": "06 - Carreta até 27.000 kg",
+   "precos": [
+    null,
+    null,
+    8830.78,
+    null
+   ],
+   "melhorPreco": 8830.78,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 8830.78,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 587
+  },
+  {
+   "ibge": 3502507,
+   "cidadePlanilha": "Aparecida",
+   "capacidadeKg": 600,
+   "classe": "01 - Leve até 600 kg",
+   "precos": [
+    null,
+    null,
+    null,
+    1003.84
+   ],
+   "melhorPreco": 1003.84,
+   "transportadoraRecomendada": "Walter e Valdir",
+   "numFornecedores": 1,
+   "media": 1003.84,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 223
+  },
+  {
+   "ibge": 3502507,
+   "cidadePlanilha": "Aparecida",
+   "capacidadeKg": 1500,
+   "classe": "02 - Leve até 1.500 kg",
+   "precos": [
+    null,
+    null,
+    1666.19,
+    null
+   ],
+   "melhorPreco": 1666.19,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1666.19,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 223
+  },
+  {
+   "ibge": 3502507,
+   "cidadePlanilha": "Aparecida",
+   "capacidadeKg": 3500,
+   "classe": "03 - 608 até 3.500 kg",
+   "precos": [
+    2445.34,
+    1457.55,
+    null,
+    null
+   ],
+   "melhorPreco": 1457.55,
+   "transportadoraRecomendada": "Marcelo Josias",
+   "numFornecedores": 2,
+   "media": 1951.45,
+   "confiabilidade": "ACEITÁVEL — 2 fornecedores",
+   "distanciaKmTabela": 223
+  },
+  {
+   "ibge": 3502507,
+   "cidadePlanilha": "Aparecida",
+   "capacidadeKg": 6000,
+   "classe": "04 - Toco até 6.000 kg",
+   "precos": [
+    2445.34,
+    null,
+    2832.52,
+    null
+   ],
+   "melhorPreco": 2445.34,
+   "transportadoraRecomendada": "Anderson Rodrigues",
+   "numFornecedores": 2,
+   "media": 2638.93,
+   "confiabilidade": "ACEITÁVEL — 2 fornecedores",
+   "distanciaKmTabela": 223
+  },
+  {
+   "ibge": 3502507,
+   "cidadePlanilha": "Aparecida",
+   "capacidadeKg": 14000,
+   "classe": "05 - Truck até 14.000 kg",
+   "precos": [
+    3040.09,
+    null,
+    3082.44,
+    null
+   ],
+   "melhorPreco": 3040.09,
+   "transportadoraRecomendada": "Anderson Rodrigues",
+   "numFornecedores": 2,
+   "media": 3061.27,
+   "confiabilidade": "ACEITÁVEL — 2 fornecedores",
+   "distanciaKmTabela": 223
+  },
+  {
+   "ibge": 3502507,
+   "cidadePlanilha": "Aparecida",
+   "capacidadeKg": 27000,
+   "classe": "06 - Carreta até 27.000 kg",
+   "precos": [
+    null,
+    null,
+    4398.73,
+    null
+   ],
+   "melhorPreco": 4398.73,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 4398.73,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 223
+  },
+  {
+   "ibge": 3502754,
+   "cidadePlanilha": "Aracariguama",
+   "capacidadeKg": 600,
+   "classe": "01 - Leve até 600 kg",
+   "precos": [
+    null,
+    null,
+    null,
+    462.63
+   ],
+   "melhorPreco": 462.63,
+   "transportadoraRecomendada": "Walter e Valdir",
+   "numFornecedores": 1,
+   "media": 462.63,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 97
+  },
+  {
+   "ibge": 3502754,
+   "cidadePlanilha": "Aracariguama",
+   "capacidadeKg": 1500,
+   "classe": "02 - Leve até 1.500 kg",
+   "precos": [
+    null,
+    null,
+    1249.64,
+    null
+   ],
+   "melhorPreco": 1249.64,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1249.64,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 97
+  },
+  {
+   "ibge": 3502754,
+   "cidadePlanilha": "Aracariguama",
+   "capacidadeKg": 6000,
+   "classe": "04 - Toco até 6.000 kg",
+   "precos": [
+    null,
+    null,
+    1999.42,
+    null
+   ],
+   "melhorPreco": 1999.42,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1999.42,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 97
+  },
+  {
+   "ibge": 3502754,
+   "cidadePlanilha": "Aracariguama",
+   "capacidadeKg": 14000,
+   "classe": "05 - Truck até 14.000 kg",
+   "precos": [
+    null,
+    null,
+    2166.04,
+    null
+   ],
+   "melhorPreco": 2166.04,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 2166.04,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 97
+  },
+  {
+   "ibge": 3502754,
+   "cidadePlanilha": "Aracariguama",
+   "capacidadeKg": 27000,
+   "classe": "06 - Carreta até 27.000 kg",
+   "precos": [
+    null,
+    null,
+    2665.9,
+    null
+   ],
+   "melhorPreco": 2665.9,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 2665.9,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 97
+  },
+  {
+   "ibge": 3502804,
+   "cidadePlanilha": "Aracatuba",
+   "capacidadeKg": 1500,
+   "classe": "02 - Leve até 1.500 kg",
+   "precos": [
+    null,
+    null,
+    3332.37,
+    null
+   ],
+   "melhorPreco": 3332.37,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 3332.37,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 520
+  },
+  {
+   "ibge": 3502804,
+   "cidadePlanilha": "Aracatuba",
+   "capacidadeKg": 6000,
+   "classe": "04 - Toco até 6.000 kg",
+   "precos": [
+    null,
+    null,
+    5331.79,
+    null
+   ],
+   "melhorPreco": 5331.79,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 5331.79,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 520
+  },
+  {
+   "ibge": 3502804,
+   "cidadePlanilha": "Aracatuba",
+   "capacidadeKg": 14000,
+   "classe": "05 - Truck até 14.000 kg",
+   "precos": [
+    null,
+    null,
+    5831.65,
+    null
+   ],
+   "melhorPreco": 5831.65,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 5831.65,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 520
+  },
+  {
+   "ibge": 3502804,
+   "cidadePlanilha": "Aracatuba",
+   "capacidadeKg": 27000,
+   "classe": "06 - Carreta até 27.000 kg",
+   "precos": [
+    null,
+    null,
+    7497.84,
+    null
+   ],
+   "melhorPreco": 7497.84,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 7497.84,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 520
+  },
+  {
+   "ibge": 3503208,
+   "cidadePlanilha": "Araraquara",
+   "capacidadeKg": 1500,
+   "classe": "02 - Leve até 1.500 kg",
+   "precos": [
+    null,
+    null,
+    1499.57,
+    null
+   ],
+   "melhorPreco": 1499.57,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1499.57,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 209
+  },
+  {
+   "ibge": 3503208,
+   "cidadePlanilha": "Araraquara",
+   "capacidadeKg": 6000,
+   "classe": "04 - Toco até 6.000 kg",
+   "precos": [
+    null,
+    null,
+    2999.13,
+    null
+   ],
+   "melhorPreco": 2999.13,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 2999.13,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 209
+  },
+  {
+   "ibge": 3503208,
+   "cidadePlanilha": "Araraquara",
+   "capacidadeKg": 14000,
+   "classe": "05 - Truck até 14.000 kg",
+   "precos": [
+    null,
+    null,
+    3249.06,
+    null
+   ],
+   "melhorPreco": 3249.06,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 3249.06,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 209
+  },
+  {
+   "ibge": 3503208,
+   "cidadePlanilha": "Araraquara",
+   "capacidadeKg": 27000,
+   "classe": "06 - Carreta até 27.000 kg",
+   "precos": [
+    null,
+    null,
+    4415.39,
+    null
+   ],
+   "melhorPreco": 4415.39,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 4415.39,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 209
+  },
+  {
+   "ibge": 3503307,
+   "cidadePlanilha": "Araras",
+   "capacidadeKg": 600,
+   "classe": "01 - Leve até 600 kg",
+   "precos": [
+    null,
+    null,
+    null,
+    428.13
+   ],
+   "melhorPreco": 428.13,
+   "transportadoraRecomendada": "Walter e Valdir",
+   "numFornecedores": 1,
+   "media": 428.13,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 98
+  },
+  {
+   "ibge": 3503901,
+   "cidadePlanilha": "Arujá",
+   "capacidadeKg": 1500,
+   "classe": "02 - Leve até 1.500 kg",
+   "precos": [
+    null,
+    null,
+    1299.62,
+    null
+   ],
+   "melhorPreco": 1299.62,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1299.62,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 109
+  },
+  {
+   "ibge": 3503901,
+   "cidadePlanilha": "Arujá",
+   "capacidadeKg": 6000,
+   "classe": "04 - Toco até 6.000 kg",
+   "precos": [
+    null,
+    null,
+    2082.73,
+    null
+   ],
+   "melhorPreco": 2082.73,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 2082.73,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 109
+  },
+  {
+   "ibge": 3503901,
+   "cidadePlanilha": "Arujá",
+   "capacidadeKg": 14000,
+   "classe": "05 - Truck até 14.000 kg",
+   "precos": [
+    null,
+    null,
+    2166.04,
+    null
+   ],
+   "melhorPreco": 2166.04,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 2166.04,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 109
+  },
+  {
+   "ibge": 3503901,
+   "cidadePlanilha": "Arujá",
+   "capacidadeKg": 27000,
+   "classe": "06 - Carreta até 27.000 kg",
+   "precos": [
+    null,
+    null,
+    2665.9,
+    null
+   ],
+   "melhorPreco": 2665.9,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 2665.9,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 109
+  },
+  {
+   "ibge": 3504107,
+   "cidadePlanilha": "Atibaia",
+   "capacidadeKg": 1500,
+   "classe": "02 - Leve até 1.500 kg",
+   "precos": [
+    null,
+    null,
+    916.4,
+    null
+   ],
+   "melhorPreco": 916.4,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 916.4,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 58
+  },
+  {
+   "ibge": 3504107,
+   "cidadePlanilha": "Atibaia",
+   "capacidadeKg": 6000,
+   "classe": "04 - Toco até 6.000 kg",
+   "precos": [
+    null,
+    null,
+    1332.95,
+    null
+   ],
+   "melhorPreco": 1332.95,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1332.95,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 58
+  },
+  {
+   "ibge": 3504107,
+   "cidadePlanilha": "Atibaia",
+   "capacidadeKg": 14000,
+   "classe": "05 - Truck até 14.000 kg",
+   "precos": [
+    null,
+    null,
+    1499.57,
+    null
+   ],
+   "melhorPreco": 1499.57,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1499.57,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 58
+  },
+  {
+   "ibge": 3504107,
+   "cidadePlanilha": "Atibaia",
+   "capacidadeKg": 27000,
+   "classe": "06 - Carreta até 27.000 kg",
+   "precos": [
+    null,
+    null,
+    1999.42,
+    null
+   ],
+   "melhorPreco": 1999.42,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1999.42,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 58
+  },
+  {
+   "ibge": 3505500,
+   "cidadePlanilha": "Barretos",
+   "capacidadeKg": 1500,
+   "classe": "02 - Leve até 1.500 kg",
+   "precos": [
+    null,
+    null,
+    2832.52,
+    null
+   ],
+   "melhorPreco": 2832.52,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 2832.52,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 360
+  },
+  {
+   "ibge": 3505500,
+   "cidadePlanilha": "Barretos",
+   "capacidadeKg": 6000,
+   "classe": "04 - Toco até 6.000 kg",
+   "precos": [
+    null,
+    null,
+    3998.85,
+    null
+   ],
+   "melhorPreco": 3998.85,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 3998.85,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 360
+  },
+  {
+   "ibge": 3505500,
+   "cidadePlanilha": "Barretos",
+   "capacidadeKg": 14000,
+   "classe": "05 - Truck até 14.000 kg",
+   "precos": [
+    null,
+    null,
+    4332.08,
+    null
+   ],
+   "melhorPreco": 4332.08,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 4332.08,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 360
+  },
+  {
+   "ibge": 3505500,
+   "cidadePlanilha": "Barretos",
+   "capacidadeKg": 27000,
+   "classe": "06 - Carreta até 27.000 kg",
+   "precos": [
+    null,
+    null,
+    6498.12,
+    null
+   ],
+   "melhorPreco": 6498.12,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 6498.12,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 360
+  },
+  {
+   "ibge": 3505708,
+   "cidadePlanilha": "Barueri",
+   "capacidadeKg": 600,
+   "classe": "01 - Leve até 600 kg",
+   "precos": [
+    null,
+    null,
+    null,
+    357.72
+   ],
+   "melhorPreco": 357.72,
+   "transportadoraRecomendada": "Walter e Valdir",
+   "numFornecedores": 1,
+   "media": 357.72,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 73
+  },
+  {
+   "ibge": 3505708,
+   "cidadePlanilha": "Barueri",
+   "capacidadeKg": 1500,
+   "classe": "02 - Leve até 1.500 kg",
+   "precos": [
+    null,
+    null,
+    966.39,
+    null
+   ],
+   "melhorPreco": 966.39,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 966.39,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 73
+  },
+  {
+   "ibge": 3505708,
+   "cidadePlanilha": "Barueri",
+   "capacidadeKg": 3500,
+   "classe": "03 - 608 até 3.500 kg",
+   "precos": [
+    1087.42,
+    789.18,
+    null,
+    null
+   ],
+   "melhorPreco": 789.18,
+   "transportadoraRecomendada": "Marcelo Josias",
+   "numFornecedores": 2,
+   "media": 938.3,
+   "confiabilidade": "ACEITÁVEL — 2 fornecedores",
+   "distanciaKmTabela": 73
+  },
+  {
+   "ibge": 3505708,
+   "cidadePlanilha": "Barueri",
+   "capacidadeKg": 6000,
+   "classe": "04 - Toco até 6.000 kg",
+   "precos": [
+    1087.42,
+    null,
+    1499.57,
+    null
+   ],
+   "melhorPreco": 1087.42,
+   "transportadoraRecomendada": "Anderson Rodrigues",
+   "numFornecedores": 2,
+   "media": 1293.49,
+   "confiabilidade": "ACEITÁVEL — 2 fornecedores",
+   "distanciaKmTabela": 73
+  },
+  {
+   "ibge": 3505708,
+   "cidadePlanilha": "Barueri",
+   "capacidadeKg": 14000,
+   "classe": "05 - Truck até 14.000 kg",
+   "precos": [
+    1382.84,
+    null,
+    1666.19,
+    null
+   ],
+   "melhorPreco": 1382.84,
+   "transportadoraRecomendada": "Anderson Rodrigues",
+   "numFornecedores": 2,
+   "media": 1524.51,
+   "confiabilidade": "ACEITÁVEL — 2 fornecedores",
+   "distanciaKmTabela": 73
+  },
+  {
+   "ibge": 3505708,
+   "cidadePlanilha": "Barueri",
+   "capacidadeKg": 27000,
+   "classe": "06 - Carreta até 27.000 kg",
+   "precos": [
+    null,
+    null,
+    2166.04,
+    null
+   ],
+   "melhorPreco": 2166.04,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 2166.04,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 73
+  },
+  {
+   "ibge": 3506003,
+   "cidadePlanilha": "Bauru",
+   "capacidadeKg": 600,
+   "classe": "01 - Leve até 600 kg",
+   "precos": [
+    null,
+    null,
+    null,
+    1118.08
+   ],
+   "melhorPreco": 1118.08,
+   "transportadoraRecomendada": "Walter e Valdir",
+   "numFornecedores": 1,
+   "media": 1118.08,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 282
+  },
+  {
+   "ibge": 3506003,
+   "cidadePlanilha": "Bauru",
+   "capacidadeKg": 1500,
+   "classe": "02 - Leve até 1.500 kg",
+   "precos": [
+    null,
+    null,
+    1999.42,
+    null
+   ],
+   "melhorPreco": 1999.42,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1999.42,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 282
+  },
+  {
+   "ibge": 3506003,
+   "cidadePlanilha": "Bauru",
+   "capacidadeKg": 3500,
+   "classe": "03 - 608 até 3.500 kg",
+   "precos": [
+    2930.66,
+    2623.09,
+    null,
+    null
+   ],
+   "melhorPreco": 2623.09,
+   "transportadoraRecomendada": "Marcelo Josias",
+   "numFornecedores": 2,
+   "media": 2776.88,
+   "confiabilidade": "ACEITÁVEL — 2 fornecedores",
+   "distanciaKmTabela": 282
+  },
+  {
+   "ibge": 3506003,
+   "cidadePlanilha": "Bauru",
+   "capacidadeKg": 6000,
+   "classe": "04 - Toco até 6.000 kg",
+   "precos": [
+    2930.66,
+    null,
+    3082.44,
+    null
+   ],
+   "melhorPreco": 2930.66,
+   "transportadoraRecomendada": "Anderson Rodrigues",
+   "numFornecedores": 2,
+   "media": 3006.55,
+   "confiabilidade": "ACEITÁVEL — 2 fornecedores",
+   "distanciaKmTabela": 282
+  },
+  {
+   "ibge": 3506003,
+   "cidadePlanilha": "Bauru",
+   "capacidadeKg": 14000,
+   "classe": "05 - Truck até 14.000 kg",
+   "precos": [
+    3785.68,
+    null,
+    3332.37,
+    null
+   ],
+   "melhorPreco": 3332.37,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 2,
+   "media": 3559.03,
+   "confiabilidade": "ACEITÁVEL — 2 fornecedores",
+   "distanciaKmTabela": 282
+  },
+  {
+   "ibge": 3506003,
+   "cidadePlanilha": "Bauru",
+   "capacidadeKg": 27000,
+   "classe": "06 - Carreta até 27.000 kg",
+   "precos": [
+    null,
+    null,
+    4998.56,
+    null
+   ],
+   "melhorPreco": 4998.56,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 4998.56,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 282
+  },
+  {
+   "ibge": 3506102,
+   "cidadePlanilha": "Bebedouro",
+   "capacidadeKg": 1500,
+   "classe": "02 - Leve até 1.500 kg",
+   "precos": [
+    null,
+    null,
+    2249.35,
+    null
+   ],
+   "melhorPreco": 2249.35,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 2249.35,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 312
+  },
+  {
+   "ibge": 3506102,
+   "cidadePlanilha": "Bebedouro",
+   "capacidadeKg": 6000,
+   "classe": "04 - Toco até 6.000 kg",
+   "precos": [
+    null,
+    null,
+    3498.99,
+    null
+   ],
+   "melhorPreco": 3498.99,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 3498.99,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 312
+  },
+  {
+   "ibge": 3506102,
+   "cidadePlanilha": "Bebedouro",
+   "capacidadeKg": 14000,
+   "classe": "05 - Truck até 14.000 kg",
+   "precos": [
+    null,
+    null,
+    3832.23,
+    null
+   ],
+   "melhorPreco": 3832.23,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 3832.23,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 312
+  },
+  {
+   "ibge": 3506102,
+   "cidadePlanilha": "Bebedouro",
+   "capacidadeKg": 27000,
+   "classe": "06 - Carreta até 27.000 kg",
+   "precos": [
+    null,
+    null,
+    5831.65,
+    null
+   ],
+   "melhorPreco": 5831.65,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 5831.65,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 312
+  },
+  {
+   "ibge": 3106200,
+   "cidadePlanilha": "Belo Horizonte",
+   "capacidadeKg": 600,
+   "classe": "01 - Leve até 600 kg",
+   "precos": [
+    null,
+    null,
+    null,
+    1927.16
+   ],
+   "melhorPreco": 1927.16,
+   "transportadoraRecomendada": "Walter e Valdir",
+   "numFornecedores": 1,
+   "media": 1927.16,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 573
+  },
+  {
+   "ibge": 3106200,
+   "cidadePlanilha": "Belo Horizonte",
+   "capacidadeKg": 1500,
+   "classe": "02 - Leve até 1.500 kg",
+   "precos": [
+    null,
+    null,
+    3208.41,
+    null
+   ],
+   "melhorPreco": 3208.41,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 3208.41,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 573
+  },
+  {
+   "ibge": 3106200,
+   "cidadePlanilha": "Belo Horizonte",
+   "capacidadeKg": 3500,
+   "classe": "03 - 608 até 3.500 kg",
+   "precos": [
+    5074.34,
+    3782.84,
+    null,
+    null
+   ],
+   "melhorPreco": 3782.84,
+   "transportadoraRecomendada": "Marcelo Josias",
+   "numFornecedores": 2,
+   "media": 4428.59,
+   "confiabilidade": "ACEITÁVEL — 2 fornecedores",
+   "distanciaKmTabela": 573
+  },
+  {
+   "ibge": 3106200,
+   "cidadePlanilha": "Belo Horizonte",
+   "capacidadeKg": 6000,
+   "classe": "04 - Toco até 6.000 kg",
+   "precos": [
+    5074.34,
+    null,
+    4915.25,
+    null
+   ],
+   "melhorPreco": 4915.25,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 2,
+   "media": 4994.79,
+   "confiabilidade": "ACEITÁVEL — 2 fornecedores",
+   "distanciaKmTabela": 573
+  },
+  {
+   "ibge": 3106200,
+   "cidadePlanilha": "Belo Horizonte",
+   "capacidadeKg": 14000,
+   "classe": "05 - Truck até 14.000 kg",
+   "precos": [
+    6475.9,
+    null,
+    5165.18,
+    null
+   ],
+   "melhorPreco": 5165.18,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 2,
+   "media": 5820.54,
+   "confiabilidade": "ACEITÁVEL — 2 fornecedores",
+   "distanciaKmTabela": 573
+  },
+  {
+   "ibge": 3106200,
+   "cidadePlanilha": "Belo Horizonte",
+   "capacidadeKg": 27000,
+   "classe": "06 - Carreta até 27.000 kg",
+   "precos": [
+    null,
+    null,
+    7497.84,
+    null
+   ],
+   "melhorPreco": 7497.84,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 7497.84,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 573
+  },
+  {
+   "ibge": 3507506,
+   "cidadePlanilha": "Botucatu",
+   "capacidadeKg": 1500,
+   "classe": "02 - Leve até 1.500 kg",
+   "precos": [
+    null,
+    null,
+    1582.88,
+    null
+   ],
+   "melhorPreco": 1582.88,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1582.88,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 226
+  },
+  {
+   "ibge": 3507506,
+   "cidadePlanilha": "Botucatu",
+   "capacidadeKg": 6000,
+   "classe": "04 - Toco até 6.000 kg",
+   "precos": [
+    null,
+    null,
+    3165.75,
+    null
+   ],
+   "melhorPreco": 3165.75,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 3165.75,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 226
+  },
+  {
+   "ibge": 3507506,
+   "cidadePlanilha": "Botucatu",
+   "capacidadeKg": 14000,
+   "classe": "05 - Truck até 14.000 kg",
+   "precos": [
+    null,
+    null,
+    3498.99,
+    null
+   ],
+   "melhorPreco": 3498.99,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 3498.99,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 226
+  },
+  {
+   "ibge": 3507506,
+   "cidadePlanilha": "Botucatu",
+   "capacidadeKg": 27000,
+   "classe": "06 - Carreta até 27.000 kg",
+   "precos": [
+    null,
+    null,
+    4665.32,
+    null
+   ],
+   "melhorPreco": 4665.32,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 4665.32,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 226
+  },
+  {
+   "ibge": 3507605,
+   "cidadePlanilha": "Braganca Paulista",
+   "capacidadeKg": 1500,
+   "classe": "02 - Leve até 1.500 kg",
+   "precos": [
+    null,
+    null,
+    1166.33,
+    null
+   ],
+   "melhorPreco": 1166.33,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1166.33,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 57
+  },
+  {
+   "ibge": 3507605,
+   "cidadePlanilha": "Braganca Paulista",
+   "capacidadeKg": 6000,
+   "classe": "04 - Toco até 6.000 kg",
+   "precos": [
+    null,
+    null,
+    1582.88,
+    null
+   ],
+   "melhorPreco": 1582.88,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1582.88,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 57
+  },
+  {
+   "ibge": 3507605,
+   "cidadePlanilha": "Braganca Paulista",
+   "capacidadeKg": 14000,
+   "classe": "05 - Truck até 14.000 kg",
+   "precos": [
+    null,
+    null,
+    1666.19,
+    null
+   ],
+   "melhorPreco": 1666.19,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1666.19,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 57
+  },
+  {
+   "ibge": 3507605,
+   "cidadePlanilha": "Braganca Paulista",
+   "capacidadeKg": 27000,
+   "classe": "06 - Carreta até 27.000 kg",
+   "precos": [
+    null,
+    null,
+    2166.04,
+    null
+   ],
+   "melhorPreco": 2166.04,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 2166.04,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 57
+  },
+  {
+   "ibge": 3508405,
+   "cidadePlanilha": "Cabreuva",
+   "capacidadeKg": 1500,
+   "classe": "02 - Leve até 1.500 kg",
+   "precos": [
+    null,
+    null,
+    916.4,
+    null
+   ],
+   "melhorPreco": 916.4,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 916.4,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 48
+  },
+  {
+   "ibge": 3508405,
+   "cidadePlanilha": "Cabreuva",
+   "capacidadeKg": 6000,
+   "classe": "04 - Toco até 6.000 kg",
+   "precos": [
+    null,
+    null,
+    1332.95,
+    null
+   ],
+   "melhorPreco": 1332.95,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1332.95,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 48
+  },
+  {
+   "ibge": 3508405,
+   "cidadePlanilha": "Cabreuva",
+   "capacidadeKg": 14000,
+   "classe": "05 - Truck até 14.000 kg",
+   "precos": [
+    null,
+    null,
+    1499.57,
+    null
+   ],
+   "melhorPreco": 1499.57,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1499.57,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 48
+  },
+  {
+   "ibge": 3508405,
+   "cidadePlanilha": "Cabreuva",
+   "capacidadeKg": 27000,
+   "classe": "06 - Carreta até 27.000 kg",
+   "precos": [
+    null,
+    null,
+    1999.42,
+    null
+   ],
+   "melhorPreco": 1999.42,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1999.42,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 48
+  },
+  {
+   "ibge": 3508603,
+   "cidadePlanilha": "Cachoeira Paulista",
+   "capacidadeKg": 1500,
+   "classe": "02 - Leve até 1.500 kg",
+   "precos": [
+    null,
+    null,
+    2082.73,
+    null
+   ],
+   "melhorPreco": 2082.73,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 2082.73,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 256
+  },
+  {
+   "ibge": 3508603,
+   "cidadePlanilha": "Cachoeira Paulista",
+   "capacidadeKg": 6000,
+   "classe": "04 - Toco até 6.000 kg",
+   "precos": [
+    null,
+    null,
+    3165.75,
+    null
+   ],
+   "melhorPreco": 3165.75,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 3165.75,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 256
+  },
+  {
+   "ibge": 3508603,
+   "cidadePlanilha": "Cachoeira Paulista",
+   "capacidadeKg": 14000,
+   "classe": "05 - Truck até 14.000 kg",
+   "precos": [
+    null,
+    null,
+    3332.37,
+    null
+   ],
+   "melhorPreco": 3332.37,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 3332.37,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 256
+  },
+  {
+   "ibge": 3508603,
+   "cidadePlanilha": "Cachoeira Paulista",
+   "capacidadeKg": 27000,
+   "classe": "06 - Carreta até 27.000 kg",
+   "precos": [
+    null,
+    null,
+    5165.18,
+    null
+   ],
+   "melhorPreco": 5165.18,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 5165.18,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 256
+  },
+  {
+   "ibge": 3509205,
+   "cidadePlanilha": "Cajamar",
+   "capacidadeKg": 1500,
+   "classe": "02 - Leve até 1.500 kg",
+   "precos": [
+    null,
+    null,
+    916.4,
+    null
+   ],
+   "melhorPreco": 916.4,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 916.4,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 46
+  },
+  {
+   "ibge": 3509205,
+   "cidadePlanilha": "Cajamar",
+   "capacidadeKg": 3500,
+   "classe": "03 - 608 até 3.500 kg",
+   "precos": [
+    803.58,
+    573.21,
+    null,
+    null
+   ],
+   "melhorPreco": 573.21,
+   "transportadoraRecomendada": "Marcelo Josias",
+   "numFornecedores": 2,
+   "media": 688.39,
+   "confiabilidade": "ACEITÁVEL — 2 fornecedores",
+   "distanciaKmTabela": 46
+  },
+  {
+   "ibge": 3509205,
+   "cidadePlanilha": "Cajamar",
+   "capacidadeKg": 6000,
+   "classe": "04 - Toco até 6.000 kg",
+   "precos": [
+    803.58,
+    null,
+    1332.95,
+    null
+   ],
+   "melhorPreco": 803.58,
+   "transportadoraRecomendada": "Anderson Rodrigues",
+   "numFornecedores": 2,
+   "media": 1068.26,
+   "confiabilidade": "ACEITÁVEL — 2 fornecedores",
+   "distanciaKmTabela": 46
+  },
+  {
+   "ibge": 3509205,
+   "cidadePlanilha": "Cajamar",
+   "capacidadeKg": 14000,
+   "classe": "05 - Truck até 14.000 kg",
+   "precos": [
+    992.09,
+    null,
+    1499.57,
+    null
+   ],
+   "melhorPreco": 992.09,
+   "transportadoraRecomendada": "Anderson Rodrigues",
+   "numFornecedores": 2,
+   "media": 1245.83,
+   "confiabilidade": "ACEITÁVEL — 2 fornecedores",
+   "distanciaKmTabela": 46
+  },
+  {
+   "ibge": 3509205,
+   "cidadePlanilha": "Cajamar",
+   "capacidadeKg": 27000,
+   "classe": "06 - Carreta até 27.000 kg",
+   "precos": [
+    null,
+    null,
+    1999.42,
+    null
+   ],
+   "melhorPreco": 1999.42,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1999.42,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 46
+  },
+  {
+   "ibge": 3509502,
+   "cidadePlanilha": "Campinas",
+   "capacidadeKg": 600,
+   "classe": "01 - Leve até 600 kg",
+   "precos": [
+    null,
+    null,
+    null,
+    210.99
+   ],
+   "melhorPreco": 210.99,
+   "transportadoraRecomendada": "Walter e Valdir",
+   "numFornecedores": 1,
+   "media": 210.99,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 23
+  },
+  {
+   "ibge": 3509502,
+   "cidadePlanilha": "Campinas",
+   "capacidadeKg": 1500,
+   "classe": "02 - Leve até 1.500 kg",
+   "precos": [
+    null,
+    null,
+    666.47,
+    null
+   ],
+   "melhorPreco": 666.47,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 666.47,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 23
+  },
+  {
+   "ibge": 3509502,
+   "cidadePlanilha": "Campinas",
+   "capacidadeKg": 3500,
+   "classe": "03 - 608 até 3.500 kg",
+   "precos": [
+    682.11,
+    527.96,
+    null,
+    null
+   ],
+   "melhorPreco": 527.96,
+   "transportadoraRecomendada": "Marcelo Josias",
+   "numFornecedores": 2,
+   "media": 605.04,
+   "confiabilidade": "ACEITÁVEL — 2 fornecedores",
+   "distanciaKmTabela": 23
+  },
+  {
+   "ibge": 3509502,
+   "cidadePlanilha": "Campinas",
+   "capacidadeKg": 6000,
+   "classe": "04 - Toco até 6.000 kg",
+   "precos": [
+    682.11,
+    null,
+    999.71,
+    null
+   ],
+   "melhorPreco": 682.11,
+   "transportadoraRecomendada": "Anderson Rodrigues",
+   "numFornecedores": 2,
+   "media": 840.91,
+   "confiabilidade": "ACEITÁVEL — 2 fornecedores",
+   "distanciaKmTabela": 23
+  },
+  {
+   "ibge": 3509502,
+   "cidadePlanilha": "Campinas",
+   "capacidadeKg": 14000,
+   "classe": "05 - Truck até 14.000 kg",
+   "precos": [
+    874.64,
+    null,
+    1083.02,
+    null
+   ],
+   "melhorPreco": 874.64,
+   "transportadoraRecomendada": "Anderson Rodrigues",
+   "numFornecedores": 2,
+   "media": 978.83,
+   "confiabilidade": "ACEITÁVEL — 2 fornecedores",
+   "distanciaKmTabela": 23
+  },
+  {
+   "ibge": 3509502,
+   "cidadePlanilha": "Campinas",
+   "capacidadeKg": 27000,
+   "classe": "06 - Carreta até 27.000 kg",
+   "precos": [
+    null,
+    null,
+    1666.19,
+    null
+   ],
+   "melhorPreco": 1666.19,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1666.19,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 23
+  },
+  {
+   "ibge": 4104204,
+   "cidadePlanilha": "Campo Largo",
+   "capacidadeKg": 1500,
+   "classe": "02 - Leve até 1.500 kg",
+   "precos": [
+    null,
+    null,
+    3207.41,
+    null
+   ],
+   "melhorPreco": 3207.41,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 3207.41,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 491
+  },
+  {
+   "ibge": 4104204,
+   "cidadePlanilha": "Campo Largo",
+   "capacidadeKg": 6000,
+   "classe": "04 - Toco até 6.000 kg",
+   "precos": [
+    null,
+    null,
+    4673.65,
+    null
+   ],
+   "melhorPreco": 4673.65,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 4673.65,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 491
+  },
+  {
+   "ibge": 4104204,
+   "cidadePlanilha": "Campo Largo",
+   "capacidadeKg": 14000,
+   "classe": "05 - Truck até 14.000 kg",
+   "precos": [
+    null,
+    null,
+    4948.57,
+    null
+   ],
+   "melhorPreco": 4948.57,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 4948.57,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 491
+  },
+  {
+   "ibge": 4104204,
+   "cidadePlanilha": "Campo Largo",
+   "capacidadeKg": 27000,
+   "classe": "06 - Carreta até 27.000 kg",
+   "precos": [
+    null,
+    null,
+    6414.82,
+    null
+   ],
+   "melhorPreco": 6414.82,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 6414.82,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 491
+  },
+  {
+   "ibge": 3510203,
+   "cidadePlanilha": "Capao Bonito",
+   "capacidadeKg": 1500,
+   "classe": "02 - Leve até 1.500 kg",
+   "precos": [
+    null,
+    null,
+    1499.57,
+    null
+   ],
+   "melhorPreco": 1499.57,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1499.57,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 220
+  },
+  {
+   "ibge": 3510203,
+   "cidadePlanilha": "Capao Bonito",
+   "capacidadeKg": 6000,
+   "classe": "04 - Toco até 6.000 kg",
+   "precos": [
+    null,
+    null,
+    2999.13,
+    null
+   ],
+   "melhorPreco": 2999.13,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 2999.13,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 220
+  },
+  {
+   "ibge": 3510203,
+   "cidadePlanilha": "Capao Bonito",
+   "capacidadeKg": 14000,
+   "classe": "05 - Truck até 14.000 kg",
+   "precos": [
+    null,
+    null,
+    3165.75,
+    null
+   ],
+   "melhorPreco": 3165.75,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 3165.75,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 220
+  },
+  {
+   "ibge": 3510203,
+   "cidadePlanilha": "Capao Bonito",
+   "capacidadeKg": 27000,
+   "classe": "06 - Carreta até 27.000 kg",
+   "precos": [
+    null,
+    null,
+    4398.73,
+    null
+   ],
+   "melhorPreco": 4398.73,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 4398.73,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 220
+  },
+  {
+   "ibge": 3510609,
+   "cidadePlanilha": "Carapicuiba",
+   "capacidadeKg": 600,
+   "classe": "01 - Leve até 600 kg",
+   "precos": [
+    null,
+    null,
+    null,
+    353.52
+   ],
+   "melhorPreco": 353.52,
+   "transportadoraRecomendada": "Walter e Valdir",
+   "numFornecedores": 1,
+   "media": 353.52,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 69
+  },
+  {
+   "ibge": 3510609,
+   "cidadePlanilha": "Carapicuiba",
+   "capacidadeKg": 1500,
+   "classe": "02 - Leve até 1.500 kg",
+   "precos": [
+    null,
+    null,
+    1033.04,
+    null
+   ],
+   "melhorPreco": 1033.04,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1033.04,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 69
+  },
+  {
+   "ibge": 3510609,
+   "cidadePlanilha": "Carapicuiba",
+   "capacidadeKg": 3500,
+   "classe": "03 - 608 até 3.500 kg",
+   "precos": [
+    1055.43,
+    749.63,
+    null,
+    null
+   ],
+   "melhorPreco": 749.63,
+   "transportadoraRecomendada": "Marcelo Josias",
+   "numFornecedores": 2,
+   "media": 902.53,
+   "confiabilidade": "ACEITÁVEL — 2 fornecedores",
+   "distanciaKmTabela": 69
+  },
+  {
+   "ibge": 3510609,
+   "cidadePlanilha": "Carapicuiba",
+   "capacidadeKg": 6000,
+   "classe": "04 - Toco até 6.000 kg",
+   "precos": [
+    1055.43,
+    null,
+    1499.57,
+    null
+   ],
+   "melhorPreco": 1055.43,
+   "transportadoraRecomendada": "Anderson Rodrigues",
+   "numFornecedores": 2,
+   "media": 1277.5,
+   "confiabilidade": "ACEITÁVEL — 2 fornecedores",
+   "distanciaKmTabela": 69
+  },
+  {
+   "ibge": 3510609,
+   "cidadePlanilha": "Carapicuiba",
+   "capacidadeKg": 14000,
+   "classe": "05 - Truck até 14.000 kg",
+   "precos": [
+    1356.25,
+    null,
+    1666.19,
+    null
+   ],
+   "melhorPreco": 1356.25,
+   "transportadoraRecomendada": "Anderson Rodrigues",
+   "numFornecedores": 2,
+   "media": 1511.22,
+   "confiabilidade": "ACEITÁVEL — 2 fornecedores",
+   "distanciaKmTabela": 69
+  },
+  {
+   "ibge": 3510609,
+   "cidadePlanilha": "Carapicuiba",
+   "capacidadeKg": 27000,
+   "classe": "06 - Carreta até 27.000 kg",
+   "precos": [
+    null,
+    null,
+    2249.35,
+    null
+   ],
+   "melhorPreco": 2249.35,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 2249.35,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 69
+  },
+  {
+   "ibge": 3511508,
+   "cidadePlanilha": "Cerquilho",
+   "capacidadeKg": 1500,
+   "classe": "02 - Leve até 1.500 kg",
+   "precos": [
+    null,
+    null,
+    1499.57,
+    null
+   ],
+   "melhorPreco": 1499.57,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1499.57,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 113
+  },
+  {
+   "ibge": 3511508,
+   "cidadePlanilha": "Cerquilho",
+   "capacidadeKg": 6000,
+   "classe": "04 - Toco até 6.000 kg",
+   "precos": [
+    null,
+    null,
+    2249.35,
+    null
+   ],
+   "melhorPreco": 2249.35,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 2249.35,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 113
+  },
+  {
+   "ibge": 3511508,
+   "cidadePlanilha": "Cerquilho",
+   "capacidadeKg": 14000,
+   "classe": "05 - Truck até 14.000 kg",
+   "precos": [
+    null,
+    null,
+    2499.28,
+    null
+   ],
+   "melhorPreco": 2499.28,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 2499.28,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 113
+  },
+  {
+   "ibge": 3511508,
+   "cidadePlanilha": "Cerquilho",
+   "capacidadeKg": 27000,
+   "classe": "06 - Carreta até 27.000 kg",
+   "precos": [
+    null,
+    null,
+    2999.13,
+    null
+   ],
+   "melhorPreco": 2999.13,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 2999.13,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 113
+  },
+  {
+   "ibge": 3118601,
+   "cidadePlanilha": "Contagem",
+   "capacidadeKg": 600,
+   "classe": "01 - Leve até 600 kg",
+   "precos": [
+    null,
+    null,
+    null,
+    1899.1
+   ],
+   "melhorPreco": 1899.1,
+   "transportadoraRecomendada": "Walter e Valdir",
+   "numFornecedores": 1,
+   "media": 1899.1,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 572
+  },
+  {
+   "ibge": 3513009,
+   "cidadePlanilha": "Cotia",
+   "capacidadeKg": 600,
+   "classe": "01 - Leve até 600 kg",
+   "precos": [
+    null,
+    null,
+    null,
+    444.01
+   ],
+   "melhorPreco": 444.01,
+   "transportadoraRecomendada": "Walter e Valdir",
+   "numFornecedores": 1,
+   "media": 444.01,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 87
+  },
+  {
+   "ibge": 3513009,
+   "cidadePlanilha": "Cotia",
+   "capacidadeKg": 1500,
+   "classe": "02 - Leve até 1.500 kg",
+   "precos": [
+    null,
+    null,
+    1166.33,
+    null
+   ],
+   "melhorPreco": 1166.33,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1166.33,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 87
+  },
+  {
+   "ibge": 3513009,
+   "cidadePlanilha": "Cotia",
+   "capacidadeKg": 6000,
+   "classe": "04 - Toco até 6.000 kg",
+   "precos": [
+    null,
+    null,
+    1582.88,
+    null
+   ],
+   "melhorPreco": 1582.88,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1582.88,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 87
+  },
+  {
+   "ibge": 3513009,
+   "cidadePlanilha": "Cotia",
+   "capacidadeKg": 14000,
+   "classe": "05 - Truck até 14.000 kg",
+   "precos": [
+    null,
+    null,
+    1799.48,
+    null
+   ],
+   "melhorPreco": 1799.48,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1799.48,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 87
+  },
+  {
+   "ibge": 3513009,
+   "cidadePlanilha": "Cotia",
+   "capacidadeKg": 27000,
+   "classe": "06 - Carreta até 27.000 kg",
+   "precos": [
+    null,
+    null,
+    2499.28,
+    null
+   ],
+   "melhorPreco": 2499.28,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 2499.28,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 87
+  },
+  {
+   "ibge": 3513504,
+   "cidadePlanilha": "Cubatao",
+   "capacidadeKg": 1500,
+   "classe": "02 - Leve até 1.500 kg",
+   "precos": [
+    null,
+    null,
+    1416.26,
+    null
+   ],
+   "melhorPreco": 1416.26,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1416.26,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 140
+  },
+  {
+   "ibge": 3513504,
+   "cidadePlanilha": "Cubatao",
+   "capacidadeKg": 6000,
+   "classe": "04 - Toco até 6.000 kg",
+   "precos": [
+    null,
+    null,
+    2749.21,
+    null
+   ],
+   "melhorPreco": 2749.21,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 2749.21,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 140
+  },
+  {
+   "ibge": 3513504,
+   "cidadePlanilha": "Cubatao",
+   "capacidadeKg": 14000,
+   "classe": "05 - Truck até 14.000 kg",
+   "precos": [
+    null,
+    null,
+    3082.44,
+    null
+   ],
+   "melhorPreco": 3082.44,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 3082.44,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 140
+  },
+  {
+   "ibge": 3513504,
+   "cidadePlanilha": "Cubatao",
+   "capacidadeKg": 27000,
+   "classe": "06 - Carreta até 27.000 kg",
+   "precos": [
+    null,
+    null,
+    4165.46,
+    null
+   ],
+   "melhorPreco": 4165.46,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 4165.46,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 140
+  },
+  {
+   "ibge": 4106902,
+   "cidadePlanilha": "Curitiba",
+   "capacidadeKg": 600,
+   "classe": "01 - Leve até 600 kg",
+   "precos": [
+    null,
+    null,
+    null,
+    1771.5
+   ],
+   "melhorPreco": 1771.5,
+   "transportadoraRecomendada": "Walter e Valdir",
+   "numFornecedores": 1,
+   "media": 1771.5,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 461
+  },
+  {
+   "ibge": 4106902,
+   "cidadePlanilha": "Curitiba",
+   "capacidadeKg": 1500,
+   "classe": "02 - Leve até 1.500 kg",
+   "precos": [
+    null,
+    null,
+    2915.83,
+    null
+   ],
+   "melhorPreco": 2915.83,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 2915.83,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 461
+  },
+  {
+   "ibge": 4106902,
+   "cidadePlanilha": "Curitiba",
+   "capacidadeKg": 3500,
+   "classe": "03 - 608 até 3.500 kg",
+   "precos": [
+    4152.21,
+    3129.17,
+    null,
+    null
+   ],
+   "melhorPreco": 3129.17,
+   "transportadoraRecomendada": "Marcelo Josias",
+   "numFornecedores": 2,
+   "media": 3640.69,
+   "confiabilidade": "ACEITÁVEL — 2 fornecedores",
+   "distanciaKmTabela": 461
+  },
+  {
+   "ibge": 4106902,
+   "cidadePlanilha": "Curitiba",
+   "capacidadeKg": 6000,
+   "classe": "04 - Toco até 6.000 kg",
+   "precos": [
+    4152.21,
+    null,
+    4248.77,
+    null
+   ],
+   "melhorPreco": 4152.21,
+   "transportadoraRecomendada": "Anderson Rodrigues",
+   "numFornecedores": 2,
+   "media": 4200.49,
+   "confiabilidade": "ACEITÁVEL — 2 fornecedores",
+   "distanciaKmTabela": 461
+  },
+  {
+   "ibge": 4106902,
+   "cidadePlanilha": "Curitiba",
+   "capacidadeKg": 14000,
+   "classe": "05 - Truck até 14.000 kg",
+   "precos": [
+    5394.52,
+    null,
+    4498.7,
+    null
+   ],
+   "melhorPreco": 4498.7,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 2,
+   "media": 4946.61,
+   "confiabilidade": "ACEITÁVEL — 2 fornecedores",
+   "distanciaKmTabela": 461
+  },
+  {
+   "ibge": 4106902,
+   "cidadePlanilha": "Curitiba",
+   "capacidadeKg": 27000,
+   "classe": "06 - Carreta até 27.000 kg",
+   "precos": [
+    null,
+    null,
+    5831.65,
+    null
+   ],
+   "melhorPreco": 5831.65,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 5831.65,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 461
+  },
+  {
+   "ibge": 3513801,
+   "cidadePlanilha": "Diadema",
+   "capacidadeKg": 600,
+   "classe": "01 - Leve até 600 kg",
+   "precos": [
+    null,
+    null,
+    null,
+    464.01
+   ],
+   "melhorPreco": 464.01,
+   "transportadoraRecomendada": "Walter e Valdir",
+   "numFornecedores": 1,
+   "media": 464.01,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 95
+  },
+  {
+   "ibge": 3513801,
+   "cidadePlanilha": "Diadema",
+   "capacidadeKg": 1500,
+   "classe": "02 - Leve até 1.500 kg",
+   "precos": [
+    null,
+    null,
+    1299.62,
+    null
+   ],
+   "melhorPreco": 1299.62,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1299.62,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 95
+  },
+  {
+   "ibge": 3513801,
+   "cidadePlanilha": "Diadema",
+   "capacidadeKg": 3500,
+   "classe": "03 - 608 até 3.500 kg",
+   "precos": [
+    1244.87,
+    799.11,
+    null,
+    null
+   ],
+   "melhorPreco": 799.11,
+   "transportadoraRecomendada": "Marcelo Josias",
+   "numFornecedores": 2,
+   "media": 1021.99,
+   "confiabilidade": "ACEITÁVEL — 2 fornecedores",
+   "distanciaKmTabela": 95
+  },
+  {
+   "ibge": 3513801,
+   "cidadePlanilha": "Diadema",
+   "capacidadeKg": 6000,
+   "classe": "04 - Toco até 6.000 kg",
+   "precos": [
+    1244.87,
+    null,
+    1916.11,
+    null
+   ],
+   "melhorPreco": 1244.87,
+   "transportadoraRecomendada": "Anderson Rodrigues",
+   "numFornecedores": 2,
+   "media": 1580.49,
+   "confiabilidade": "ACEITÁVEL — 2 fornecedores",
+   "distanciaKmTabela": 95
+  },
+  {
+   "ibge": 3513801,
+   "cidadePlanilha": "Diadema",
+   "capacidadeKg": 14000,
+   "classe": "05 - Truck até 14.000 kg",
+   "precos": [
+    1571.58,
+    null,
+    2082.73,
+    null
+   ],
+   "melhorPreco": 1571.58,
+   "transportadoraRecomendada": "Anderson Rodrigues",
+   "numFornecedores": 2,
+   "media": 1827.16,
+   "confiabilidade": "ACEITÁVEL — 2 fornecedores",
+   "distanciaKmTabela": 95
+  },
+  {
+   "ibge": 3513801,
+   "cidadePlanilha": "Diadema",
+   "capacidadeKg": 27000,
+   "classe": "06 - Carreta até 27.000 kg",
+   "precos": [
+    null,
+    null,
+    2832.52,
+    null
+   ],
+   "melhorPreco": 2832.52,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 2832.52,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 95
+  },
+  {
+   "ibge": 3301702,
+   "cidadePlanilha": "Duque de Caxias",
+   "capacidadeKg": 600,
+   "classe": "01 - Leve até 600 kg",
+   "precos": [
+    null,
+    null,
+    null,
+    1919.91
+   ],
+   "melhorPreco": 1919.91,
+   "transportadoraRecomendada": "Walter e Valdir",
+   "numFornecedores": 1,
+   "media": 1919.91,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 490
+  },
+  {
+   "ibge": 3301702,
+   "cidadePlanilha": "Duque de Caxias",
+   "capacidadeKg": 1500,
+   "classe": "02 - Leve até 1.500 kg",
+   "precos": [
+    null,
+    null,
+    3498.99,
+    null
+   ],
+   "melhorPreco": 3498.99,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 3498.99,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 490
+  },
+  {
+   "ibge": 3301702,
+   "cidadePlanilha": "Duque de Caxias",
+   "capacidadeKg": 6000,
+   "classe": "04 - Toco até 6.000 kg",
+   "precos": [
+    null,
+    null,
+    5415.1,
+    null
+   ],
+   "melhorPreco": 5415.1,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 5415.1,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 490
+  },
+  {
+   "ibge": 3301702,
+   "cidadePlanilha": "Duque de Caxias",
+   "capacidadeKg": 14000,
+   "classe": "05 - Truck até 14.000 kg",
+   "precos": [
+    null,
+    null,
+    5665.03,
+    null
+   ],
+   "melhorPreco": 5665.03,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 5665.03,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 490
+  },
+  {
+   "ibge": 3301702,
+   "cidadePlanilha": "Duque de Caxias",
+   "capacidadeKg": 27000,
+   "classe": "06 - Carreta até 27.000 kg",
+   "precos": [
+    null,
+    null,
+    7664.45,
+    null
+   ],
+   "melhorPreco": 7664.45,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 7664.45,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 490
+  },
+  {
+   "ibge": 3515004,
+   "cidadePlanilha": "Embu",
+   "capacidadeKg": 600,
+   "classe": "01 - Leve até 600 kg",
+   "precos": [
+    null,
+    null,
+    null,
+    444.01
+   ],
+   "melhorPreco": 444.01,
+   "transportadoraRecomendada": "Walter e Valdir",
+   "numFornecedores": 1,
+   "media": 444.01,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 84
+  },
+  {
+   "ibge": 3515004,
+   "cidadePlanilha": "Embu",
+   "capacidadeKg": 3500,
+   "classe": "03 - 608 até 3.500 kg",
+   "precos": [
+    1164.35,
+    800.91,
+    null,
+    null
+   ],
+   "melhorPreco": 800.91,
+   "transportadoraRecomendada": "Marcelo Josias",
+   "numFornecedores": 2,
+   "media": 982.63,
+   "confiabilidade": "ACEITÁVEL — 2 fornecedores",
+   "distanciaKmTabela": 84
+  },
+  {
+   "ibge": 3515004,
+   "cidadePlanilha": "Embu",
+   "capacidadeKg": 6000,
+   "classe": "04 - Toco até 6.000 kg",
+   "precos": [
+    1164.35,
+    null,
+    null,
+    null
+   ],
+   "melhorPreco": 1164.35,
+   "transportadoraRecomendada": "Anderson Rodrigues",
+   "numFornecedores": 1,
+   "media": 1164.35,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 84
+  },
+  {
+   "ibge": 3515004,
+   "cidadePlanilha": "Embu",
+   "capacidadeKg": 14000,
+   "classe": "05 - Truck até 14.000 kg",
+   "precos": [
+    1469.32,
+    null,
+    null,
+    null
+   ],
+   "melhorPreco": 1469.32,
+   "transportadoraRecomendada": "Anderson Rodrigues",
+   "numFornecedores": 1,
+   "media": 1469.32,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 84
+  },
+  {
+   "ibge": 3515004,
+   "cidadePlanilha": "Embu das Artes",
+   "capacidadeKg": 1500,
+   "classe": "02 - Leve até 1.500 kg",
+   "precos": [
+    null,
+    null,
+    1199.65,
+    null
+   ],
+   "melhorPreco": 1199.65,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1199.65,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 84
+  },
+  {
+   "ibge": 3515004,
+   "cidadePlanilha": "Embu das Artes",
+   "capacidadeKg": 6000,
+   "classe": "04 - Toco até 6.000 kg",
+   "precos": [
+    null,
+    null,
+    1582.88,
+    null
+   ],
+   "melhorPreco": 1582.88,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1582.88,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 84
+  },
+  {
+   "ibge": 3515004,
+   "cidadePlanilha": "Embu das Artes",
+   "capacidadeKg": 14000,
+   "classe": "05 - Truck até 14.000 kg",
+   "precos": [
+    null,
+    null,
+    1749.5,
+    null
+   ],
+   "melhorPreco": 1749.5,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1749.5,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 84
+  },
+  {
+   "ibge": 3515004,
+   "cidadePlanilha": "Embu das Artes",
+   "capacidadeKg": 27000,
+   "classe": "06 - Carreta até 27.000 kg",
+   "precos": [
+    null,
+    null,
+    2499.28,
+    null
+   ],
+   "melhorPreco": 2499.28,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 2499.28,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 84
+  },
+  {
+   "ibge": 4205407,
+   "cidadePlanilha": "Florianopolis",
+   "capacidadeKg": 600,
+   "classe": "01 - Leve até 600 kg",
+   "precos": [
+    null,
+    null,
+    null,
+    2729.05
+   ],
+   "melhorPreco": 2729.05,
+   "transportadoraRecomendada": "Walter e Valdir",
+   "numFornecedores": 1,
+   "media": 2729.05,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 753
+  },
+  {
+   "ibge": 3516200,
+   "cidadePlanilha": "Franca",
+   "capacidadeKg": 1500,
+   "classe": "02 - Leve até 1.500 kg",
+   "precos": [
+    null,
+    null,
+    2332.66,
+    null
+   ],
+   "melhorPreco": 2332.66,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 2332.66,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 326
+  },
+  {
+   "ibge": 3516200,
+   "cidadePlanilha": "Franca",
+   "capacidadeKg": 6000,
+   "classe": "04 - Toco até 6.000 kg",
+   "precos": [
+    null,
+    null,
+    3665.61,
+    null
+   ],
+   "melhorPreco": 3665.61,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 3665.61,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 326
+  },
+  {
+   "ibge": 3516200,
+   "cidadePlanilha": "Franca",
+   "capacidadeKg": 14000,
+   "classe": "05 - Truck até 14.000 kg",
+   "precos": [
+    null,
+    null,
+    3998.85,
+    null
+   ],
+   "melhorPreco": 3998.85,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 3998.85,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 326
+  },
+  {
+   "ibge": 3516200,
+   "cidadePlanilha": "Franca",
+   "capacidadeKg": 27000,
+   "classe": "06 - Carreta até 27.000 kg",
+   "precos": [
+    null,
+    null,
+    6498.12,
+    null
+   ],
+   "melhorPreco": 6498.12,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 6498.12,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 326
+  },
+  {
+   "ibge": 3518404,
+   "cidadePlanilha": "Guaratingueta",
+   "capacidadeKg": 600,
+   "classe": "01 - Leve até 600 kg",
+   "precos": [
+    null,
+    null,
+    null,
+    1017.87
+   ],
+   "melhorPreco": 1017.87,
+   "transportadoraRecomendada": "Walter e Valdir",
+   "numFornecedores": 1,
+   "media": 1017.87,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 229
+  },
+  {
+   "ibge": 3518404,
+   "cidadePlanilha": "Guaratingueta",
+   "capacidadeKg": 1500,
+   "classe": "02 - Leve até 1.500 kg",
+   "precos": [
+    null,
+    null,
+    1499.57,
+    null
+   ],
+   "melhorPreco": 1499.57,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1499.57,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 229
+  },
+  {
+   "ibge": 3518404,
+   "cidadePlanilha": "Guaratingueta",
+   "capacidadeKg": 3500,
+   "classe": "03 - 608 até 3.500 kg",
+   "precos": [
+    2409.15,
+    1764.99,
+    null,
+    null
+   ],
+   "melhorPreco": 1764.99,
+   "transportadoraRecomendada": "Marcelo Josias",
+   "numFornecedores": 2,
+   "media": 2087.07,
+   "confiabilidade": "ACEITÁVEL — 2 fornecedores",
+   "distanciaKmTabela": 229
+  },
+  {
+   "ibge": 3518404,
+   "cidadePlanilha": "Guaratingueta",
+   "capacidadeKg": 6000,
+   "classe": "04 - Toco até 6.000 kg",
+   "precos": [
+    2409.15,
+    null,
+    3165.75,
+    null
+   ],
+   "melhorPreco": 2409.15,
+   "transportadoraRecomendada": "Anderson Rodrigues",
+   "numFornecedores": 2,
+   "media": 2787.45,
+   "confiabilidade": "ACEITÁVEL — 2 fornecedores",
+   "distanciaKmTabela": 229
+  },
+  {
+   "ibge": 3518404,
+   "cidadePlanilha": "Guaratingueta",
+   "capacidadeKg": 14000,
+   "classe": "05 - Truck até 14.000 kg",
+   "precos": [
+    3092.58,
+    null,
+    3498.99,
+    null
+   ],
+   "melhorPreco": 3092.58,
+   "transportadoraRecomendada": "Anderson Rodrigues",
+   "numFornecedores": 2,
+   "media": 3295.79,
+   "confiabilidade": "ACEITÁVEL — 2 fornecedores",
+   "distanciaKmTabela": 229
+  },
+  {
+   "ibge": 3518404,
+   "cidadePlanilha": "Guaratingueta",
+   "capacidadeKg": 27000,
+   "classe": "06 - Carreta até 27.000 kg",
+   "precos": [
+    null,
+    null,
+    4665.32,
+    null
+   ],
+   "melhorPreco": 4665.32,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 4665.32,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 229
+  },
+  {
+   "ibge": 3518800,
+   "cidadePlanilha": "Guarulhos",
+   "capacidadeKg": 600,
+   "classe": "01 - Leve até 600 kg",
+   "precos": [
+    null,
+    null,
+    null,
+    436.71
+   ],
+   "melhorPreco": 436.71,
+   "transportadoraRecomendada": "Walter e Valdir",
+   "numFornecedores": 1,
+   "media": 436.71,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 91
+  },
+  {
+   "ibge": 3518800,
+   "cidadePlanilha": "Guarulhos",
+   "capacidadeKg": 1500,
+   "classe": "02 - Leve até 1.500 kg",
+   "precos": [
+    null,
+    null,
+    1166.33,
+    null
+   ],
+   "melhorPreco": 1166.33,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1166.33,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 91
+  },
+  {
+   "ibge": 3518800,
+   "cidadePlanilha": "Guarulhos",
+   "capacidadeKg": 3500,
+   "classe": "03 - 608 até 3.500 kg",
+   "precos": [
+    1202.48,
+    818.2,
+    null,
+    null
+   ],
+   "melhorPreco": 818.2,
+   "transportadoraRecomendada": "Marcelo Josias",
+   "numFornecedores": 2,
+   "media": 1010.34,
+   "confiabilidade": "ACEITÁVEL — 2 fornecedores",
+   "distanciaKmTabela": 91
+  },
+  {
+   "ibge": 3518800,
+   "cidadePlanilha": "Guarulhos",
+   "capacidadeKg": 6000,
+   "classe": "04 - Toco até 6.000 kg",
+   "precos": [
+    1202.48,
+    null,
+    1749.5,
+    null
+   ],
+   "melhorPreco": 1202.48,
+   "transportadoraRecomendada": "Anderson Rodrigues",
+   "numFornecedores": 2,
+   "media": 1475.99,
+   "confiabilidade": "ACEITÁVEL — 2 fornecedores",
+   "distanciaKmTabela": 91
+  },
+  {
+   "ibge": 3518800,
+   "cidadePlanilha": "Guarulhos",
+   "capacidadeKg": 14000,
+   "classe": "05 - Truck até 14.000 kg",
+   "precos": [
+    1562.75,
+    null,
+    1916.11,
+    null
+   ],
+   "melhorPreco": 1562.75,
+   "transportadoraRecomendada": "Anderson Rodrigues",
+   "numFornecedores": 2,
+   "media": 1739.43,
+   "confiabilidade": "ACEITÁVEL — 2 fornecedores",
+   "distanciaKmTabela": 91
+  },
+  {
+   "ibge": 3518800,
+   "cidadePlanilha": "Guarulhos",
+   "capacidadeKg": 27000,
+   "classe": "06 - Carreta até 27.000 kg",
+   "precos": [
+    null,
+    null,
+    2465.95,
+    null
+   ],
+   "melhorPreco": 2465.95,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 2465.95,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 91
+  },
+  {
+   "ibge": 3520509,
+   "cidadePlanilha": "Indaiatuba",
+   "capacidadeKg": 600,
+   "classe": "01 - Leve até 600 kg",
+   "precos": [
+    null,
+    null,
+    null,
+    267.85
+   ],
+   "melhorPreco": 267.85,
+   "transportadoraRecomendada": "Walter e Valdir",
+   "numFornecedores": 1,
+   "media": 267.85,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 33
+  },
+  {
+   "ibge": 3520509,
+   "cidadePlanilha": "Indaiatuba",
+   "capacidadeKg": 1500,
+   "classe": "02 - Leve até 1.500 kg",
+   "precos": [
+    null,
+    null,
+    999.71,
+    null
+   ],
+   "melhorPreco": 999.71,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 999.71,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 33
+  },
+  {
+   "ibge": 3520509,
+   "cidadePlanilha": "Indaiatuba",
+   "capacidadeKg": 3500,
+   "classe": "03 - 608 até 3.500 kg",
+   "precos": [
+    825.78,
+    576.77,
+    null,
+    null
+   ],
+   "melhorPreco": 576.77,
+   "transportadoraRecomendada": "Marcelo Josias",
+   "numFornecedores": 2,
+   "media": 701.27,
+   "confiabilidade": "ACEITÁVEL — 2 fornecedores",
+   "distanciaKmTabela": 33
+  },
+  {
+   "ibge": 3520509,
+   "cidadePlanilha": "Indaiatuba",
+   "capacidadeKg": 6000,
+   "classe": "04 - Toco até 6.000 kg",
+   "precos": [
+    825.78,
+    null,
+    1332.95,
+    null
+   ],
+   "melhorPreco": 825.78,
+   "transportadoraRecomendada": "Anderson Rodrigues",
+   "numFornecedores": 2,
+   "media": 1079.36,
+   "confiabilidade": "ACEITÁVEL — 2 fornecedores",
+   "distanciaKmTabela": 33
+  },
+  {
+   "ibge": 3520509,
+   "cidadePlanilha": "Indaiatuba",
+   "capacidadeKg": 14000,
+   "classe": "05 - Truck até 14.000 kg",
+   "precos": [
+    1047.25,
+    null,
+    1416.26,
+    null
+   ],
+   "melhorPreco": 1047.25,
+   "transportadoraRecomendada": "Anderson Rodrigues",
+   "numFornecedores": 2,
+   "media": 1231.75,
+   "confiabilidade": "ACEITÁVEL — 2 fornecedores",
+   "distanciaKmTabela": 33
+  },
+  {
+   "ibge": 3520509,
+   "cidadePlanilha": "Indaiatuba",
+   "capacidadeKg": 27000,
+   "classe": "06 - Carreta até 27.000 kg",
+   "precos": [
+    null,
+    null,
+    1832.8,
+    null
+   ],
+   "melhorPreco": 1832.8,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1832.8,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 33
+  },
+  {
+   "ibge": 3522208,
+   "cidadePlanilha": "Itapecerica Da Serra",
+   "capacidadeKg": 1500,
+   "classe": "02 - Leve até 1.500 kg",
+   "precos": [
+    null,
+    null,
+    1166.33,
+    null
+   ],
+   "melhorPreco": 1166.33,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1166.33,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 93
+  },
+  {
+   "ibge": 3522208,
+   "cidadePlanilha": "Itapecerica Da Serra",
+   "capacidadeKg": 3500,
+   "classe": "03 - 608 até 3.500 kg",
+   "precos": [
+    1233.17,
+    825.24,
+    null,
+    null
+   ],
+   "melhorPreco": 825.24,
+   "transportadoraRecomendada": "Marcelo Josias",
+   "numFornecedores": 2,
+   "media": 1029.2,
+   "confiabilidade": "ACEITÁVEL — 2 fornecedores",
+   "distanciaKmTabela": 93
+  },
+  {
+   "ibge": 3522208,
+   "cidadePlanilha": "Itapecerica Da Serra",
+   "capacidadeKg": 6000,
+   "classe": "04 - Toco até 6.000 kg",
+   "precos": [
+    1233.17,
+    null,
+    1749.5,
+    null
+   ],
+   "melhorPreco": 1233.17,
+   "transportadoraRecomendada": "Anderson Rodrigues",
+   "numFornecedores": 2,
+   "media": 1491.33,
+   "confiabilidade": "ACEITÁVEL — 2 fornecedores",
+   "distanciaKmTabela": 93
+  },
+  {
+   "ibge": 3522208,
+   "cidadePlanilha": "Itapecerica Da Serra",
+   "capacidadeKg": 14000,
+   "classe": "05 - Truck até 14.000 kg",
+   "precos": [
+    1557.41,
+    null,
+    1916.11,
+    null
+   ],
+   "melhorPreco": 1557.41,
+   "transportadoraRecomendada": "Anderson Rodrigues",
+   "numFornecedores": 2,
+   "media": 1736.76,
+   "confiabilidade": "ACEITÁVEL — 2 fornecedores",
+   "distanciaKmTabela": 93
+  },
+  {
+   "ibge": 3522208,
+   "cidadePlanilha": "Itapecerica Da Serra",
+   "capacidadeKg": 27000,
+   "classe": "06 - Carreta até 27.000 kg",
+   "precos": [
+    null,
+    null,
+    2499.28,
+    null
+   ],
+   "melhorPreco": 2499.28,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 2499.28,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 93
+  },
+  {
+   "ibge": 3522208,
+   "cidadePlanilha": "Itapecirica Da Serra",
+   "capacidadeKg": 600,
+   "classe": "01 - Leve até 600 kg",
+   "precos": [
+    null,
+    null,
+    null,
+    444.01
+   ],
+   "melhorPreco": 444.01,
+   "transportadoraRecomendada": "Walter e Valdir",
+   "numFornecedores": 1,
+   "media": 444.01,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 93
+  },
+  {
+   "ibge": 3522307,
+   "cidadePlanilha": "Itapetininga",
+   "capacidadeKg": 1500,
+   "classe": "02 - Leve até 1.500 kg",
+   "precos": [
+    null,
+    null,
+    1416.26,
+    null
+   ],
+   "melhorPreco": 1416.26,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1416.26,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 172
+  },
+  {
+   "ibge": 3522307,
+   "cidadePlanilha": "Itapetininga",
+   "capacidadeKg": 6000,
+   "classe": "04 - Toco até 6.000 kg",
+   "precos": [
+    null,
+    null,
+    2832.52,
+    null
+   ],
+   "melhorPreco": 2832.52,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 2832.52,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 172
+  },
+  {
+   "ibge": 3522307,
+   "cidadePlanilha": "Itapetininga",
+   "capacidadeKg": 14000,
+   "classe": "05 - Truck até 14.000 kg",
+   "precos": [
+    null,
+    null,
+    2999.13,
+    null
+   ],
+   "melhorPreco": 2999.13,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 2999.13,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 172
+  },
+  {
+   "ibge": 3522307,
+   "cidadePlanilha": "Itapetininga",
+   "capacidadeKg": 27000,
+   "classe": "06 - Carreta até 27.000 kg",
+   "precos": [
+    null,
+    null,
+    4165.46,
+    null
+   ],
+   "melhorPreco": 4165.46,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 4165.46,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 172
+  },
+  {
+   "ibge": 3522505,
+   "cidadePlanilha": "Itapevi",
+   "capacidadeKg": 600,
+   "classe": "01 - Leve até 600 kg",
+   "precos": [
+    null,
+    null,
+    null,
+    448.21
+   ],
+   "melhorPreco": 448.21,
+   "transportadoraRecomendada": "Walter e Valdir",
+   "numFornecedores": 1,
+   "media": 448.21,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 81
+  },
+  {
+   "ibge": 3522505,
+   "cidadePlanilha": "Itapevi",
+   "capacidadeKg": 1500,
+   "classe": "02 - Leve até 1.500 kg",
+   "precos": [
+    null,
+    null,
+    1099.68,
+    null
+   ],
+   "melhorPreco": 1099.68,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1099.68,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 81
+  },
+  {
+   "ibge": 3522505,
+   "cidadePlanilha": "Itapevi",
+   "capacidadeKg": 3500,
+   "classe": "03 - 608 até 3.500 kg",
+   "precos": [
+    1148.59,
+    825,
+    null,
+    null
+   ],
+   "melhorPreco": 825,
+   "transportadoraRecomendada": "Marcelo Josias",
+   "numFornecedores": 2,
+   "media": 986.8,
+   "confiabilidade": "ACEITÁVEL — 2 fornecedores",
+   "distanciaKmTabela": 81
+  },
+  {
+   "ibge": 3522505,
+   "cidadePlanilha": "Itapevi",
+   "capacidadeKg": 6000,
+   "classe": "04 - Toco até 6.000 kg",
+   "precos": [
+    1148.59,
+    null,
+    1499.57,
+    null
+   ],
+   "melhorPreco": 1148.59,
+   "transportadoraRecomendada": "Anderson Rodrigues",
+   "numFornecedores": 2,
+   "media": 1324.08,
+   "confiabilidade": "ACEITÁVEL — 2 fornecedores",
+   "distanciaKmTabela": 81
+  },
+  {
+   "ibge": 3522505,
+   "cidadePlanilha": "Itapevi",
+   "capacidadeKg": 14000,
+   "classe": "05 - Truck até 14.000 kg",
+   "precos": [
+    1568.18,
+    null,
+    1666.19,
+    null
+   ],
+   "melhorPreco": 1568.18,
+   "transportadoraRecomendada": "Anderson Rodrigues",
+   "numFornecedores": 2,
+   "media": 1617.18,
+   "confiabilidade": "ACEITÁVEL — 2 fornecedores",
+   "distanciaKmTabela": 81
+  },
+  {
+   "ibge": 3522505,
+   "cidadePlanilha": "Itapevi",
+   "capacidadeKg": 27000,
+   "classe": "06 - Carreta até 27.000 kg",
+   "precos": [
+    null,
+    null,
+    2332.66,
+    null
+   ],
+   "melhorPreco": 2332.66,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 2332.66,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 81
+  },
+  {
+   "ibge": 3522604,
+   "cidadePlanilha": "Itapira",
+   "capacidadeKg": 1500,
+   "classe": "02 - Leve até 1.500 kg",
+   "precos": [
+    null,
+    null,
+    1249.64,
+    null
+   ],
+   "melhorPreco": 1249.64,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1249.64,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 92
+  },
+  {
+   "ibge": 3522604,
+   "cidadePlanilha": "Itapira",
+   "capacidadeKg": 6000,
+   "classe": "04 - Toco até 6.000 kg",
+   "precos": [
+    null,
+    null,
+    1832.8,
+    null
+   ],
+   "melhorPreco": 1832.8,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1832.8,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 92
+  },
+  {
+   "ibge": 3522604,
+   "cidadePlanilha": "Itapira",
+   "capacidadeKg": 14000,
+   "classe": "05 - Truck até 14.000 kg",
+   "precos": [
+    null,
+    null,
+    1999.42,
+    null
+   ],
+   "melhorPreco": 1999.42,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1999.42,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 92
+  },
+  {
+   "ibge": 3522604,
+   "cidadePlanilha": "Itapira",
+   "capacidadeKg": 27000,
+   "classe": "06 - Carreta até 27.000 kg",
+   "precos": [
+    null,
+    null,
+    2665.9,
+    null
+   ],
+   "melhorPreco": 2665.9,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 2665.9,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 92
+  },
+  {
+   "ibge": 3522901,
+   "cidadePlanilha": "Itapui",
+   "capacidadeKg": 1500,
+   "classe": "02 - Leve até 1.500 kg",
+   "precos": [
+    null,
+    null,
+    1916.11,
+    null
+   ],
+   "melhorPreco": 1916.11,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1916.11,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 251
+  },
+  {
+   "ibge": 3522901,
+   "cidadePlanilha": "Itapui",
+   "capacidadeKg": 6000,
+   "classe": "04 - Toco até 6.000 kg",
+   "precos": [
+    null,
+    null,
+    3332.37,
+    null
+   ],
+   "melhorPreco": 3332.37,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 3332.37,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 251
+  },
+  {
+   "ibge": 3522901,
+   "cidadePlanilha": "Itapui",
+   "capacidadeKg": 14000,
+   "classe": "05 - Truck até 14.000 kg",
+   "precos": [
+    null,
+    null,
+    3665.61,
+    null
+   ],
+   "melhorPreco": 3665.61,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 3665.61,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 251
+  },
+  {
+   "ibge": 3522901,
+   "cidadePlanilha": "Itapui",
+   "capacidadeKg": 27000,
+   "classe": "06 - Carreta até 27.000 kg",
+   "precos": [
+    null,
+    null,
+    4665.32,
+    null
+   ],
+   "melhorPreco": 4665.32,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 4665.32,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 251
+  },
+  {
+   "ibge": 3523107,
+   "cidadePlanilha": "Itaquaquecetuba",
+   "capacidadeKg": 600,
+   "classe": "01 - Leve até 600 kg",
+   "precos": [
+    null,
+    null,
+    null,
+    490.16
+   ],
+   "melhorPreco": 490.16,
+   "transportadoraRecomendada": "Walter e Valdir",
+   "numFornecedores": 1,
+   "media": 490.16,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 112
+  },
+  {
+   "ibge": 3523107,
+   "cidadePlanilha": "Itaquaquecetuba",
+   "capacidadeKg": 1500,
+   "classe": "02 - Leve até 1.500 kg",
+   "precos": [
+    null,
+    null,
+    1332.95,
+    null
+   ],
+   "melhorPreco": 1332.95,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1332.95,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 112
+  },
+  {
+   "ibge": 3523107,
+   "cidadePlanilha": "Itaquaquecetuba",
+   "capacidadeKg": 6000,
+   "classe": "04 - Toco até 6.000 kg",
+   "precos": [
+    null,
+    null,
+    1916.11,
+    null
+   ],
+   "melhorPreco": 1916.11,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1916.11,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 112
+  },
+  {
+   "ibge": 3523107,
+   "cidadePlanilha": "Itaquaquecetuba",
+   "capacidadeKg": 14000,
+   "classe": "05 - Truck até 14.000 kg",
+   "precos": [
+    null,
+    null,
+    2082.73,
+    null
+   ],
+   "melhorPreco": 2082.73,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 2082.73,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 112
+  },
+  {
+   "ibge": 3523107,
+   "cidadePlanilha": "Itaquaquecetuba",
+   "capacidadeKg": 27000,
+   "classe": "06 - Carreta até 27.000 kg",
+   "precos": [
+    null,
+    null,
+    2832.52,
+    null
+   ],
+   "melhorPreco": 2832.52,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 2832.52,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 112
+  },
+  {
+   "ibge": 3523404,
+   "cidadePlanilha": "Itatiba",
+   "capacidadeKg": 600,
+   "classe": "01 - Leve até 600 kg",
+   "precos": [
+    null,
+    null,
+    null,
+    190.59
+   ],
+   "melhorPreco": 190.59,
+   "transportadoraRecomendada": "Walter e Valdir",
+   "numFornecedores": 1,
+   "media": 190.59,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 17
+  },
+  {
+   "ibge": 3523404,
+   "cidadePlanilha": "Itatiba",
+   "capacidadeKg": 1500,
+   "classe": "02 - Leve até 1.500 kg",
+   "precos": [
+    null,
+    null,
+    733.12,
+    null
+   ],
+   "melhorPreco": 733.12,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 733.12,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 17
+  },
+  {
+   "ibge": 3523404,
+   "cidadePlanilha": "Itatiba",
+   "capacidadeKg": 3500,
+   "classe": "03 - 608 até 3.500 kg",
+   "precos": [
+    644.11,
+    512.43,
+    null,
+    null
+   ],
+   "melhorPreco": 512.43,
+   "transportadoraRecomendada": "Marcelo Josias",
+   "numFornecedores": 2,
+   "media": 578.27,
+   "confiabilidade": "ACEITÁVEL — 2 fornecedores",
+   "distanciaKmTabela": 17
+  },
+  {
+   "ibge": 3523404,
+   "cidadePlanilha": "Itatiba",
+   "capacidadeKg": 6000,
+   "classe": "04 - Toco até 6.000 kg",
+   "precos": [
+    644.11,
+    null,
+    1099.68,
+    null
+   ],
+   "melhorPreco": 644.11,
+   "transportadoraRecomendada": "Anderson Rodrigues",
+   "numFornecedores": 2,
+   "media": 871.9,
+   "confiabilidade": "ACEITÁVEL — 2 fornecedores",
+   "distanciaKmTabela": 17
+  },
+  {
+   "ibge": 3523404,
+   "cidadePlanilha": "Itatiba",
+   "capacidadeKg": 14000,
+   "classe": "05 - Truck até 14.000 kg",
+   "precos": [
+    817.64,
+    null,
+    1199.65,
+    null
+   ],
+   "melhorPreco": 817.64,
+   "transportadoraRecomendada": "Anderson Rodrigues",
+   "numFornecedores": 2,
+   "media": 1008.65,
+   "confiabilidade": "ACEITÁVEL — 2 fornecedores",
+   "distanciaKmTabela": 17
+  },
+  {
+   "ibge": 3523404,
+   "cidadePlanilha": "Itatiba",
+   "capacidadeKg": 27000,
+   "classe": "06 - Carreta até 27.000 kg",
+   "precos": [
+    null,
+    null,
+    1582.88,
+    null
+   ],
+   "melhorPreco": 1582.88,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1582.88,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 17
+  },
+  {
+   "ibge": 3523909,
+   "cidadePlanilha": "Itu",
+   "capacidadeKg": 1500,
+   "classe": "02 - Leve até 1.500 kg",
+   "precos": [
+    null,
+    null,
+    1066.36,
+    null
+   ],
+   "melhorPreco": 1066.36,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1066.36,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 58
+  },
+  {
+   "ibge": 3523909,
+   "cidadePlanilha": "Itu",
+   "capacidadeKg": 6000,
+   "classe": "04 - Toco até 6.000 kg",
+   "precos": [
+    null,
+    null,
+    1499.57,
+    null
+   ],
+   "melhorPreco": 1499.57,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1499.57,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 58
+  },
+  {
+   "ibge": 3523909,
+   "cidadePlanilha": "Itu",
+   "capacidadeKg": 14000,
+   "classe": "05 - Truck até 14.000 kg",
+   "precos": [
+    null,
+    null,
+    1666.19,
+    null
+   ],
+   "melhorPreco": 1666.19,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1666.19,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 58
+  },
+  {
+   "ibge": 3523909,
+   "cidadePlanilha": "Itu",
+   "capacidadeKg": 27000,
+   "classe": "06 - Carreta até 27.000 kg",
+   "precos": [
+    null,
+    null,
+    2166.04,
+    null
+   ],
+   "melhorPreco": 2166.04,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 2166.04,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 58
+  },
+  {
+   "ibge": 3524006,
+   "cidadePlanilha": "Itupeva",
+   "capacidadeKg": 1500,
+   "classe": "02 - Leve até 1.500 kg",
+   "precos": [
+    null,
+    null,
+    733.12,
+    null
+   ],
+   "melhorPreco": 733.12,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 733.12,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 36
+  },
+  {
+   "ibge": 3524006,
+   "cidadePlanilha": "Itupeva",
+   "capacidadeKg": 6000,
+   "classe": "04 - Toco até 6.000 kg",
+   "precos": [
+    null,
+    null,
+    1099.68,
+    null
+   ],
+   "melhorPreco": 1099.68,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1099.68,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 36
+  },
+  {
+   "ibge": 3524006,
+   "cidadePlanilha": "Itupeva",
+   "capacidadeKg": 14000,
+   "classe": "05 - Truck até 14.000 kg",
+   "precos": [
+    null,
+    null,
+    1199.65,
+    null
+   ],
+   "melhorPreco": 1199.65,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1199.65,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 36
+  },
+  {
+   "ibge": 3524006,
+   "cidadePlanilha": "Itupeva",
+   "capacidadeKg": 27000,
+   "classe": "06 - Carreta até 27.000 kg",
+   "precos": [
+    null,
+    null,
+    1749.5,
+    null
+   ],
+   "melhorPreco": 1749.5,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1749.5,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 36
+  },
+  {
+   "ibge": 3524402,
+   "cidadePlanilha": "Jacarei",
+   "capacidadeKg": 1500,
+   "classe": "02 - Leve até 1.500 kg",
+   "precos": [
+    null,
+    null,
+    1416.26,
+    null
+   ],
+   "melhorPreco": 1416.26,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1416.26,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 135
+  },
+  {
+   "ibge": 3524402,
+   "cidadePlanilha": "Jacarei",
+   "capacidadeKg": 6000,
+   "classe": "04 - Toco até 6.000 kg",
+   "precos": [
+    null,
+    null,
+    2199.37,
+    null
+   ],
+   "melhorPreco": 2199.37,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 2199.37,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 135
+  },
+  {
+   "ibge": 3524402,
+   "cidadePlanilha": "Jacarei",
+   "capacidadeKg": 14000,
+   "classe": "05 - Truck até 14.000 kg",
+   "precos": [
+    null,
+    null,
+    2332.66,
+    null
+   ],
+   "melhorPreco": 2332.66,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 2332.66,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 135
+  },
+  {
+   "ibge": 3524402,
+   "cidadePlanilha": "Jacarei",
+   "capacidadeKg": 27000,
+   "classe": "06 - Carreta até 27.000 kg",
+   "precos": [
+    null,
+    null,
+    2832.52,
+    null
+   ],
+   "melhorPreco": 2832.52,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 2832.52,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 135
+  },
+  {
+   "ibge": 3524709,
+   "cidadePlanilha": "Jaguariuna",
+   "capacidadeKg": 1500,
+   "classe": "02 - Leve até 1.500 kg",
+   "precos": [
+    null,
+    null,
+    1066.36,
+    null
+   ],
+   "melhorPreco": 1066.36,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1066.36,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 51
+  },
+  {
+   "ibge": 3524709,
+   "cidadePlanilha": "Jaguariuna",
+   "capacidadeKg": 6000,
+   "classe": "04 - Toco até 6.000 kg",
+   "precos": [
+    null,
+    null,
+    1466.24,
+    null
+   ],
+   "melhorPreco": 1466.24,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1466.24,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 51
+  },
+  {
+   "ibge": 3524709,
+   "cidadePlanilha": "Jaguariuna",
+   "capacidadeKg": 14000,
+   "classe": "05 - Truck até 14.000 kg",
+   "precos": [
+    null,
+    null,
+    1649.52,
+    null
+   ],
+   "melhorPreco": 1649.52,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1649.52,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 51
+  },
+  {
+   "ibge": 3524709,
+   "cidadePlanilha": "Jaguariuna",
+   "capacidadeKg": 27000,
+   "classe": "06 - Carreta até 27.000 kg",
+   "precos": [
+    null,
+    null,
+    2132.72,
+    null
+   ],
+   "melhorPreco": 2132.72,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 2132.72,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 51
+  },
+  {
+   "ibge": 3525003,
+   "cidadePlanilha": "Jandira",
+   "capacidadeKg": 1500,
+   "classe": "02 - Leve até 1.500 kg",
+   "precos": [
+    null,
+    null,
+    1199.65,
+    null
+   ],
+   "melhorPreco": 1199.65,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1199.65,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 76
+  },
+  {
+   "ibge": 3525003,
+   "cidadePlanilha": "Jandira",
+   "capacidadeKg": 6000,
+   "classe": "04 - Toco até 6.000 kg",
+   "precos": [
+    null,
+    null,
+    1749.5,
+    null
+   ],
+   "melhorPreco": 1749.5,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1749.5,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 76
+  },
+  {
+   "ibge": 3525003,
+   "cidadePlanilha": "Jandira",
+   "capacidadeKg": 14000,
+   "classe": "05 - Truck até 14.000 kg",
+   "precos": [
+    null,
+    null,
+    1916.11,
+    null
+   ],
+   "melhorPreco": 1916.11,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1916.11,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 76
+  },
+  {
+   "ibge": 3525003,
+   "cidadePlanilha": "Jandira",
+   "capacidadeKg": 27000,
+   "classe": "06 - Carreta até 27.000 kg",
+   "precos": [
+    null,
+    null,
+    2415.97,
+    null
+   ],
+   "melhorPreco": 2415.97,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 2415.97,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 76
+  },
+  {
+   "ibge": 3525300,
+   "cidadePlanilha": "Jaú",
+   "capacidadeKg": 1500,
+   "classe": "02 - Leve até 1.500 kg",
+   "precos": [
+    null,
+    null,
+    1916.11,
+    null
+   ],
+   "melhorPreco": 1916.11,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1916.11,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 230
+  },
+  {
+   "ibge": 3525300,
+   "cidadePlanilha": "Jaú",
+   "capacidadeKg": 6000,
+   "classe": "04 - Toco até 6.000 kg",
+   "precos": [
+    null,
+    null,
+    3165.75,
+    null
+   ],
+   "melhorPreco": 3165.75,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 3165.75,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 230
+  },
+  {
+   "ibge": 3525300,
+   "cidadePlanilha": "Jaú",
+   "capacidadeKg": 14000,
+   "classe": "05 - Truck até 14.000 kg",
+   "precos": [
+    null,
+    null,
+    3415.68,
+    null
+   ],
+   "melhorPreco": 3415.68,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 3415.68,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 230
+  },
+  {
+   "ibge": 3525300,
+   "cidadePlanilha": "Jaú",
+   "capacidadeKg": 27000,
+   "classe": "06 - Carreta até 27.000 kg",
+   "precos": [
+    null,
+    null,
+    4665.32,
+    null
+   ],
+   "melhorPreco": 4665.32,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 4665.32,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 230
+  },
+  {
+   "ibge": 3525904,
+   "cidadePlanilha": "Jundiai",
+   "capacidadeKg": 600,
+   "classe": "01 - Leve até 600 kg",
+   "precos": [
+    null,
+    null,
+    null,
+    182.39
+   ],
+   "melhorPreco": 182.39,
+   "transportadoraRecomendada": "Walter e Valdir",
+   "numFornecedores": 1,
+   "media": 182.39,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 23
+  },
+  {
+   "ibge": 3525904,
+   "cidadePlanilha": "Jundiai",
+   "capacidadeKg": 1500,
+   "classe": "02 - Leve até 1.500 kg",
+   "precos": [
+    null,
+    null,
+    733.12,
+    null
+   ],
+   "melhorPreco": 733.12,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 733.12,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 23
+  },
+  {
+   "ibge": 3525904,
+   "cidadePlanilha": "Jundiai",
+   "capacidadeKg": 3500,
+   "classe": "03 - 608 até 3.500 kg",
+   "precos": [
+    627.71,
+    504.63,
+    null,
+    null
+   ],
+   "melhorPreco": 504.63,
+   "transportadoraRecomendada": "Marcelo Josias",
+   "numFornecedores": 2,
+   "media": 566.17,
+   "confiabilidade": "ACEITÁVEL — 2 fornecedores",
+   "distanciaKmTabela": 23
+  },
+  {
+   "ibge": 3525904,
+   "cidadePlanilha": "Jundiai",
+   "capacidadeKg": 6000,
+   "classe": "04 - Toco até 6.000 kg",
+   "precos": [
+    627.71,
+    null,
+    1099.68,
+    null
+   ],
+   "melhorPreco": 627.71,
+   "transportadoraRecomendada": "Anderson Rodrigues",
+   "numFornecedores": 2,
+   "media": 863.7,
+   "confiabilidade": "ACEITÁVEL — 2 fornecedores",
+   "distanciaKmTabela": 23
+  },
+  {
+   "ibge": 3525904,
+   "cidadePlanilha": "Jundiai",
+   "capacidadeKg": 14000,
+   "classe": "05 - Truck até 14.000 kg",
+   "precos": [
+    793.04,
+    null,
+    1199.65,
+    null
+   ],
+   "melhorPreco": 793.04,
+   "transportadoraRecomendada": "Anderson Rodrigues",
+   "numFornecedores": 2,
+   "media": 996.35,
+   "confiabilidade": "ACEITÁVEL — 2 fornecedores",
+   "distanciaKmTabela": 23
+  },
+  {
+   "ibge": 3525904,
+   "cidadePlanilha": "Jundiai",
+   "capacidadeKg": 27000,
+   "classe": "06 - Carreta até 27.000 kg",
+   "precos": [
+    null,
+    null,
+    1749.5,
+    null
+   ],
+   "melhorPreco": 1749.5,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1749.5,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 23
+  },
+  {
+   "ibge": 3526704,
+   "cidadePlanilha": "Leme",
+   "capacidadeKg": 1500,
+   "classe": "02 - Leve até 1.500 kg",
+   "precos": [
+    null,
+    null,
+    1416.26,
+    null
+   ],
+   "melhorPreco": 1416.26,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1416.26,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 118
+  },
+  {
+   "ibge": 3526704,
+   "cidadePlanilha": "Leme",
+   "capacidadeKg": 6000,
+   "classe": "04 - Toco até 6.000 kg",
+   "precos": [
+    null,
+    null,
+    2415.97,
+    null
+   ],
+   "melhorPreco": 2415.97,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 2415.97,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 118
+  },
+  {
+   "ibge": 3526704,
+   "cidadePlanilha": "Leme",
+   "capacidadeKg": 14000,
+   "classe": "05 - Truck até 14.000 kg",
+   "precos": [
+    null,
+    null,
+    2582.59,
+    null
+   ],
+   "melhorPreco": 2582.59,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 2582.59,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 118
+  },
+  {
+   "ibge": 3526704,
+   "cidadePlanilha": "Leme",
+   "capacidadeKg": 27000,
+   "classe": "06 - Carreta até 27.000 kg",
+   "precos": [
+    null,
+    null,
+    2915.83,
+    null
+   ],
+   "melhorPreco": 2915.83,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 2915.83,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 118
+  },
+  {
+   "ibge": 3526902,
+   "cidadePlanilha": "Limeira",
+   "capacidadeKg": 600,
+   "classe": "01 - Leve até 600 kg",
+   "precos": [
+    null,
+    null,
+    null,
+    461.91
+   ],
+   "melhorPreco": 461.91,
+   "transportadoraRecomendada": "Walter e Valdir",
+   "numFornecedores": 1,
+   "media": 461.91,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 75
+  },
+  {
+   "ibge": 3526902,
+   "cidadePlanilha": "Limeira",
+   "capacidadeKg": 1500,
+   "classe": "02 - Leve até 1.500 kg",
+   "precos": [
+    null,
+    null,
+    1199.65,
+    null
+   ],
+   "melhorPreco": 1199.65,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1199.65,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 75
+  },
+  {
+   "ibge": 3526902,
+   "cidadePlanilha": "Limeira",
+   "capacidadeKg": 6000,
+   "classe": "04 - Toco até 6.000 kg",
+   "precos": [
+    null,
+    null,
+    1499.57,
+    null
+   ],
+   "melhorPreco": 1499.57,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1499.57,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 75
+  },
+  {
+   "ibge": 3526902,
+   "cidadePlanilha": "Limeira",
+   "capacidadeKg": 14000,
+   "classe": "05 - Truck até 14.000 kg",
+   "precos": [
+    null,
+    null,
+    1582.88,
+    null
+   ],
+   "melhorPreco": 1582.88,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1582.88,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 75
+  },
+  {
+   "ibge": 3526902,
+   "cidadePlanilha": "Limeira",
+   "capacidadeKg": 27000,
+   "classe": "06 - Carreta até 27.000 kg",
+   "precos": [
+    null,
+    null,
+    2299.34,
+    null
+   ],
+   "melhorPreco": 2299.34,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 2299.34,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 75
+  },
+  {
+   "ibge": 3527306,
+   "cidadePlanilha": "Louveira",
+   "capacidadeKg": 600,
+   "classe": "01 - Leve até 600 kg",
+   "precos": [
+    null,
+    null,
+    null,
+    182.39
+   ],
+   "melhorPreco": 182.39,
+   "transportadoraRecomendada": "Walter e Valdir",
+   "numFornecedores": 1,
+   "media": 182.39,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 11
+  },
+  {
+   "ibge": 3527306,
+   "cidadePlanilha": "Louveira",
+   "capacidadeKg": 1500,
+   "classe": "02 - Leve até 1.500 kg",
+   "precos": [
+    null,
+    null,
+    699.8,
+    null
+   ],
+   "melhorPreco": 699.8,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 699.8,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 11
+  },
+  {
+   "ibge": 3527306,
+   "cidadePlanilha": "Louveira",
+   "capacidadeKg": 3500,
+   "classe": "03 - 608 até 3.500 kg",
+   "precos": [
+    627.71,
+    431.31,
+    null,
+    null
+   ],
+   "melhorPreco": 431.31,
+   "transportadoraRecomendada": "Marcelo Josias",
+   "numFornecedores": 2,
+   "media": 529.51,
+   "confiabilidade": "ACEITÁVEL — 2 fornecedores",
+   "distanciaKmTabela": 11
+  },
+  {
+   "ibge": 3527306,
+   "cidadePlanilha": "Louveira",
+   "capacidadeKg": 6000,
+   "classe": "04 - Toco até 6.000 kg",
+   "precos": [
+    627.71,
+    null,
+    999.71,
+    null
+   ],
+   "melhorPreco": 627.71,
+   "transportadoraRecomendada": "Anderson Rodrigues",
+   "numFornecedores": 2,
+   "media": 813.71,
+   "confiabilidade": "ACEITÁVEL — 2 fornecedores",
+   "distanciaKmTabela": 11
+  },
+  {
+   "ibge": 3527306,
+   "cidadePlanilha": "Louveira",
+   "capacidadeKg": 14000,
+   "classe": "05 - Truck até 14.000 kg",
+   "precos": [
+    793.04,
+    null,
+    1116.34,
+    null
+   ],
+   "melhorPreco": 793.04,
+   "transportadoraRecomendada": "Anderson Rodrigues",
+   "numFornecedores": 2,
+   "media": 954.69,
+   "confiabilidade": "ACEITÁVEL — 2 fornecedores",
+   "distanciaKmTabela": 11
+  },
+  {
+   "ibge": 3527306,
+   "cidadePlanilha": "Louveira",
+   "capacidadeKg": 27000,
+   "classe": "06 - Carreta até 27.000 kg",
+   "precos": [
+    null,
+    null,
+    1449.58,
+    null
+   ],
+   "melhorPreco": 1449.58,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1449.58,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 11
+  },
+  {
+   "ibge": 3528502,
+   "cidadePlanilha": "Mairipora",
+   "capacidadeKg": 1500,
+   "classe": "02 - Leve até 1.500 kg",
+   "precos": [
+    null,
+    null,
+    1099.68,
+    null
+   ],
+   "melhorPreco": 1099.68,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1099.68,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 70
+  },
+  {
+   "ibge": 3528502,
+   "cidadePlanilha": "Mairipora",
+   "capacidadeKg": 6000,
+   "classe": "04 - Toco até 6.000 kg",
+   "precos": [
+    null,
+    null,
+    1582.88,
+    null
+   ],
+   "melhorPreco": 1582.88,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1582.88,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 70
+  },
+  {
+   "ibge": 3528502,
+   "cidadePlanilha": "Mairipora",
+   "capacidadeKg": 14000,
+   "classe": "05 - Truck até 14.000 kg",
+   "precos": [
+    null,
+    null,
+    1666.19,
+    null
+   ],
+   "melhorPreco": 1666.19,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1666.19,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 70
+  },
+  {
+   "ibge": 3528502,
+   "cidadePlanilha": "Mairipora",
+   "capacidadeKg": 27000,
+   "classe": "06 - Carreta até 27.000 kg",
+   "precos": [
+    null,
+    null,
+    2166.04,
+    null
+   ],
+   "melhorPreco": 2166.04,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 2166.04,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 70
+  },
+  {
+   "ibge": 3529005,
+   "cidadePlanilha": "Marilia",
+   "capacidadeKg": 1500,
+   "classe": "02 - Leve até 1.500 kg",
+   "precos": [
+    null,
+    null,
+    3332.37,
+    null
+   ],
+   "melhorPreco": 3332.37,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 3332.37,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 393
+  },
+  {
+   "ibge": 3529005,
+   "cidadePlanilha": "Marilia",
+   "capacidadeKg": 6000,
+   "classe": "04 - Toco até 6.000 kg",
+   "precos": [
+    null,
+    null,
+    4665.32,
+    null
+   ],
+   "melhorPreco": 4665.32,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 4665.32,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 393
+  },
+  {
+   "ibge": 3529005,
+   "cidadePlanilha": "Marilia",
+   "capacidadeKg": 14000,
+   "classe": "05 - Truck até 14.000 kg",
+   "precos": [
+    null,
+    null,
+    4831.94,
+    null
+   ],
+   "melhorPreco": 4831.94,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 4831.94,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 393
+  },
+  {
+   "ibge": 3529005,
+   "cidadePlanilha": "Marilia",
+   "capacidadeKg": 27000,
+   "classe": "06 - Carreta até 27.000 kg",
+   "precos": [
+    null,
+    null,
+    6498.12,
+    null
+   ],
+   "melhorPreco": 6498.12,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 6498.12,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 393
+  },
+  {
+   "ibge": 4115200,
+   "cidadePlanilha": "Maringa",
+   "capacidadeKg": 1500,
+   "classe": "02 - Leve até 1.500 kg",
+   "precos": [
+    null,
+    null,
+    3832.23,
+    null
+   ],
+   "melhorPreco": 3832.23,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 3832.23,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 628
+  },
+  {
+   "ibge": 4115200,
+   "cidadePlanilha": "Maringa",
+   "capacidadeKg": 6000,
+   "classe": "04 - Toco até 6.000 kg",
+   "precos": [
+    null,
+    null,
+    5298.47,
+    null
+   ],
+   "melhorPreco": 5298.47,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 5298.47,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 628
+  },
+  {
+   "ibge": 4115200,
+   "cidadePlanilha": "Maringa",
+   "capacidadeKg": 14000,
+   "classe": "05 - Truck até 14.000 kg",
+   "precos": [
+    null,
+    null,
+    5765.0,
+    null
+   ],
+   "melhorPreco": 5765.0,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 5765.0,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 628
+  },
+  {
+   "ibge": 4115200,
+   "cidadePlanilha": "Maringa",
+   "capacidadeKg": 27000,
+   "classe": "06 - Carreta até 27.000 kg",
+   "precos": [
+    null,
+    null,
+    8247.62,
+    null
+   ],
+   "melhorPreco": 8247.62,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 8247.62,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 628
+  },
+  {
+   "ibge": 3530607,
+   "cidadePlanilha": "Mogi Das Cruzes",
+   "capacidadeKg": 600,
+   "classe": "01 - Leve até 600 kg",
+   "precos": [
+    null,
+    null,
+    null,
+    493.94
+   ],
+   "melhorPreco": 493.94,
+   "transportadoraRecomendada": "Walter e Valdir",
+   "numFornecedores": 1,
+   "media": 493.94,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 132
+  },
+  {
+   "ibge": 3530607,
+   "cidadePlanilha": "Mogi Das Cruzes",
+   "capacidadeKg": 1500,
+   "classe": "02 - Leve até 1.500 kg",
+   "precos": [
+    null,
+    null,
+    1332.95,
+    null
+   ],
+   "melhorPreco": 1332.95,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1332.95,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 132
+  },
+  {
+   "ibge": 3530607,
+   "cidadePlanilha": "Mogi Das Cruzes",
+   "capacidadeKg": 6000,
+   "classe": "04 - Toco até 6.000 kg",
+   "precos": [
+    null,
+    null,
+    2082.73,
+    null
+   ],
+   "melhorPreco": 2082.73,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 2082.73,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 132
+  },
+  {
+   "ibge": 3530607,
+   "cidadePlanilha": "Mogi Das Cruzes",
+   "capacidadeKg": 14000,
+   "classe": "05 - Truck até 14.000 kg",
+   "precos": [
+    null,
+    null,
+    2199.37,
+    null
+   ],
+   "melhorPreco": 2199.37,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 2199.37,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 132
+  },
+  {
+   "ibge": 3530607,
+   "cidadePlanilha": "Mogi Das Cruzes",
+   "capacidadeKg": 27000,
+   "classe": "06 - Carreta até 27.000 kg",
+   "precos": [
+    null,
+    null,
+    2915.83,
+    null
+   ],
+   "melhorPreco": 2915.83,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 2915.83,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 132
+  },
+  {
+   "ibge": 3530706,
+   "cidadePlanilha": "Mogi Guacu",
+   "capacidadeKg": 1500,
+   "classe": "02 - Leve até 1.500 kg",
+   "precos": [
+    null,
+    null,
+    1249.64,
+    null
+   ],
+   "melhorPreco": 1249.64,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1249.64,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 90
+  },
+  {
+   "ibge": 3530706,
+   "cidadePlanilha": "Mogi Guacu",
+   "capacidadeKg": 6000,
+   "classe": "04 - Toco até 6.000 kg",
+   "precos": [
+    null,
+    null,
+    1916.11,
+    null
+   ],
+   "melhorPreco": 1916.11,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1916.11,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 90
+  },
+  {
+   "ibge": 3530706,
+   "cidadePlanilha": "Mogi Guacu",
+   "capacidadeKg": 14000,
+   "classe": "05 - Truck até 14.000 kg",
+   "precos": [
+    null,
+    null,
+    2082.73,
+    null
+   ],
+   "melhorPreco": 2082.73,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 2082.73,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 90
+  },
+  {
+   "ibge": 3530706,
+   "cidadePlanilha": "Mogi Guacu",
+   "capacidadeKg": 27000,
+   "classe": "06 - Carreta até 27.000 kg",
+   "precos": [
+    null,
+    null,
+    2582.59,
+    null
+   ],
+   "melhorPreco": 2582.59,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 2582.59,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 90
+  },
+  {
+   "ibge": 3530805,
+   "cidadePlanilha": "Mogi Mirim",
+   "capacidadeKg": 1500,
+   "classe": "02 - Leve até 1.500 kg",
+   "precos": [
+    null,
+    null,
+    1249.64,
+    null
+   ],
+   "melhorPreco": 1249.64,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1249.64,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 89
+  },
+  {
+   "ibge": 3530805,
+   "cidadePlanilha": "Mogi Mirim",
+   "capacidadeKg": 6000,
+   "classe": "04 - Toco até 6.000 kg",
+   "precos": [
+    null,
+    null,
+    1916.11,
+    null
+   ],
+   "melhorPreco": 1916.11,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1916.11,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 89
+  },
+  {
+   "ibge": 3530805,
+   "cidadePlanilha": "Mogi Mirim",
+   "capacidadeKg": 14000,
+   "classe": "05 - Truck até 14.000 kg",
+   "precos": [
+    null,
+    null,
+    2082.73,
+    null
+   ],
+   "melhorPreco": 2082.73,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 2082.73,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 89
+  },
+  {
+   "ibge": 3530805,
+   "cidadePlanilha": "Mogi Mirim",
+   "capacidadeKg": 27000,
+   "classe": "06 - Carreta até 27.000 kg",
+   "precos": [
+    null,
+    null,
+    2582.59,
+    null
+   ],
+   "melhorPreco": 2582.59,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 2582.59,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 89
+  },
+  {
+   "ibge": 3534401,
+   "cidadePlanilha": "Osasco",
+   "capacidadeKg": 600,
+   "classe": "01 - Leve até 600 kg",
+   "precos": [
+    null,
+    null,
+    null,
+    361.5
+   ],
+   "melhorPreco": 361.5,
+   "transportadoraRecomendada": "Walter e Valdir",
+   "numFornecedores": 1,
+   "media": 361.5,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 74
+  },
+  {
+   "ibge": 3534401,
+   "cidadePlanilha": "Osasco",
+   "capacidadeKg": 1500,
+   "classe": "02 - Leve até 1.500 kg",
+   "precos": [
+    null,
+    null,
+    1066.36,
+    null
+   ],
+   "melhorPreco": 1066.36,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1066.36,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 74
+  },
+  {
+   "ibge": 3534401,
+   "cidadePlanilha": "Osasco",
+   "capacidadeKg": 3500,
+   "classe": "03 - 608 até 3.500 kg",
+   "precos": [
+    1075,
+    779.98,
+    null,
+    null
+   ],
+   "melhorPreco": 779.98,
+   "transportadoraRecomendada": "Marcelo Josias",
+   "numFornecedores": 2,
+   "media": 927.49,
+   "confiabilidade": "ACEITÁVEL — 2 fornecedores",
+   "distanciaKmTabela": 74
+  },
+  {
+   "ibge": 3534401,
+   "cidadePlanilha": "Osasco",
+   "capacidadeKg": 6000,
+   "classe": "04 - Toco até 6.000 kg",
+   "precos": [
+    1075,
+    null,
+    1416.26,
+    null
+   ],
+   "melhorPreco": 1075,
+   "transportadoraRecomendada": "Anderson Rodrigues",
+   "numFornecedores": 2,
+   "media": 1245.63,
+   "confiabilidade": "ACEITÁVEL — 2 fornecedores",
+   "distanciaKmTabela": 74
+  },
+  {
+   "ibge": 3534401,
+   "cidadePlanilha": "Osasco",
+   "capacidadeKg": 14000,
+   "classe": "05 - Truck até 14.000 kg",
+   "precos": [
+    1353.14,
+    null,
+    1532.89,
+    null
+   ],
+   "melhorPreco": 1353.14,
+   "transportadoraRecomendada": "Anderson Rodrigues",
+   "numFornecedores": 2,
+   "media": 1443.02,
+   "confiabilidade": "ACEITÁVEL — 2 fornecedores",
+   "distanciaKmTabela": 74
+  },
+  {
+   "ibge": 3534401,
+   "cidadePlanilha": "Osasco",
+   "capacidadeKg": 27000,
+   "classe": "06 - Carreta até 27.000 kg",
+   "precos": [
+    null,
+    null,
+    2082.73,
+    null
+   ],
+   "melhorPreco": 2082.73,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 2082.73,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 74
+  },
+  {
+   "ibge": 3534708,
+   "cidadePlanilha": "Ourinhos",
+   "capacidadeKg": 1500,
+   "classe": "02 - Leve até 1.500 kg",
+   "precos": [
+    null,
+    null,
+    2999.13,
+    null
+   ],
+   "melhorPreco": 2999.13,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 2999.13,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 362
+  },
+  {
+   "ibge": 3534708,
+   "cidadePlanilha": "Ourinhos",
+   "capacidadeKg": 6000,
+   "classe": "04 - Toco até 6.000 kg",
+   "precos": [
+    null,
+    null,
+    4332.08,
+    null
+   ],
+   "melhorPreco": 4332.08,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 4332.08,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 362
+  },
+  {
+   "ibge": 3534708,
+   "cidadePlanilha": "Ourinhos",
+   "capacidadeKg": 14000,
+   "classe": "05 - Truck até 14.000 kg",
+   "precos": [
+    null,
+    null,
+    4582.01,
+    null
+   ],
+   "melhorPreco": 4582.01,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 4582.01,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 362
+  },
+  {
+   "ibge": 3534708,
+   "cidadePlanilha": "Ourinhos",
+   "capacidadeKg": 27000,
+   "classe": "06 - Carreta até 27.000 kg",
+   "precos": [
+    null,
+    null,
+    6331.51,
+    null
+   ],
+   "melhorPreco": 6331.51,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 6331.51,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 362
+  },
+  {
+   "ibge": 3538709,
+   "cidadePlanilha": "Piracicaba",
+   "capacidadeKg": 600,
+   "classe": "01 - Leve até 600 kg",
+   "precos": [
+    null,
+    null,
+    null,
+    461.91
+   ],
+   "melhorPreco": 461.91,
+   "transportadoraRecomendada": "Walter e Valdir",
+   "numFornecedores": 1,
+   "media": 461.91,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 91
+  },
+  {
+   "ibge": 3538709,
+   "cidadePlanilha": "Piracicaba",
+   "capacidadeKg": 1500,
+   "classe": "02 - Leve até 1.500 kg",
+   "precos": [
+    null,
+    null,
+    1299.62,
+    null
+   ],
+   "melhorPreco": 1299.62,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1299.62,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 91
+  },
+  {
+   "ibge": 3538709,
+   "cidadePlanilha": "Piracicaba",
+   "capacidadeKg": 6000,
+   "classe": "04 - Toco até 6.000 kg",
+   "precos": [
+    null,
+    null,
+    1916.11,
+    null
+   ],
+   "melhorPreco": 1916.11,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1916.11,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 91
+  },
+  {
+   "ibge": 3538709,
+   "cidadePlanilha": "Piracicaba",
+   "capacidadeKg": 14000,
+   "classe": "05 - Truck até 14.000 kg",
+   "precos": [
+    null,
+    null,
+    2082.73,
+    null
+   ],
+   "melhorPreco": 2082.73,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 2082.73,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 91
+  },
+  {
+   "ibge": 3538709,
+   "cidadePlanilha": "Piracicaba",
+   "capacidadeKg": 27000,
+   "classe": "06 - Carreta até 27.000 kg",
+   "precos": [
+    null,
+    null,
+    2749.21,
+    null
+   ],
+   "melhorPreco": 2749.21,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 2749.21,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 91
+  },
+  {
+   "ibge": 3538808,
+   "cidadePlanilha": "Piraju",
+   "capacidadeKg": 1500,
+   "classe": "02 - Leve até 1.500 kg",
+   "precos": [
+    null,
+    null,
+    2832.52,
+    null
+   ],
+   "melhorPreco": 2832.52,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 2832.52,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 323
+  },
+  {
+   "ibge": 3538808,
+   "cidadePlanilha": "Piraju",
+   "capacidadeKg": 6000,
+   "classe": "04 - Toco até 6.000 kg",
+   "precos": [
+    null,
+    null,
+    4215.45,
+    null
+   ],
+   "melhorPreco": 4215.45,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 4215.45,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 323
+  },
+  {
+   "ibge": 3538808,
+   "cidadePlanilha": "Piraju",
+   "capacidadeKg": 14000,
+   "classe": "05 - Truck até 14.000 kg",
+   "precos": [
+    null,
+    null,
+    4398.73,
+    null
+   ],
+   "melhorPreco": 4398.73,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 4398.73,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 323
+  },
+  {
+   "ibge": 3538808,
+   "cidadePlanilha": "Piraju",
+   "capacidadeKg": 27000,
+   "classe": "06 - Carreta até 27.000 kg",
+   "precos": [
+    null,
+    null,
+    6164.89,
+    null
+   ],
+   "melhorPreco": 6164.89,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 6164.89,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 323
+  },
+  {
+   "ibge": 3539301,
+   "cidadePlanilha": "Pirassununga",
+   "capacidadeKg": 1500,
+   "classe": "02 - Leve até 1.500 kg",
+   "precos": [
+    null,
+    null,
+    1466.24,
+    null
+   ],
+   "melhorPreco": 1466.24,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1466.24,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 140
+  },
+  {
+   "ibge": 3539301,
+   "cidadePlanilha": "Pirassununga",
+   "capacidadeKg": 6000,
+   "classe": "04 - Toco até 6.000 kg",
+   "precos": [
+    null,
+    null,
+    2565.93,
+    null
+   ],
+   "melhorPreco": 2565.93,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 2565.93,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 140
+  },
+  {
+   "ibge": 3539301,
+   "cidadePlanilha": "Pirassununga",
+   "capacidadeKg": 14000,
+   "classe": "05 - Truck até 14.000 kg",
+   "precos": [
+    null,
+    null,
+    2699.22,
+    null
+   ],
+   "melhorPreco": 2699.22,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 2699.22,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 140
+  },
+  {
+   "ibge": 3539301,
+   "cidadePlanilha": "Pirassununga",
+   "capacidadeKg": 27000,
+   "classe": "06 - Carreta até 27.000 kg",
+   "precos": [
+    null,
+    null,
+    3165.75,
+    null
+   ],
+   "melhorPreco": 3165.75,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 3165.75,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 140
+  },
+  {
+   "ibge": 3540606,
+   "cidadePlanilha": "Porto Feliz",
+   "capacidadeKg": 600,
+   "classe": "01 - Leve até 600 kg",
+   "precos": [
+    null,
+    null,
+    null,
+    465.11
+   ],
+   "melhorPreco": 465.11,
+   "transportadoraRecomendada": "Walter e Valdir",
+   "numFornecedores": 1,
+   "media": 465.11,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 78
+  },
+  {
+   "ibge": 3540606,
+   "cidadePlanilha": "Porto Feliz",
+   "capacidadeKg": 1500,
+   "classe": "02 - Leve até 1.500 kg",
+   "precos": [
+    null,
+    null,
+    1249.64,
+    null
+   ],
+   "melhorPreco": 1249.64,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1249.64,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 78
+  },
+  {
+   "ibge": 3540606,
+   "cidadePlanilha": "Porto Feliz",
+   "capacidadeKg": 6000,
+   "classe": "04 - Toco até 6.000 kg",
+   "precos": [
+    null,
+    null,
+    1916.11,
+    null
+   ],
+   "melhorPreco": 1916.11,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1916.11,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 78
+  },
+  {
+   "ibge": 3540606,
+   "cidadePlanilha": "Porto Feliz",
+   "capacidadeKg": 14000,
+   "classe": "05 - Truck até 14.000 kg",
+   "precos": [
+    null,
+    null,
+    1999.42,
+    null
+   ],
+   "melhorPreco": 1999.42,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1999.42,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 78
+  },
+  {
+   "ibge": 3540606,
+   "cidadePlanilha": "Porto Feliz",
+   "capacidadeKg": 27000,
+   "classe": "06 - Carreta até 27.000 kg",
+   "precos": [
+    null,
+    null,
+    2582.59,
+    null
+   ],
+   "melhorPreco": 2582.59,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 2582.59,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 78
+  },
+  {
+   "ibge": 3541406,
+   "cidadePlanilha": "Presidente Prudente",
+   "capacidadeKg": 1500,
+   "classe": "02 - Leve até 1.500 kg",
+   "precos": [
+    null,
+    null,
+    3665.61,
+    null
+   ],
+   "melhorPreco": 3665.61,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 3665.61,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 548
+  },
+  {
+   "ibge": 3541406,
+   "cidadePlanilha": "Presidente Prudente",
+   "capacidadeKg": 6000,
+   "classe": "04 - Toco até 6.000 kg",
+   "precos": [
+    null,
+    null,
+    5831.65,
+    null
+   ],
+   "melhorPreco": 5831.65,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 5831.65,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 548
+  },
+  {
+   "ibge": 3541406,
+   "cidadePlanilha": "Presidente Prudente",
+   "capacidadeKg": 14000,
+   "classe": "05 - Truck até 14.000 kg",
+   "precos": [
+    null,
+    null,
+    6164.89,
+    null
+   ],
+   "melhorPreco": 6164.89,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 6164.89,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 548
+  },
+  {
+   "ibge": 3541406,
+   "cidadePlanilha": "Presidente Prudente",
+   "capacidadeKg": 27000,
+   "classe": "06 - Carreta até 27.000 kg",
+   "precos": [
+    null,
+    null,
+    8664.17,
+    null
+   ],
+   "melhorPreco": 8664.17,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 8664.17,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 548
+  },
+  {
+   "ibge": 3543402,
+   "cidadePlanilha": "Ribeirao Preto",
+   "capacidadeKg": 600,
+   "classe": "01 - Leve até 600 kg",
+   "precos": [
+    null,
+    null,
+    null,
+    1058.6
+   ],
+   "melhorPreco": 1058.6,
+   "transportadoraRecomendada": "Walter e Valdir",
+   "numFornecedores": 1,
+   "media": 1058.6,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 244
+  },
+  {
+   "ibge": 3543402,
+   "cidadePlanilha": "Ribeirao Preto",
+   "capacidadeKg": 1500,
+   "classe": "02 - Leve até 1.500 kg",
+   "precos": [
+    null,
+    null,
+    1749.5,
+    null
+   ],
+   "melhorPreco": 1749.5,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1749.5,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 244
+  },
+  {
+   "ibge": 3543402,
+   "cidadePlanilha": "Ribeirao Preto",
+   "capacidadeKg": 3500,
+   "classe": "03 - 608 até 3.500 kg",
+   "precos": [
+    2626.57,
+    1913.12,
+    null,
+    null
+   ],
+   "melhorPreco": 1913.12,
+   "transportadoraRecomendada": "Marcelo Josias",
+   "numFornecedores": 2,
+   "media": 2269.85,
+   "confiabilidade": "ACEITÁVEL — 2 fornecedores",
+   "distanciaKmTabela": 244
+  },
+  {
+   "ibge": 3543402,
+   "cidadePlanilha": "Ribeirao Preto",
+   "capacidadeKg": 6000,
+   "classe": "04 - Toco até 6.000 kg",
+   "precos": [
+    2626.57,
+    null,
+    2832.52,
+    null
+   ],
+   "melhorPreco": 2626.57,
+   "transportadoraRecomendada": "Anderson Rodrigues",
+   "numFornecedores": 2,
+   "media": 2729.54,
+   "confiabilidade": "ACEITÁVEL — 2 fornecedores",
+   "distanciaKmTabela": 244
+  },
+  {
+   "ibge": 3543402,
+   "cidadePlanilha": "Ribeirao Preto",
+   "capacidadeKg": 14000,
+   "classe": "05 - Truck até 14.000 kg",
+   "precos": [
+    3393.47,
+    null,
+    3032.46,
+    null
+   ],
+   "melhorPreco": 3032.46,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 2,
+   "media": 3212.96,
+   "confiabilidade": "ACEITÁVEL — 2 fornecedores",
+   "distanciaKmTabela": 244
+  },
+  {
+   "ibge": 3543402,
+   "cidadePlanilha": "Ribeirao Preto",
+   "capacidadeKg": 27000,
+   "classe": "06 - Carreta até 27.000 kg",
+   "precos": [
+    null,
+    null,
+    4415.39,
+    null
+   ],
+   "melhorPreco": 4415.39,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 4415.39,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 244
+  },
+  {
+   "ibge": 3543907,
+   "cidadePlanilha": "Rio Claro",
+   "capacidadeKg": 600,
+   "classe": "01 - Leve até 600 kg",
+   "precos": [
+    null,
+    null,
+    null,
+    481.31
+   ],
+   "melhorPreco": 481.31,
+   "transportadoraRecomendada": "Walter e Valdir",
+   "numFornecedores": 1,
+   "media": 481.31,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 105
+  },
+  {
+   "ibge": 3543907,
+   "cidadePlanilha": "Rio Claro",
+   "capacidadeKg": 1500,
+   "classe": "02 - Leve até 1.500 kg",
+   "precos": [
+    null,
+    null,
+    1416.26,
+    null
+   ],
+   "melhorPreco": 1416.26,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1416.26,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 105
+  },
+  {
+   "ibge": 3543907,
+   "cidadePlanilha": "Rio Claro",
+   "capacidadeKg": 6000,
+   "classe": "04 - Toco até 6.000 kg",
+   "precos": [
+    null,
+    null,
+    2332.66,
+    null
+   ],
+   "melhorPreco": 2332.66,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 2332.66,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 105
+  },
+  {
+   "ibge": 3543907,
+   "cidadePlanilha": "Rio Claro",
+   "capacidadeKg": 14000,
+   "classe": "05 - Truck até 14.000 kg",
+   "precos": [
+    null,
+    null,
+    2499.28,
+    null
+   ],
+   "melhorPreco": 2499.28,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 2499.28,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 105
+  },
+  {
+   "ibge": 3543907,
+   "cidadePlanilha": "Rio Claro",
+   "capacidadeKg": 27000,
+   "classe": "06 - Carreta até 27.000 kg",
+   "precos": [
+    null,
+    null,
+    2832.52,
+    null
+   ],
+   "melhorPreco": 2832.52,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 2832.52,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 105
+  },
+  {
+   "ibge": 3544004,
+   "cidadePlanilha": "Rio das Pedras",
+   "capacidadeKg": 600,
+   "classe": "01 - Leve até 600 kg",
+   "precos": [
+    null,
+    null,
+    null,
+    480.51
+   ],
+   "melhorPreco": 480.51,
+   "transportadoraRecomendada": "Walter e Valdir",
+   "numFornecedores": 1,
+   "media": 480.51,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 106
+  },
+  {
+   "ibge": 3544004,
+   "cidadePlanilha": "Rio das Pedras",
+   "capacidadeKg": 1500,
+   "classe": "02 - Leve até 1.500 kg",
+   "precos": [
+    null,
+    null,
+    1416.26,
+    null
+   ],
+   "melhorPreco": 1416.26,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1416.26,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 106
+  },
+  {
+   "ibge": 3544004,
+   "cidadePlanilha": "Rio das Pedras",
+   "capacidadeKg": 6000,
+   "classe": "04 - Toco até 6.000 kg",
+   "precos": [
+    null,
+    null,
+    2332.66,
+    null
+   ],
+   "melhorPreco": 2332.66,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 2332.66,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 106
+  },
+  {
+   "ibge": 3544004,
+   "cidadePlanilha": "Rio das Pedras",
+   "capacidadeKg": 14000,
+   "classe": "05 - Truck até 14.000 kg",
+   "precos": [
+    null,
+    null,
+    2499.28,
+    null
+   ],
+   "melhorPreco": 2499.28,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 2499.28,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 106
+  },
+  {
+   "ibge": 3544004,
+   "cidadePlanilha": "Rio das Pedras",
+   "capacidadeKg": 27000,
+   "classe": "06 - Carreta até 27.000 kg",
+   "precos": [
+    null,
+    null,
+    2832.52,
+    null
+   ],
+   "melhorPreco": 2832.52,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 2832.52,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 106
+  },
+  {
+   "ibge": 3304557,
+   "cidadePlanilha": "Rio de Janeiro",
+   "capacidadeKg": 600,
+   "classe": "01 - Leve até 600 kg",
+   "precos": [
+    null,
+    null,
+    null,
+    2060.21
+   ],
+   "melhorPreco": 2060.21,
+   "transportadoraRecomendada": "Walter e Valdir",
+   "numFornecedores": 1,
+   "media": 2060.21,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 481
+  },
+  {
+   "ibge": 3304557,
+   "cidadePlanilha": "Rio de Janeiro",
+   "capacidadeKg": 1500,
+   "classe": "02 - Leve até 1.500 kg",
+   "precos": [
+    null,
+    null,
+    3332.37,
+    null
+   ],
+   "melhorPreco": 3332.37,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 3332.37,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 481
+  },
+  {
+   "ibge": 3304557,
+   "cidadePlanilha": "Rio de Janeiro",
+   "capacidadeKg": 3500,
+   "classe": "03 - 608 até 3.500 kg",
+   "precos": [
+    4456.93,
+    3227.06,
+    null,
+    null
+   ],
+   "melhorPreco": 3227.06,
+   "transportadoraRecomendada": "Marcelo Josias",
+   "numFornecedores": 2,
+   "media": 3842.0,
+   "confiabilidade": "ACEITÁVEL — 2 fornecedores",
+   "distanciaKmTabela": 481
+  },
+  {
+   "ibge": 3304557,
+   "cidadePlanilha": "Rio de Janeiro",
+   "capacidadeKg": 6000,
+   "classe": "04 - Toco até 6.000 kg",
+   "precos": [
+    4456.93,
+    null,
+    5248.49,
+    null
+   ],
+   "melhorPreco": 4456.93,
+   "transportadoraRecomendada": "Anderson Rodrigues",
+   "numFornecedores": 2,
+   "media": 4852.71,
+   "confiabilidade": "ACEITÁVEL — 2 fornecedores",
+   "distanciaKmTabela": 481
+  },
+  {
+   "ibge": 3304557,
+   "cidadePlanilha": "Rio de Janeiro",
+   "capacidadeKg": 14000,
+   "classe": "05 - Truck até 14.000 kg",
+   "precos": [
+    5745.93,
+    null,
+    5465.09,
+    null
+   ],
+   "melhorPreco": 5465.09,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 2,
+   "media": 5605.51,
+   "confiabilidade": "ACEITÁVEL — 2 fornecedores",
+   "distanciaKmTabela": 481
+  },
+  {
+   "ibge": 3304557,
+   "cidadePlanilha": "Rio de Janeiro",
+   "capacidadeKg": 27000,
+   "classe": "06 - Carreta até 27.000 kg",
+   "precos": [
+    null,
+    null,
+    7497.84,
+    null
+   ],
+   "melhorPreco": 7497.84,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 7497.84,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 481
+  },
+  {
+   "ibge": 3545803,
+   "cidadePlanilha": "Santa Barbara Do Oeste",
+   "capacidadeKg": 600,
+   "classe": "01 - Leve até 600 kg",
+   "precos": [
+    null,
+    null,
+    null,
+    371.42
+   ],
+   "melhorPreco": 371.42,
+   "transportadoraRecomendada": "Walter e Valdir",
+   "numFornecedores": 1,
+   "media": 371.42,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 66
+  },
+  {
+   "ibge": 3545803,
+   "cidadePlanilha": "Santa Barbara D'Oeste",
+   "capacidadeKg": 1500,
+   "classe": "02 - Leve até 1.500 kg",
+   "precos": [
+    null,
+    null,
+    1166.33,
+    null
+   ],
+   "melhorPreco": 1166.33,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1166.33,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 66
+  },
+  {
+   "ibge": 3545803,
+   "cidadePlanilha": "Santa Barbara D'Oeste",
+   "capacidadeKg": 6000,
+   "classe": "04 - Toco até 6.000 kg",
+   "precos": [
+    null,
+    null,
+    1499.57,
+    null
+   ],
+   "melhorPreco": 1499.57,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1499.57,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 66
+  },
+  {
+   "ibge": 3545803,
+   "cidadePlanilha": "Santa Barbara D'Oeste",
+   "capacidadeKg": 14000,
+   "classe": "05 - Truck até 14.000 kg",
+   "precos": [
+    null,
+    null,
+    1582.88,
+    null
+   ],
+   "melhorPreco": 1582.88,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1582.88,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 66
+  },
+  {
+   "ibge": 3545803,
+   "cidadePlanilha": "Santa Barbara D'Oeste",
+   "capacidadeKg": 27000,
+   "classe": "06 - Carreta até 27.000 kg",
+   "precos": [
+    null,
+    null,
+    2282.67,
+    null
+   ],
+   "melhorPreco": 2282.67,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 2282.67,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 66
+  },
+  {
+   "ibge": 3547304,
+   "cidadePlanilha": "Santana De Parnaiba",
+   "capacidadeKg": 600,
+   "classe": "01 - Leve até 600 kg",
+   "precos": [
+    null,
+    null,
+    null,
+    357.72
+   ],
+   "melhorPreco": 357.72,
+   "transportadoraRecomendada": "Walter e Valdir",
+   "numFornecedores": 1,
+   "media": 357.72,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 61
+  },
+  {
+   "ibge": 3547304,
+   "cidadePlanilha": "Santana De Parnaiba",
+   "capacidadeKg": 1500,
+   "classe": "02 - Leve até 1.500 kg",
+   "precos": [
+    null,
+    null,
+    999.71,
+    null
+   ],
+   "melhorPreco": 999.71,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 999.71,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 61
+  },
+  {
+   "ibge": 3547304,
+   "cidadePlanilha": "Santana De Parnaiba",
+   "capacidadeKg": 3500,
+   "classe": "03 - 608 até 3.500 kg",
+   "precos": [
+    956.52,
+    559.74,
+    null,
+    null
+   ],
+   "melhorPreco": 559.74,
+   "transportadoraRecomendada": "Marcelo Josias",
+   "numFornecedores": 2,
+   "media": 758.13,
+   "confiabilidade": "ACEITÁVEL — 2 fornecedores",
+   "distanciaKmTabela": 61
+  },
+  {
+   "ibge": 3547304,
+   "cidadePlanilha": "Santana De Parnaiba",
+   "capacidadeKg": 6000,
+   "classe": "04 - Toco até 6.000 kg",
+   "precos": [
+    956.52,
+    null,
+    1332.95,
+    null
+   ],
+   "melhorPreco": 956.52,
+   "transportadoraRecomendada": "Anderson Rodrigues",
+   "numFornecedores": 2,
+   "media": 1144.73,
+   "confiabilidade": "ACEITÁVEL — 2 fornecedores",
+   "distanciaKmTabela": 61
+  },
+  {
+   "ibge": 3547304,
+   "cidadePlanilha": "Santana De Parnaiba",
+   "capacidadeKg": 14000,
+   "classe": "05 - Truck até 14.000 kg",
+   "precos": [
+    1183.04,
+    null,
+    1416.26,
+    null
+   ],
+   "melhorPreco": 1183.04,
+   "transportadoraRecomendada": "Anderson Rodrigues",
+   "numFornecedores": 2,
+   "media": 1299.65,
+   "confiabilidade": "ACEITÁVEL — 2 fornecedores",
+   "distanciaKmTabela": 61
+  },
+  {
+   "ibge": 3547304,
+   "cidadePlanilha": "Santana De Parnaiba",
+   "capacidadeKg": 27000,
+   "classe": "06 - Carreta até 27.000 kg",
+   "precos": [
+    null,
+    null,
+    1999.42,
+    null
+   ],
+   "melhorPreco": 1999.42,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1999.42,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 61
+  },
+  {
+   "ibge": 3547809,
+   "cidadePlanilha": "Santo Andre",
+   "capacidadeKg": 600,
+   "classe": "01 - Leve até 600 kg",
+   "precos": [
+    null,
+    null,
+    null,
+    436.71
+   ],
+   "melhorPreco": 436.71,
+   "transportadoraRecomendada": "Walter e Valdir",
+   "numFornecedores": 1,
+   "media": 436.71,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 97
+  },
+  {
+   "ibge": 3547809,
+   "cidadePlanilha": "Santo Andre",
+   "capacidadeKg": 1500,
+   "classe": "02 - Leve até 1.500 kg",
+   "precos": [
+    null,
+    null,
+    1249.64,
+    null
+   ],
+   "melhorPreco": 1249.64,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1249.64,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 97
+  },
+  {
+   "ibge": 3547809,
+   "cidadePlanilha": "Santo Andre",
+   "capacidadeKg": 3500,
+   "classe": "03 - 608 até 3.500 kg",
+   "precos": [
+    1251.56,
+    818.2,
+    null,
+    null
+   ],
+   "melhorPreco": 818.2,
+   "transportadoraRecomendada": "Marcelo Josias",
+   "numFornecedores": 2,
+   "media": 1034.88,
+   "confiabilidade": "ACEITÁVEL — 2 fornecedores",
+   "distanciaKmTabela": 97
+  },
+  {
+   "ibge": 3547809,
+   "cidadePlanilha": "Santo Andre",
+   "capacidadeKg": 6000,
+   "classe": "04 - Toco até 6.000 kg",
+   "precos": [
+    1251.56,
+    null,
+    2016.08,
+    null
+   ],
+   "melhorPreco": 1251.56,
+   "transportadoraRecomendada": "Anderson Rodrigues",
+   "numFornecedores": 2,
+   "media": 1633.82,
+   "confiabilidade": "ACEITÁVEL — 2 fornecedores",
+   "distanciaKmTabela": 97
+  },
+  {
+   "ibge": 3547809,
+   "cidadePlanilha": "Santo Andre",
+   "capacidadeKg": 14000,
+   "classe": "05 - Truck até 14.000 kg",
+   "precos": [
+    1578.26,
+    null,
+    2099.39,
+    null
+   ],
+   "melhorPreco": 1578.26,
+   "transportadoraRecomendada": "Anderson Rodrigues",
+   "numFornecedores": 2,
+   "media": 1838.83,
+   "confiabilidade": "ACEITÁVEL — 2 fornecedores",
+   "distanciaKmTabela": 97
+  },
+  {
+   "ibge": 3547809,
+   "cidadePlanilha": "Santo Andre",
+   "capacidadeKg": 27000,
+   "classe": "06 - Carreta até 27.000 kg",
+   "precos": [
+    null,
+    null,
+    2665.9,
+    null
+   ],
+   "melhorPreco": 2665.9,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 2665.9,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 97
+  },
+  {
+   "ibge": 3548005,
+   "cidadePlanilha": "Santo Antonio De Posse",
+   "capacidadeKg": 1500,
+   "classe": "02 - Leve até 1.500 kg",
+   "precos": [
+    null,
+    null,
+    1199.65,
+    null
+   ],
+   "melhorPreco": 1199.65,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1199.65,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 67
+  },
+  {
+   "ibge": 3548005,
+   "cidadePlanilha": "Santo Antonio De Posse",
+   "capacidadeKg": 6000,
+   "classe": "04 - Toco até 6.000 kg",
+   "precos": [
+    null,
+    null,
+    1916.11,
+    null
+   ],
+   "melhorPreco": 1916.11,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1916.11,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 67
+  },
+  {
+   "ibge": 3548005,
+   "cidadePlanilha": "Santo Antonio De Posse",
+   "capacidadeKg": 14000,
+   "classe": "05 - Truck até 14.000 kg",
+   "precos": [
+    null,
+    null,
+    2032.75,
+    null
+   ],
+   "melhorPreco": 2032.75,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 2032.75,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 67
+  },
+  {
+   "ibge": 3548005,
+   "cidadePlanilha": "Santo Antonio De Posse",
+   "capacidadeKg": 27000,
+   "classe": "06 - Carreta até 27.000 kg",
+   "precos": [
+    null,
+    null,
+    2582.59,
+    null
+   ],
+   "melhorPreco": 2582.59,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 2582.59,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 67
+  },
+  {
+   "ibge": 3548500,
+   "cidadePlanilha": "Santos",
+   "capacidadeKg": 600,
+   "classe": "01 - Leve até 600 kg",
+   "precos": [
+    null,
+    null,
+    null,
+    736.57
+   ],
+   "melhorPreco": 736.57,
+   "transportadoraRecomendada": "Walter e Valdir",
+   "numFornecedores": 1,
+   "media": 736.57,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 154
+  },
+  {
+   "ibge": 3548500,
+   "cidadePlanilha": "Santos",
+   "capacidadeKg": 1500,
+   "classe": "02 - Leve até 1.500 kg",
+   "precos": [
+    null,
+    null,
+    1499.57,
+    null
+   ],
+   "melhorPreco": 1499.57,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1499.57,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 154
+  },
+  {
+   "ibge": 3548500,
+   "cidadePlanilha": "Santos",
+   "capacidadeKg": 6000,
+   "classe": "04 - Toco até 6.000 kg",
+   "precos": [
+    null,
+    null,
+    2999.13,
+    null
+   ],
+   "melhorPreco": 2999.13,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 2999.13,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 154
+  },
+  {
+   "ibge": 3548500,
+   "cidadePlanilha": "Santos",
+   "capacidadeKg": 14000,
+   "classe": "05 - Truck até 14.000 kg",
+   "precos": [
+    null,
+    null,
+    3165.75,
+    null
+   ],
+   "melhorPreco": 3165.75,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 3165.75,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 154
+  },
+  {
+   "ibge": 3548500,
+   "cidadePlanilha": "Santos",
+   "capacidadeKg": 27000,
+   "classe": "06 - Carreta até 27.000 kg",
+   "precos": [
+    null,
+    null,
+    4332.08,
+    null
+   ],
+   "melhorPreco": 4332.08,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 4332.08,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 154
+  },
+  {
+   "ibge": 3548708,
+   "cidadePlanilha": "Sao Bernardo Do Campo",
+   "capacidadeKg": 600,
+   "classe": "01 - Leve até 600 kg",
+   "precos": [
+    null,
+    null,
+    null,
+    436.71
+   ],
+   "melhorPreco": 436.71,
+   "transportadoraRecomendada": "Walter e Valdir",
+   "numFornecedores": 1,
+   "media": 436.71,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 95
+  },
+  {
+   "ibge": 3548708,
+   "cidadePlanilha": "Sao Bernardo Do Campo",
+   "capacidadeKg": 1500,
+   "classe": "02 - Leve até 1.500 kg",
+   "precos": [
+    null,
+    null,
+    1249.64,
+    null
+   ],
+   "melhorPreco": 1249.64,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1249.64,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 95
+  },
+  {
+   "ibge": 3548708,
+   "cidadePlanilha": "Sao Bernardo Do Campo",
+   "capacidadeKg": 3500,
+   "classe": "03 - 608 até 3.500 kg",
+   "precos": [
+    1270.47,
+    846.91,
+    null,
+    null
+   ],
+   "melhorPreco": 846.91,
+   "transportadoraRecomendada": "Marcelo Josias",
+   "numFornecedores": 2,
+   "media": 1058.69,
+   "confiabilidade": "ACEITÁVEL — 2 fornecedores",
+   "distanciaKmTabela": 95
+  },
+  {
+   "ibge": 3548708,
+   "cidadePlanilha": "Sao Bernardo Do Campo",
+   "capacidadeKg": 6000,
+   "classe": "04 - Toco até 6.000 kg",
+   "precos": [
+    1270.47,
+    null,
+    1916.11,
+    null
+   ],
+   "melhorPreco": 1270.47,
+   "transportadoraRecomendada": "Anderson Rodrigues",
+   "numFornecedores": 2,
+   "media": 1593.29,
+   "confiabilidade": "ACEITÁVEL — 2 fornecedores",
+   "distanciaKmTabela": 95
+  },
+  {
+   "ibge": 3548708,
+   "cidadePlanilha": "Sao Bernardo Do Campo",
+   "capacidadeKg": 14000,
+   "classe": "05 - Truck até 14.000 kg",
+   "precos": [
+    1629.56,
+    null,
+    2082.73,
+    null
+   ],
+   "melhorPreco": 1629.56,
+   "transportadoraRecomendada": "Anderson Rodrigues",
+   "numFornecedores": 2,
+   "media": 1856.15,
+   "confiabilidade": "ACEITÁVEL — 2 fornecedores",
+   "distanciaKmTabela": 95
+  },
+  {
+   "ibge": 3548708,
+   "cidadePlanilha": "Sao Bernardo Do Campo",
+   "capacidadeKg": 27000,
+   "classe": "06 - Carreta até 27.000 kg",
+   "precos": [
+    null,
+    null,
+    2665.9,
+    null
+   ],
+   "melhorPreco": 2665.9,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 2665.9,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 95
+  },
+  {
+   "ibge": 3548807,
+   "cidadePlanilha": "Sao Caetano Do Sul",
+   "capacidadeKg": 600,
+   "classe": "01 - Leve até 600 kg",
+   "precos": [
+    null,
+    null,
+    null,
+    436.71
+   ],
+   "melhorPreco": 436.71,
+   "transportadoraRecomendada": "Walter e Valdir",
+   "numFornecedores": 1,
+   "media": 436.71,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 92
+  },
+  {
+   "ibge": 3548807,
+   "cidadePlanilha": "Sao Caetano Do Sul",
+   "capacidadeKg": 1500,
+   "classe": "02 - Leve até 1.500 kg",
+   "precos": [
+    null,
+    null,
+    1249.64,
+    null
+   ],
+   "melhorPreco": 1249.64,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1249.64,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 92
+  },
+  {
+   "ibge": 3548807,
+   "cidadePlanilha": "Sao Caetano Do Sul",
+   "capacidadeKg": 3500,
+   "classe": "03 - 608 até 3.500 kg",
+   "precos": [
+    1201.5,
+    794.81,
+    null,
+    null
+   ],
+   "melhorPreco": 794.81,
+   "transportadoraRecomendada": "Marcelo Josias",
+   "numFornecedores": 2,
+   "media": 998.15,
+   "confiabilidade": "ACEITÁVEL — 2 fornecedores",
+   "distanciaKmTabela": 92
+  },
+  {
+   "ibge": 3548807,
+   "cidadePlanilha": "Sao Caetano Do Sul",
+   "capacidadeKg": 6000,
+   "classe": "04 - Toco até 6.000 kg",
+   "precos": [
+    1201.5,
+    null,
+    1916.11,
+    null
+   ],
+   "melhorPreco": 1201.5,
+   "transportadoraRecomendada": "Anderson Rodrigues",
+   "numFornecedores": 2,
+   "media": 1558.81,
+   "confiabilidade": "ACEITÁVEL — 2 fornecedores",
+   "distanciaKmTabela": 92
+  },
+  {
+   "ibge": 3548807,
+   "cidadePlanilha": "Sao Caetano Do Sul",
+   "capacidadeKg": 14000,
+   "classe": "05 - Truck até 14.000 kg",
+   "precos": [
+    1534.31,
+    null,
+    2082.73,
+    null
+   ],
+   "melhorPreco": 1534.31,
+   "transportadoraRecomendada": "Anderson Rodrigues",
+   "numFornecedores": 2,
+   "media": 1808.52,
+   "confiabilidade": "ACEITÁVEL — 2 fornecedores",
+   "distanciaKmTabela": 92
+  },
+  {
+   "ibge": 3548807,
+   "cidadePlanilha": "Sao Caetano Do Sul",
+   "capacidadeKg": 27000,
+   "classe": "06 - Carreta até 27.000 kg",
+   "precos": [
+    null,
+    null,
+    2665.9,
+    null
+   ],
+   "melhorPreco": 2665.9,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 2665.9,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 92
+  },
+  {
+   "ibge": 3548906,
+   "cidadePlanilha": "Sao Carlos",
+   "capacidadeKg": 1500,
+   "classe": "02 - Leve até 1.500 kg",
+   "precos": [
+    null,
+    null,
+    1416.26,
+    null
+   ],
+   "melhorPreco": 1416.26,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1416.26,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 167
+  },
+  {
+   "ibge": 3548906,
+   "cidadePlanilha": "Sao Carlos",
+   "capacidadeKg": 6000,
+   "classe": "04 - Toco até 6.000 kg",
+   "precos": [
+    null,
+    null,
+    2999.13,
+    null
+   ],
+   "melhorPreco": 2999.13,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 2999.13,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 167
+  },
+  {
+   "ibge": 3548906,
+   "cidadePlanilha": "Sao Carlos",
+   "capacidadeKg": 14000,
+   "classe": "05 - Truck até 14.000 kg",
+   "precos": [
+    null,
+    null,
+    3165.75,
+    null
+   ],
+   "melhorPreco": 3165.75,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 3165.75,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 167
+  },
+  {
+   "ibge": 3548906,
+   "cidadePlanilha": "Sao Carlos",
+   "capacidadeKg": 27000,
+   "classe": "06 - Carreta até 27.000 kg",
+   "precos": [
+    null,
+    null,
+    4165.46,
+    null
+   ],
+   "melhorPreco": 4165.46,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 4165.46,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 167
+  },
+  {
+   "ibge": 3549805,
+   "cidadePlanilha": "Sao Jose Do Rio Preto",
+   "capacidadeKg": 1500,
+   "classe": "02 - Leve até 1.500 kg",
+   "precos": [
+    null,
+    null,
+    3115.77,
+    null
+   ],
+   "melhorPreco": 3115.77,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 3115.77,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 369
+  },
+  {
+   "ibge": 3549805,
+   "cidadePlanilha": "Sao Jose Do Rio Preto",
+   "capacidadeKg": 6000,
+   "classe": "04 - Toco até 6.000 kg",
+   "precos": [
+    null,
+    null,
+    4398.73,
+    null
+   ],
+   "melhorPreco": 4398.73,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 4398.73,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 369
+  },
+  {
+   "ibge": 3549805,
+   "cidadePlanilha": "Sao Jose Do Rio Preto",
+   "capacidadeKg": 14000,
+   "classe": "05 - Truck até 14.000 kg",
+   "precos": [
+    null,
+    null,
+    4665.32,
+    null
+   ],
+   "melhorPreco": 4665.32,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 4665.32,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 369
+  },
+  {
+   "ibge": 3549805,
+   "cidadePlanilha": "Sao Jose Do Rio Preto",
+   "capacidadeKg": 27000,
+   "classe": "06 - Carreta até 27.000 kg",
+   "precos": [
+    null,
+    null,
+    6331.51,
+    null
+   ],
+   "melhorPreco": 6331.51,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 6331.51,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 369
+  },
+  {
+   "ibge": 3549904,
+   "cidadePlanilha": "Sao Jose Dos Campos",
+   "capacidadeKg": 600,
+   "classe": "01 - Leve até 600 kg",
+   "precos": [
+    null,
+    null,
+    null,
+    700.17
+   ],
+   "melhorPreco": 700.17,
+   "transportadoraRecomendada": "Walter e Valdir",
+   "numFornecedores": 1,
+   "media": 700.17,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 142
+  },
+  {
+   "ibge": 3549904,
+   "cidadePlanilha": "Sao Jose Dos Campos",
+   "capacidadeKg": 1500,
+   "classe": "02 - Leve até 1.500 kg",
+   "precos": [
+    null,
+    null,
+    1416.26,
+    null
+   ],
+   "melhorPreco": 1416.26,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1416.26,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 142
+  },
+  {
+   "ibge": 3549904,
+   "cidadePlanilha": "Sao Jose Dos Campos",
+   "capacidadeKg": 3500,
+   "classe": "03 - 608 até 3.500 kg",
+   "precos": [
+    1679.66,
+    1199.7,
+    null,
+    null
+   ],
+   "melhorPreco": 1199.7,
+   "transportadoraRecomendada": "Marcelo Josias",
+   "numFornecedores": 2,
+   "media": 1439.68,
+   "confiabilidade": "ACEITÁVEL — 2 fornecedores",
+   "distanciaKmTabela": 142
+  },
+  {
+   "ibge": 3549904,
+   "cidadePlanilha": "Sao Jose Dos Campos",
+   "capacidadeKg": 6000,
+   "classe": "04 - Toco até 6.000 kg",
+   "precos": [
+    1679.66,
+    null,
+    2249.35,
+    null
+   ],
+   "melhorPreco": 1679.66,
+   "transportadoraRecomendada": "Anderson Rodrigues",
+   "numFornecedores": 2,
+   "media": 1964.51,
+   "confiabilidade": "ACEITÁVEL — 2 fornecedores",
+   "distanciaKmTabela": 142
+  },
+  {
+   "ibge": 3549904,
+   "cidadePlanilha": "Sao Jose Dos Campos",
+   "capacidadeKg": 14000,
+   "classe": "05 - Truck até 14.000 kg",
+   "precos": [
+    2144.7,
+    null,
+    2415.97,
+    null
+   ],
+   "melhorPreco": 2144.7,
+   "transportadoraRecomendada": "Anderson Rodrigues",
+   "numFornecedores": 2,
+   "media": 2280.33,
+   "confiabilidade": "ACEITÁVEL — 2 fornecedores",
+   "distanciaKmTabela": 142
+  },
+  {
+   "ibge": 3549904,
+   "cidadePlanilha": "Sao Jose Dos Campos",
+   "capacidadeKg": 27000,
+   "classe": "06 - Carreta até 27.000 kg",
+   "precos": [
+    null,
+    null,
+    2999.13,
+    null
+   ],
+   "melhorPreco": 2999.13,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 2999.13,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 142
+  },
+  {
+   "ibge": 3550308,
+   "cidadePlanilha": "Sao Paulo",
+   "capacidadeKg": 600,
+   "classe": "01 - Leve até 600 kg",
+   "precos": [
+    null,
+    null,
+    null,
+    346.22
+   ],
+   "melhorPreco": 346.22,
+   "transportadoraRecomendada": "Walter e Valdir",
+   "numFornecedores": 1,
+   "media": 346.22,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 78
+  },
+  {
+   "ibge": 3550308,
+   "cidadePlanilha": "Sao Paulo",
+   "capacidadeKg": 1500,
+   "classe": "02 - Leve até 1.500 kg",
+   "precos": [
+    null,
+    null,
+    1099.68,
+    null
+   ],
+   "melhorPreco": 1099.68,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1099.68,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 78
+  },
+  {
+   "ibge": 3550308,
+   "cidadePlanilha": "Sao Paulo",
+   "capacidadeKg": 3500,
+   "classe": "03 - 608 até 3.500 kg",
+   "precos": [
+    1106.27,
+    779.98,
+    null,
+    null
+   ],
+   "melhorPreco": 779.98,
+   "transportadoraRecomendada": "Marcelo Josias",
+   "numFornecedores": 2,
+   "media": 943.12,
+   "confiabilidade": "ACEITÁVEL — 2 fornecedores",
+   "distanciaKmTabela": 78
+  },
+  {
+   "ibge": 3550308,
+   "cidadePlanilha": "Sao Paulo",
+   "capacidadeKg": 6000,
+   "classe": "04 - Toco até 6.000 kg",
+   "precos": [
+    1106.27,
+    null,
+    1582.88,
+    null
+   ],
+   "melhorPreco": 1106.27,
+   "transportadoraRecomendada": "Anderson Rodrigues",
+   "numFornecedores": 2,
+   "media": 1344.57,
+   "confiabilidade": "ACEITÁVEL — 2 fornecedores",
+   "distanciaKmTabela": 78
+  },
+  {
+   "ibge": 3550308,
+   "cidadePlanilha": "Sao Paulo",
+   "capacidadeKg": 14000,
+   "classe": "05 - Truck até 14.000 kg",
+   "precos": [
+    1392.29,
+    null,
+    1699.51,
+    null
+   ],
+   "melhorPreco": 1392.29,
+   "transportadoraRecomendada": "Anderson Rodrigues",
+   "numFornecedores": 2,
+   "media": 1545.9,
+   "confiabilidade": "ACEITÁVEL — 2 fornecedores",
+   "distanciaKmTabela": 78
+  },
+  {
+   "ibge": 3550308,
+   "cidadePlanilha": "Sao Paulo",
+   "capacidadeKg": 27000,
+   "classe": "06 - Carreta até 27.000 kg",
+   "precos": [
+    null,
+    null,
+    2332.66,
+    null
+   ],
+   "melhorPreco": 2332.66,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 2332.66,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 78
+  },
+  {
+   "ibge": 3552205,
+   "cidadePlanilha": "Sorocaba",
+   "capacidadeKg": 600,
+   "classe": "01 - Leve até 600 kg",
+   "precos": [
+    null,
+    null,
+    null,
+    472.23
+   ],
+   "melhorPreco": 472.23,
+   "transportadoraRecomendada": "Walter e Valdir",
+   "numFornecedores": 1,
+   "media": 472.23,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 90
+  },
+  {
+   "ibge": 3552205,
+   "cidadePlanilha": "Sorocaba",
+   "capacidadeKg": 1500,
+   "classe": "02 - Leve até 1.500 kg",
+   "precos": [
+    null,
+    null,
+    1416.26,
+    null
+   ],
+   "melhorPreco": 1416.26,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1416.26,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 90
+  },
+  {
+   "ibge": 3552205,
+   "cidadePlanilha": "Sorocaba",
+   "capacidadeKg": 3500,
+   "classe": "03 - 608 até 3.500 kg",
+   "precos": [
+    1289.28,
+    858.3,
+    null,
+    null
+   ],
+   "melhorPreco": 858.3,
+   "transportadoraRecomendada": "Marcelo Josias",
+   "numFornecedores": 2,
+   "media": 1073.79,
+   "confiabilidade": "ACEITÁVEL — 2 fornecedores",
+   "distanciaKmTabela": 90
+  },
+  {
+   "ibge": 3552205,
+   "cidadePlanilha": "Sorocaba",
+   "capacidadeKg": 6000,
+   "classe": "04 - Toco até 6.000 kg",
+   "precos": [
+    1289.28,
+    null,
+    1999.42,
+    null
+   ],
+   "melhorPreco": 1289.28,
+   "transportadoraRecomendada": "Anderson Rodrigues",
+   "numFornecedores": 2,
+   "media": 1644.35,
+   "confiabilidade": "ACEITÁVEL — 2 fornecedores",
+   "distanciaKmTabela": 90
+  },
+  {
+   "ibge": 3552205,
+   "cidadePlanilha": "Sorocaba",
+   "capacidadeKg": 14000,
+   "classe": "05 - Truck até 14.000 kg",
+   "precos": [
+    1664.51,
+    null,
+    2249.35,
+    null
+   ],
+   "melhorPreco": 1664.51,
+   "transportadoraRecomendada": "Anderson Rodrigues",
+   "numFornecedores": 2,
+   "media": 1956.93,
+   "confiabilidade": "ACEITÁVEL — 2 fornecedores",
+   "distanciaKmTabela": 90
+  },
+  {
+   "ibge": 3552205,
+   "cidadePlanilha": "Sorocaba",
+   "capacidadeKg": 27000,
+   "classe": "06 - Carreta até 27.000 kg",
+   "precos": [
+    null,
+    null,
+    2665.9,
+    null
+   ],
+   "melhorPreco": 2665.9,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 2665.9,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 90
+  },
+  {
+   "ibge": 3552403,
+   "cidadePlanilha": "Sumare",
+   "capacidadeKg": 600,
+   "classe": "01 - Leve até 600 kg",
+   "precos": [
+    null,
+    null,
+    null,
+    294.89
+   ],
+   "melhorPreco": 294.89,
+   "transportadoraRecomendada": "Walter e Valdir",
+   "numFornecedores": 1,
+   "media": 294.89,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 49
+  },
+  {
+   "ibge": 3552403,
+   "cidadePlanilha": "Sumare",
+   "capacidadeKg": 1500,
+   "classe": "02 - Leve até 1.500 kg",
+   "precos": [
+    null,
+    null,
+    666.47,
+    null
+   ],
+   "melhorPreco": 666.47,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 666.47,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 49
+  },
+  {
+   "ibge": 3552403,
+   "cidadePlanilha": "Sumare",
+   "capacidadeKg": 6000,
+   "classe": "04 - Toco até 6.000 kg",
+   "precos": [
+    null,
+    null,
+    1099.68,
+    null
+   ],
+   "melhorPreco": 1099.68,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1099.68,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 49
+  },
+  {
+   "ibge": 3552403,
+   "cidadePlanilha": "Sumare",
+   "capacidadeKg": 14000,
+   "classe": "05 - Truck até 14.000 kg",
+   "precos": [
+    null,
+    null,
+    1199.65,
+    null
+   ],
+   "melhorPreco": 1199.65,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1199.65,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 49
+  },
+  {
+   "ibge": 3552403,
+   "cidadePlanilha": "Sumare",
+   "capacidadeKg": 27000,
+   "classe": "06 - Carreta até 27.000 kg",
+   "precos": [
+    null,
+    null,
+    1749.5,
+    null
+   ],
+   "melhorPreco": 1749.5,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1749.5,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 49
+  },
+  {
+   "ibge": 3552502,
+   "cidadePlanilha": "Suzano",
+   "capacidadeKg": 600,
+   "classe": "01 - Leve até 600 kg",
+   "precos": [
+    null,
+    null,
+    null,
+    490.16
+   ],
+   "melhorPreco": 490.16,
+   "transportadoraRecomendada": "Walter e Valdir",
+   "numFornecedores": 1,
+   "media": 490.16,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 120
+  },
+  {
+   "ibge": 3552502,
+   "cidadePlanilha": "Suzano",
+   "capacidadeKg": 1500,
+   "classe": "02 - Leve até 1.500 kg",
+   "precos": [
+    null,
+    null,
+    1332.95,
+    null
+   ],
+   "melhorPreco": 1332.95,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1332.95,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 120
+  },
+  {
+   "ibge": 3552502,
+   "cidadePlanilha": "Suzano",
+   "capacidadeKg": 6000,
+   "classe": "04 - Toco até 6.000 kg",
+   "precos": [
+    null,
+    null,
+    2016.08,
+    null
+   ],
+   "melhorPreco": 2016.08,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 2016.08,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 120
+  },
+  {
+   "ibge": 3552502,
+   "cidadePlanilha": "Suzano",
+   "capacidadeKg": 14000,
+   "classe": "05 - Truck até 14.000 kg",
+   "precos": [
+    null,
+    null,
+    2166.04,
+    null
+   ],
+   "melhorPreco": 2166.04,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 2166.04,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 120
+  },
+  {
+   "ibge": 3552502,
+   "cidadePlanilha": "Suzano",
+   "capacidadeKg": 27000,
+   "classe": "06 - Carreta até 27.000 kg",
+   "precos": [
+    null,
+    null,
+    2749.21,
+    null
+   ],
+   "melhorPreco": 2749.21,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 2749.21,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 120
+  },
+  {
+   "ibge": 3552809,
+   "cidadePlanilha": "Taboao Da Serra",
+   "capacidadeKg": 600,
+   "classe": "01 - Leve até 600 kg",
+   "precos": [
+    null,
+    null,
+    null,
+    444.01
+   ],
+   "melhorPreco": 444.01,
+   "transportadoraRecomendada": "Walter e Valdir",
+   "numFornecedores": 1,
+   "media": 444.01,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 88
+  },
+  {
+   "ibge": 3552809,
+   "cidadePlanilha": "Taboao Da Serra",
+   "capacidadeKg": 1500,
+   "classe": "02 - Leve até 1.500 kg",
+   "precos": [
+    null,
+    null,
+    1166.33,
+    null
+   ],
+   "melhorPreco": 1166.33,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1166.33,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 88
+  },
+  {
+   "ibge": 3552809,
+   "cidadePlanilha": "Taboao Da Serra",
+   "capacidadeKg": 3500,
+   "classe": "03 - 608 até 3.500 kg",
+   "precos": [
+    1194.94,
+    822.6,
+    null,
+    null
+   ],
+   "melhorPreco": 822.6,
+   "transportadoraRecomendada": "Marcelo Josias",
+   "numFornecedores": 2,
+   "media": 1008.77,
+   "confiabilidade": "ACEITÁVEL — 2 fornecedores",
+   "distanciaKmTabela": 88
+  },
+  {
+   "ibge": 3552809,
+   "cidadePlanilha": "Taboao Da Serra",
+   "capacidadeKg": 6000,
+   "classe": "04 - Toco até 6.000 kg",
+   "precos": [
+    1194.94,
+    null,
+    1582.88,
+    null
+   ],
+   "melhorPreco": 1194.94,
+   "transportadoraRecomendada": "Anderson Rodrigues",
+   "numFornecedores": 2,
+   "media": 1388.91,
+   "confiabilidade": "ACEITÁVEL — 2 fornecedores",
+   "distanciaKmTabela": 88
+  },
+  {
+   "ibge": 3552809,
+   "cidadePlanilha": "Taboao Da Serra",
+   "capacidadeKg": 14000,
+   "classe": "05 - Truck até 14.000 kg",
+   "precos": [
+    1557.41,
+    null,
+    1749.5,
+    null
+   ],
+   "melhorPreco": 1557.41,
+   "transportadoraRecomendada": "Anderson Rodrigues",
+   "numFornecedores": 2,
+   "media": 1653.45,
+   "confiabilidade": "ACEITÁVEL — 2 fornecedores",
+   "distanciaKmTabela": 88
+  },
+  {
+   "ibge": 3552809,
+   "cidadePlanilha": "Taboao Da Serra",
+   "capacidadeKg": 27000,
+   "classe": "06 - Carreta até 27.000 kg",
+   "precos": [
+    null,
+    null,
+    2332.66,
+    null
+   ],
+   "melhorPreco": 2332.66,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 2332.66,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 88
+  },
+  {
+   "ibge": 3554003,
+   "cidadePlanilha": "Tatui",
+   "capacidadeKg": 1500,
+   "classe": "02 - Leve até 1.500 kg",
+   "precos": [
+    null,
+    null,
+    1466.24,
+    null
+   ],
+   "melhorPreco": 1466.24,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1466.24,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 133
+  },
+  {
+   "ibge": 3554003,
+   "cidadePlanilha": "Tatui",
+   "capacidadeKg": 6000,
+   "classe": "04 - Toco até 6.000 kg",
+   "precos": [
+    null,
+    null,
+    2565.93,
+    null
+   ],
+   "melhorPreco": 2565.93,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 2565.93,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 133
+  },
+  {
+   "ibge": 3554003,
+   "cidadePlanilha": "Tatui",
+   "capacidadeKg": 14000,
+   "classe": "05 - Truck até 14.000 kg",
+   "precos": [
+    null,
+    null,
+    2665.9,
+    null
+   ],
+   "melhorPreco": 2665.9,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 2665.9,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 133
+  },
+  {
+   "ibge": 3554003,
+   "cidadePlanilha": "Tatui",
+   "capacidadeKg": 27000,
+   "classe": "06 - Carreta até 27.000 kg",
+   "precos": [
+    null,
+    null,
+    3165.75,
+    null
+   ],
+   "melhorPreco": 3165.75,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 3165.75,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 133
+  },
+  {
+   "ibge": 3554102,
+   "cidadePlanilha": "Taubate",
+   "capacidadeKg": 1500,
+   "classe": "02 - Leve até 1.500 kg",
+   "precos": [
+    null,
+    null,
+    1466.24,
+    null
+   ],
+   "melhorPreco": 1466.24,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1466.24,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 188
+  },
+  {
+   "ibge": 3554102,
+   "cidadePlanilha": "Taubate",
+   "capacidadeKg": 6000,
+   "classe": "04 - Toco até 6.000 kg",
+   "precos": [
+    null,
+    null,
+    2565.93,
+    null
+   ],
+   "melhorPreco": 2565.93,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 2565.93,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 188
+  },
+  {
+   "ibge": 3554102,
+   "cidadePlanilha": "Taubate",
+   "capacidadeKg": 14000,
+   "classe": "05 - Truck até 14.000 kg",
+   "precos": [
+    null,
+    null,
+    2665.9,
+    null
+   ],
+   "melhorPreco": 2665.9,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 2665.9,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 188
+  },
+  {
+   "ibge": 3554102,
+   "cidadePlanilha": "Taubate",
+   "capacidadeKg": 27000,
+   "classe": "06 - Carreta até 27.000 kg",
+   "precos": [
+    null,
+    null,
+    3165.75,
+    null
+   ],
+   "melhorPreco": 3165.75,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 3165.75,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 188
+  },
+  {
+   "ibge": 4218202,
+   "cidadePlanilha": "Timbo",
+   "capacidadeKg": 1500,
+   "classe": "02 - Leve até 1.500 kg",
+   "precos": [
+    null,
+    null,
+    3165.75,
+    null
+   ],
+   "melhorPreco": 3165.75,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 3165.75,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 658
+  },
+  {
+   "ibge": 4218202,
+   "cidadePlanilha": "Timbo",
+   "capacidadeKg": 6000,
+   "classe": "04 - Toco até 6.000 kg",
+   "precos": [
+    null,
+    null,
+    5331.79,
+    null
+   ],
+   "melhorPreco": 5331.79,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 5331.79,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 658
+  },
+  {
+   "ibge": 4218202,
+   "cidadePlanilha": "Timbo",
+   "capacidadeKg": 14000,
+   "classe": "05 - Truck até 14.000 kg",
+   "precos": [
+    null,
+    null,
+    5665.03,
+    null
+   ],
+   "melhorPreco": 5665.03,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 5665.03,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 658
+  },
+  {
+   "ibge": 4218202,
+   "cidadePlanilha": "Timbo",
+   "capacidadeKg": 27000,
+   "classe": "06 - Carreta até 27.000 kg",
+   "precos": [
+    null,
+    null,
+    7997.69,
+    null
+   ],
+   "melhorPreco": 7997.69,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 7997.69,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 658
+  },
+  {
+   "ibge": 3555406,
+   "cidadePlanilha": "Ubatuba",
+   "capacidadeKg": 1500,
+   "classe": "02 - Leve até 1.500 kg",
+   "precos": [
+    null,
+    null,
+    2332.66,
+    null
+   ],
+   "melhorPreco": 2332.66,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 2332.66,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 277
+  },
+  {
+   "ibge": 3555406,
+   "cidadePlanilha": "Ubatuba",
+   "capacidadeKg": 6000,
+   "classe": "04 - Toco até 6.000 kg",
+   "precos": [
+    null,
+    null,
+    3582.3,
+    null
+   ],
+   "melhorPreco": 3582.3,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 3582.3,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 277
+  },
+  {
+   "ibge": 3555406,
+   "cidadePlanilha": "Ubatuba",
+   "capacidadeKg": 14000,
+   "classe": "05 - Truck até 14.000 kg",
+   "precos": [
+    null,
+    null,
+    3832.23,
+    null
+   ],
+   "melhorPreco": 3832.23,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 3832.23,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 277
+  },
+  {
+   "ibge": 3555406,
+   "cidadePlanilha": "Ubatuba",
+   "capacidadeKg": 27000,
+   "classe": "06 - Carreta até 27.000 kg",
+   "precos": [
+    null,
+    null,
+    5165.18,
+    null
+   ],
+   "melhorPreco": 5165.18,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 5165.18,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 277
+  },
+  {
+   "ibge": 3170107,
+   "cidadePlanilha": "Uberaba",
+   "capacidadeKg": 1500,
+   "classe": "02 - Leve até 1.500 kg",
+   "precos": [
+    null,
+    null,
+    3082.44,
+    null
+   ],
+   "melhorPreco": 3082.44,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 3082.44,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 423
+  },
+  {
+   "ibge": 3170107,
+   "cidadePlanilha": "Uberaba",
+   "capacidadeKg": 6000,
+   "classe": "04 - Toco até 6.000 kg",
+   "precos": [
+    null,
+    null,
+    5331.79,
+    null
+   ],
+   "melhorPreco": 5331.79,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 5331.79,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 423
+  },
+  {
+   "ibge": 3170107,
+   "cidadePlanilha": "Uberaba",
+   "capacidadeKg": 14000,
+   "classe": "05 - Truck até 14.000 kg",
+   "precos": [
+    null,
+    null,
+    5665.03,
+    null
+   ],
+   "melhorPreco": 5665.03,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 5665.03,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 423
+  },
+  {
+   "ibge": 3170107,
+   "cidadePlanilha": "Uberaba",
+   "capacidadeKg": 27000,
+   "classe": "06 - Carreta até 27.000 kg",
+   "precos": [
+    null,
+    null,
+    7147.94,
+    null
+   ],
+   "melhorPreco": 7147.94,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 7147.94,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 423
+  },
+  {
+   "ibge": 3556206,
+   "cidadePlanilha": "Valinhos",
+   "capacidadeKg": 600,
+   "classe": "01 - Leve até 600 kg",
+   "precos": [
+    null,
+    null,
+    null,
+    210.99
+   ],
+   "melhorPreco": 210.99,
+   "transportadoraRecomendada": "Walter e Valdir",
+   "numFornecedores": 1,
+   "media": 210.99,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 8
+  },
+  {
+   "ibge": 3556206,
+   "cidadePlanilha": "Valinhos",
+   "capacidadeKg": 1500,
+   "classe": "02 - Leve até 1.500 kg",
+   "precos": [
+    null,
+    null,
+    666.47,
+    null
+   ],
+   "melhorPreco": 666.47,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 666.47,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 8
+  },
+  {
+   "ibge": 3556206,
+   "cidadePlanilha": "Valinhos",
+   "capacidadeKg": 3500,
+   "classe": "03 - 608 até 3.500 kg",
+   "precos": [
+    627.71,
+    431.01,
+    null,
+    null
+   ],
+   "melhorPreco": 431.01,
+   "transportadoraRecomendada": "Marcelo Josias",
+   "numFornecedores": 2,
+   "media": 529.36,
+   "confiabilidade": "ACEITÁVEL — 2 fornecedores",
+   "distanciaKmTabela": 8
+  },
+  {
+   "ibge": 3556206,
+   "cidadePlanilha": "Valinhos",
+   "capacidadeKg": 6000,
+   "classe": "04 - Toco até 6.000 kg",
+   "precos": [
+    627.71,
+    null,
+    999.71,
+    null
+   ],
+   "melhorPreco": 627.71,
+   "transportadoraRecomendada": "Anderson Rodrigues",
+   "numFornecedores": 2,
+   "media": 813.71,
+   "confiabilidade": "ACEITÁVEL — 2 fornecedores",
+   "distanciaKmTabela": 8
+  },
+  {
+   "ibge": 3556206,
+   "cidadePlanilha": "Valinhos",
+   "capacidadeKg": 14000,
+   "classe": "05 - Truck até 14.000 kg",
+   "precos": [
+    793.04,
+    null,
+    1099.68,
+    null
+   ],
+   "melhorPreco": 793.04,
+   "transportadoraRecomendada": "Anderson Rodrigues",
+   "numFornecedores": 2,
+   "media": 946.36,
+   "confiabilidade": "ACEITÁVEL — 2 fornecedores",
+   "distanciaKmTabela": 8
+  },
+  {
+   "ibge": 3556206,
+   "cidadePlanilha": "Valinhos",
+   "capacidadeKg": 27000,
+   "classe": "06 - Carreta até 27.000 kg",
+   "precos": [
+    null,
+    null,
+    1499.57,
+    null
+   ],
+   "melhorPreco": 1499.57,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1499.57,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 8
+  },
+  {
+   "ibge": 3556701,
+   "cidadePlanilha": "Vinhedo",
+   "capacidadeKg": 600,
+   "classe": "01 - Leve até 600 kg",
+   "precos": [
+    null,
+    null,
+    null,
+    182.39
+   ],
+   "melhorPreco": 182.39,
+   "transportadoraRecomendada": "Walter e Valdir",
+   "numFornecedores": 1,
+   "media": 182.39,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 1
+  },
+  {
+   "ibge": 3556701,
+   "cidadePlanilha": "Vinhedo",
+   "capacidadeKg": 1500,
+   "classe": "02 - Leve até 1.500 kg",
+   "precos": [
+    null,
+    null,
+    516.52,
+    null
+   ],
+   "melhorPreco": 516.52,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 516.52,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 1
+  },
+  {
+   "ibge": 3556701,
+   "cidadePlanilha": "Vinhedo",
+   "capacidadeKg": 6000,
+   "classe": "04 - Toco até 6.000 kg",
+   "precos": [
+    null,
+    null,
+    699.8,
+    null
+   ],
+   "melhorPreco": 699.8,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 699.8,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 1
+  },
+  {
+   "ibge": 3556701,
+   "cidadePlanilha": "Vinhedo",
+   "capacidadeKg": 14000,
+   "classe": "05 - Truck até 14.000 kg",
+   "precos": [
+    null,
+    null,
+    833.09,
+    null
+   ],
+   "melhorPreco": 833.09,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 833.09,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 1
+  },
+  {
+   "ibge": 3556701,
+   "cidadePlanilha": "Vinhedo",
+   "capacidadeKg": 27000,
+   "classe": "06 - Carreta até 27.000 kg",
+   "precos": [
+    null,
+    null,
+    1099.68,
+    null
+   ],
+   "melhorPreco": 1099.68,
+   "transportadoraRecomendada": "Trans Tefanin",
+   "numFornecedores": 1,
+   "media": 1099.68,
+   "confiabilidade": "BAIXA — 1 fornecedor",
+   "distanciaKmTabela": 1
+  }
+ ]
+}
