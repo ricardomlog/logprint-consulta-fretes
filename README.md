@@ -6,7 +6,7 @@ ASP.NET Core (.NET 10, Minimal API), sem pacotes NuGet externos. Junta três fon
    Cidade exata → cidades cotadas no raio (linha reta, padrão 30 km) → pedido de cotação.
 2. **Melhor Envio** (API): encomendas (Correios, Jadlog etc.) para pesos menores, a partir do CEP.
 3. **Correios · contrato de impressos** (`Data/correios-impresso.json`): Impresso Nacional e Registro Módico,
-   preço por objeto (faixas até 1 kg + kg adicional até 10 kg). Só para livros, apostilas e afins; o Registro
+   um único envio de até 10 kg (limite do contrato; acima disso a opção não se aplica), faixas até 1 kg + kg adicional. Só para livros, apostilas e afins; o Registro
    Módico aceita apenas livros e material didático. A tabela é editável no painel (vigência, preços, kg adicional)
    e a versão editada fica em `DATA_DIR/correios-impresso.json`.
 

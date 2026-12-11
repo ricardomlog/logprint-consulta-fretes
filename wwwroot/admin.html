@@ -124,10 +124,10 @@ input[type=date],input.num{height:46px;border:1.5px solid var(--line);border-rad
    <form id="f-co">
     <div class="row">
      <div><label for="co-vig">Vigência da tabela</label><input id="co-vig" type="date"></div>
-     <div><label for="co-max">Peso máximo por objeto (kg)</label><input id="co-max" class="num" type="text" inputmode="decimal"></div>
+     <div><label for="co-max">Peso máximo do envio (kg)</label><input id="co-max" class="num" type="text" inputmode="decimal"></div>
     </div>
     <div class="scroll"><table class="tb" id="co-tb"></table></div>
-    <p class="hint">Preços em R$ por objeto. Use vírgula ou ponto. Campo vazio = preço não cadastrado (a opção mostra o aviso em vez de calcular).</p>
+    <p class="hint">Preços em R$ por envio. Acima do peso máximo, a opção dos Correios não aparece na consulta. Use vírgula ou ponto. Campo vazio = preço não cadastrado (a opção mostra o aviso em vez de calcular).</p>
     <div class="btns"><button class="btn" type="submit">Salvar tabela dos Correios</button></div>
     <p class="msg" id="m-co" aria-live="polite"></p>
    </form>
@@ -207,7 +207,7 @@ function renderCorreios(r){
   t.modalidades.filter(m=>m.adicionalPorKg==null).map(m=>`<span class="st no">${esc(m.nome)}: falta o kg adicional</span>`).join('');
  $('co-vig').value=t.vigencia;$('co-max').value=String(t.pesoMaxObjetoKg).replace('.',',');
  let ant=0;
- $('co-tb').innerHTML=`<thead><tr><th>Peso do objeto</th>${t.modalidades.map(m=>`<th>${esc(m.nome)}<br><span style="font-weight:400">${esc(m.codigo)}</span></th>`).join('')}</tr></thead><tbody>${
+ $('co-tb').innerHTML=`<thead><tr><th>Peso do envio</th>${t.modalidades.map(m=>`<th>${esc(m.nome)}<br><span style="font-weight:400">${esc(m.codigo)}</span></th>`).join('')}</tr></thead><tbody>${
   t.faixas.map((f,i)=>{const lbl=i===0?`Até ${f.ateGramas} g`:`Mais de ${ant} até ${f.ateGramas} g`;ant=f.ateGramas;
    return `<tr><td>${lbl}</td>${f.precos.map((p,j)=>`<td><input data-f="${i}" data-m="${j}" inputmode="decimal" aria-label="${esc(lbl)} · ${esc(t.modalidades[j].nome)}" value="${fmtN(p)}"></td>`).join('')}</tr>`}).join('')}
   <tr class="ad"><td>kg ou fração adicional (acima de ${ant/1000} kg)</td>${t.modalidades.map((m,j)=>`<td><input data-ad="${j}" inputmode="decimal" aria-label="kg adicional · ${esc(m.nome)}" value="${fmtN(m.adicionalPorKg)}"></td>`).join('')}</tr></tbody>`;

@@ -83,7 +83,7 @@ public sealed class ConsultaService(
         var c = cor.Opcoes.Where(o => o.Total is not null && o.Erro is null).OrderBy(o => o.Total).FirstOrDefault();
         if (c is not null)
             candidatos.Add(new MelhorOpcao("correios", $"Correios {c.Nome}", c.Total!.Value,
-                $"{cor.Objetos} objeto(s) de {cor.PesoPorObjetoKg:0.###} kg" + (c.ComRegistro ? " · com registro" : " · sem registro")
+                (c.ComRegistro ? "Com registro" : "Sem registro")
                 + (c.Observacao is null ? "" : " · " + c.Observacao)));
 
         return candidatos.OrderBy(x => x.Preco).FirstOrDefault();

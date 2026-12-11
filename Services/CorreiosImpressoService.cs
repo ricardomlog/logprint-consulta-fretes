@@ -5,7 +5,7 @@ namespace LogPrint.Fretes.Services;
 
 /// <summary>
 /// Opção 3: contrato dos Correios para impressos (livros, apostilas e afins).
-/// Preço por objeto = faixa até 1 kg; acima disso, preço de 1 kg + adicional por kg ou fração, até o peso máximo do objeto.
+/// Um único envio de até 10 kg (limite do contrato): faixa até 1 kg; acima disso, preço de 1 kg + adicional por kg ou fração.
 /// A tabela padrão está em Data/correios-impresso.json; a editada no painel fica em DATA_DIR/correios-impresso.json.
 /// </summary>
 public sealed class CorreiosImpressoService
@@ -43,13 +43,12 @@ public sealed class CorreiosImpressoService
             return Nao("Informe o tipo de produto: o contrato de impressos só aceita livros, apostilas e afins.");
         if (!t.Modalidades.Any(m => m.ProdutosAceitos.Contains(produto)))
             return Nao($"{nomeProduto}: o contrato de impressos dos Correios não aceita esse tipo de produto.");
-        if (pesoKg > limiteKg)
-            return Nao($"Peso acima de {limiteKg:0} kg: carga fechada, vale a tabela de parceiros.");
+        if (pesoKg > t.PesoMaxObjetoKg)
+            return Nao($"Acima de {t.PesoMaxObjetoKg:0.##} kg: fora do limite do contrato dos Correios (envio de até {t.PesoMaxObjetoKg:0.##} kg).");
 
-        // Divide o peso em objetos iguais, respeitando o limite do contrato e o da caixa padrão.
-        var maxObj = Math.Min(t.PesoMaxObjetoKg, pesoMaxCaixaKg > 0 ? pesoMaxCaixaKg : t.PesoMaxObjetoKg);
-        var objetos = (int)Math.Max(1, Math.Ceiling(pesoKg / maxObj));
-        var pesoObj = pesoKg / objetos;
+        // Contrato vale para um único envio de até PesoMaxObjetoKg (10 kg): sem dividir em volumes.
+        const int objetos = 1;
+        var pesoObj = pesoKg;
         var gramas = (int)Math.Ceiling(pesoObj * 1000);
 
         var opcoes = new List<OpcaoCorreios>();
@@ -95,7 +94,7 @@ public sealed class CorreiosImpressoService
     {
         var erros = new List<string>();
         if (!DateOnly.TryParse(nova.Vigencia, out _)) erros.Add("Vigência inválida.");
-        if (nova.PesoMaxObjetoKg is <= 0 or > 30) erros.Add("Peso máximo por objeto deve ficar entre 0 e 30 kg.");
+        if (nova.PesoMaxObjetoKg is <= 0 or > 30) erros.Add("Peso máximo do envio deve ficar entre 0 e 30 kg.");
         if (nova.Modalidades.Count != Tabela.Modalidades.Count) erros.Add("Número de modalidades diferente da tabela.");
         if (nova.Faixas.Count == 0) erros.Add("A tabela precisa de faixas.");
         if (nova.Faixas.Zip(nova.Faixas.Skip(1)).Any(p => p.First.AteGramas >= p.Second.AteGramas))

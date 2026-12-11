@@ -73,7 +73,7 @@ input:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid
      <div><label for="vd">Valor declarado (R$)</label><input id="vd" type="number" value="0" min="0" step="any"></div>
      <div><label for="lim">Cotar encomendas até (kg)</label><input id="lim" type="number" value="300" min="1"></div>
     </div>
-    <p class="hint">O peso total é dividido em caixas iguais dessa medida (no contrato dos Correios, no máximo 10 kg por objeto). Valores padrão de exemplo: ajuste para a caixa de livros que vocês usam.</p>
+    <p class="hint">O peso total é dividido em caixas iguais dessa medida (o contrato dos Correios não divide: vale só para envios de até 10 kg). Valores padrão de exemplo: ajuste para a caixa de livros que vocês usam.</p>
    </details>
   </form>
   <p id="msg" aria-live="polite">Carregando…</p>
@@ -172,7 +172,7 @@ tbody tr:hover,tbody tr.sel{background:var(--mist)}
    <li><b>Destino</b>O CEP é convertido em cidade e código IBGE pelo ViaCEP. Sem CEP, vale a cidade escolhida na lista.</li>
    <li><b>Tabela de parceiros</b>Menor faixa de veículo que comporta o peso. Cidade exata; senão cidades cotadas no raio, em linha reta; senão pedido de cotação.</li>
    <li><b>Melhor Envio</b>Com CEP e peso até o limite, divide o peso nas caixas padrão e cota online (Correios, Jadlog e outras).</li>
-   <li><b>Correios · impressos</b>Contrato para livros, apostilas e afins: preço por objeto até 10 kg, pela faixa de peso. Outros produtos não entram.</li>
+   <li><b>Correios · impressos</b>Contrato para livros, apostilas e afins, em envios de até 10 kg, pela faixa de peso. Outros produtos não entram.</li>
    <li><b>Melhor opção</b>O menor preço entre as três fontes. Referências de cidades vizinhas aparecem marcadas.</li>
   </ol>
   <p class="foot"><span id="foot"></span> <a href="/admin.html" style="color:inherit">Área administrativa</a></p>
@@ -337,9 +337,9 @@ function corSection(s){
  const C=s.correios,vig=C.vigencia.split('-').reverse().join('/');
  const head=`<div class="me-head"><h3>Correios · contrato de impressos</h3><span class="amb">vigência ${esc(vig)}</span></div>`;
  if(!C.aplicavel)return head+`<p class="skip">${esc(C.motivo)}</p>`;
- return head+`<p class="meta" style="margin-top:0">${esc(C.produto)} · ${C.objetos} objeto(s) de ${kg(C.pesoPorObjetoKg)} kg</p><ul class="svc">${
+ return head+`<p class="meta" style="margin-top:0">${esc(C.produto)} · envio de ${kg(C.pesoPorObjetoKg)} kg</p><ul class="svc">${
   C.opcoes.map((o,i)=>o.total==null?`<li class="err"><span><span class="n">${esc(o.nome)}</span> <span class="s">— ${esc(o.erro||'sem preço')}</span></span></li>`
-  :`<li class="${i===0?'top1':''}"><span><span class="n">${esc(o.nome)}</span> <span class="s">${o.comRegistro?'com registro':'sem registro'} · ${brl(o.precoPorObjeto)} por objeto${o.observacao?' · '+esc(o.observacao):''}</span></span><span class="pz">${esc(o.codigo)}</span><span class="pr">${brl(o.total)}</span></li>`).join('')}</ul>`;
+  :`<li class="${i===0?'top1':''}"><span><span class="n">${esc(o.nome)}</span> <span class="s">${o.comRegistro?'com registro':'sem registro'}${o.observacao?' · '+esc(o.observacao):''}</span></span><span class="pz">${esc(o.codigo)}</span><span class="pr">${brl(o.total)}</span></li>`).join('')}</ul>`;
 }
 function render(){
  const s=cur,T=s.tabela,o=T.opcoes.find(x=>x.ibge===selIbge);
