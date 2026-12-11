@@ -171,7 +171,7 @@ tbody tr:hover,tbody tr.sel{background:var(--mist)}
    <li><b>Melhor Envio</b>Com CEP e peso até o limite, divide o peso nas caixas padrão e cota online (Correios, Jadlog e outras).</li>
    <li><b>Melhor opção</b>O menor preço entre a tabela e o Melhor Envio. Referências de cidades vizinhas aparecem marcadas.</li>
   </ol>
-  <p class="foot" id="foot"></p>
+  <p class="foot"><span id="foot"></span> <a href="/admin.html" style="color:inherit">Área administrativa</a></p>
  </div>
 </section>
 
@@ -183,12 +183,12 @@ const brl=v=>v==null?'':Number(v).toLocaleString('pt-BR',{style:'currency',curre
 const kg=v=>Number(v).toLocaleString('pt-BR');
 const norm=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/['’\-]/g,' ').replace(/\s+/g,' ').trim();
 const veic=c=>String(c).replace(/^\d+ - /,'');
-let SENHA='';try{SENHA=localStorage.getItem('frete.senha')||''}catch(_){}
+let SESSAO='';try{SESSAO=sessionStorage.getItem('frete.sessao')||''}catch(_){}
 let HEALTH=null,MUN=[],MUNBY=new Map(),UFS=new Set(),chosen=null,cur=null,selIbge=null,active=-1;
 
 async function api(path,opts={}){
- const r=await fetch(path,{...opts,headers:{'Content-Type':'application/json','X-Senha':SENHA,...(opts.headers||{})}});
- if(r.status===401){showLogin('Senha inválida ou expirada.');throw new Error('401')}
+ const r=await fetch(path,{...opts,headers:{'Content-Type':'application/json','X-Sessao':SESSAO,...(opts.headers||{})}});
+ if(r.status===401&&!path.startsWith('/api/login')){SESSAO='';showLogin('Sua sessão expirou. Entre de novo.');throw new Error('401')}
  const body=await r.json().catch(()=>({}));
  if(!r.ok)throw new Error(body.erro||body.detail||('Erro '+r.status));
  return body;
@@ -202,7 +202,9 @@ function renderStatus(){
  $('foot').textContent=`Transportadoras da tabela: ${HEALTH.baseFretes.transportadoras.join(', ')}. Base atualizada em ${HEALTH.baseFretes.atualizadoEm.split('-').reverse().join('/')}. Origem: Log&Print Vinhedo, CEP ${me.cepOrigem.replace(/(\d{5})(\d{3})/,'$1-$2')}.`;
 }
 function showLogin(t){$('login').hidden=false;$('lmsg').textContent=t||'';$('pw').focus();msg.textContent=''}
-$('lf').addEventListener('submit',async e=>{e.preventDefault();SENHA=$('pw').value;try{localStorage.setItem('frete.senha',SENHA)}catch(_){}$('login').hidden=true;await loadMun()});
+$('lf').addEventListener('submit',async e=>{e.preventDefault();
+ try{const r=await api('/api/login',{method:'POST',body:JSON.stringify({senha:$('pw').value})});SESSAO=r.sessao;try{sessionStorage.setItem('frete.sessao',SESSAO)}catch(_){}$('pw').value='';$('login').hidden=true;await loadMun()}
+ catch(err){$('lmsg').textContent=err.message}});
 
 async function loadMun(){
  try{
@@ -344,7 +346,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{if(e.key==='Enter'){const tr=e.target.closest?.('#opts tbody tr');if(tr){selIbge=+tr.dataset.i;render()}}});
 
 fetch('/api/health').then(r=>r.json()).then(h=>{HEALTH=h;renderStatus();
- if(h.senhaObrigatoria&&!SENHA)showLogin();else loadMun();
+ if(h.senhaObrigatoria&&!SESSAO)showLogin();else loadMun();
 }).catch(()=>{msg.textContent='Servidor indisponível.'});
 }
 </script>

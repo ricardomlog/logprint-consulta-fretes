@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Administração · Consulta de fretes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f7f5,#07130d);--ink:light-dark(#0b0b10,#e6f2eb);--mute:light-dark(#56615b,#9fb5a9);--mist:light-dark(#eafaf2,#0d2419);--line:light-dark(#d4e0d9,#1e3b2d);--green:#00a862;--gdeep:light-dark(#00804b,#3fd18f);--amber:light-dark(#a86a00,#f2b54a);--ambg:light-dark(#fff4dc,#2a200b);--red:light-dark(#b42318,#ff8a80);--redbg:light-dark(#fdecea,#2b1210);--card:light-dark(#fff,#0a1a12)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+h1,h2{font-family:"Space Grotesk",Inter,sans-serif;font-weight:500}
+[hidden]{display:none!important}
+.wrap{max-width:860px;margin:0 auto;padding-inline:20px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:#04150c;color:#eafff3;padding:22px 0}
+.top .wrap{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between}
+.top h1{margin:0;font-size:clamp(26px,4vw,36px);line-height:1.1}
+.top a,.top button{color:#9ee6bf;font-weight:600;background:none;border:0;font-size:15px;cursor:pointer;padding:8px 0;text-decoration:underline}
+</style>
+<header class="top"><div class="wrap"><h1>Administração</h1><span><a href="/">Voltar à consulta</a> <button id="sair" hidden>Sair</button></span></div></header>
+
+<style>
+main{padding-block:24px 48px;display:grid;gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.card h2{margin:0 0 4px;font-size:22px}
+.card>p.sub{margin:0 0 16px;color:var(--mute);font-size:15px}
+label{display:block;font-size:14px;font-weight:600;margin:14px 0 4px}
+input[type=text],input[type=password],input[type=email]{width:100%;height:46px;border:1.5px solid var(--line);border-radius:10px;padding:0 12px;font-size:16px;background:var(--card);color:var(--ink)}
+input:focus-visible,button:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.hint{font-size:13px;color:var(--mute);margin:4px 0 0}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr)}}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
+.seg label{margin:0;padding:10px 16px;cursor:pointer;font-weight:600;font-size:15px}
+.seg input{position:absolute;opacity:0}
+.seg label:has(input:checked){background:#04150c;color:#eafff3}
+.seg label:has(input:focus-visible){outline:3px solid var(--green);outline-offset:-3px}
+.chk{display:flex;gap:8px;align-items:center;font-weight:400;font-size:15px;margin-top:10px}
+.chk input{width:20px;height:20px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{height:46px;padding:0 20px;border-radius:10px;border:0;background:#04150c;color:#fff;font-weight:600;cursor:pointer;font-size:15px}
+.btn.sec{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.btn:disabled{opacity:.6;cursor:wait}
+.st{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;margin:2px 6px 2px 0}
+.ok{background:var(--mist);color:var(--gdeep)}.no{background:var(--redbg);color:var(--red)}.wa{background:var(--ambg);color:var(--amber)}
+.msg{margin:14px 0 0;font-weight:600;min-height:1.3em}
+.msg.e{color:var(--red)}.msg.s{color:var(--gdeep)}
+.warn{background:var(--ambg);border:1px solid var(--amber);border-radius:12px;padding:12px 16px}
+.res{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
+.res li{display:flex;justify-content:space-between;gap:12px;padding:8px 12px;border-radius:8px;background:var(--mist);font-size:15px}
+.res li.x{background:var(--redbg);color:var(--red)}
+code{background:var(--mist);padding:1px 6px;border-radius:6px;font-size:14px}
+</style>
+<main class="wrap">
+
+ <section class="card" id="v-setup" hidden>
+  <h2>Primeiro acesso</h2>
+  <p class="sub">Crie a senha do administrador. O código de primeiro acesso aparece nos logs do Railway: serviço <b>consulta-fretes</b> → <b>Deployments</b> → <b>View logs</b>, na linha “Código de primeiro acesso”.</p>
+  <form id="f-setup">
+   <label for="s-cod">Código de primeiro acesso</label><input id="s-cod" type="text" autocomplete="off" placeholder="XXXX-XXXX">
+   <div class="row">
+    <div><label for="s-p1">Nova senha do administrador</label><input id="s-p1" type="password" autocomplete="new-password"><p class="hint">Mínimo de 8 caracteres.</p></div>
+    <div><label for="s-p2">Repita a senha</label><input id="s-p2" type="password" autocomplete="new-password"></div>
+   </div>
+   <div class="btns"><button class="btn" type="submit">Criar senha e entrar</button></div>
+   <p class="msg" id="m-setup" aria-live="polite"></p>
+  </form>
+ </section>
+
+ <section class="card" id="v-login" hidden>
+  <h2>Entrar</h2>
+  <form id="f-login">
+   <label for="l-p">Senha do administrador</label><input id="l-p" type="password" autocomplete="current-password">
+   <div class="btns"><button class="btn" type="submit">Entrar</button></div>
+   <p class="msg" id="m-login" aria-live="polite"></p>
+  </form>
+ </section>
+
+ <div id="v-cfg" hidden style="display:grid;gap:18px">
+  <div class="warn" id="w-persist" hidden><b>Atenção:</b> o servidor não consegue gravar as configurações em disco. Elas valem até o próximo deploy. Falta um volume montado em <code>/data</code>.</div>
+
+  <section class="card">
+   <h2>Melhor Envio</h2>
+   <p class="sub" id="me-status"></p>
+   <form id="f-me">
+    <label>Ambiente</label>
+    <div class="seg" role="radiogroup" aria-label="Ambiente">
+     <label><input type="radio" name="amb" value="sandbox"> Sandbox (testes)</label>
+     <label><input type="radio" name="amb" value="production"> Produção</label>
+    </div>
+    <p class="hint">O token precisa ser do mesmo ambiente: token do sandbox não funciona em produção.</p>
+    <label for="me-tok">Token</label>
+    <input id="me-tok" type="password" autocomplete="off" spellcheck="false">
+    <p class="hint">Gerado em Integrações → Permissões de acesso, só com <code>shipping-calculate</code>. Deixe vazio para manter o atual.</p>
+    <label class="chk"><input type="checkbox" id="me-rm"> Remover o token salvo</label>
+    <div class="row">
+     <div><label for="me-email">Email de contato</label><input id="me-email" type="email" autocomplete="email"><p class="hint">Enviado ao Melhor Envio na identificação da aplicação (obrigatório).</p></div>
+     <div><label for="me-cep">CEP de origem</label><input id="me-cep" type="text" inputmode="numeric" maxlength="9"></div>
+    </div>
+    <div class="btns"><button class="btn" type="submit">Salvar Melhor Envio</button><button class="btn sec" type="button" id="b-test">Testar conexão</button></div>
+    <p class="msg" id="m-me" aria-live="polite"></p>
+    <ul class="res" id="r-test"></ul>
+   </form>
+  </section>
+
+  <section class="card">
+   <h2>Senha da consulta</h2>
+   <p class="sub" id="c-status"></p>
+   <form id="f-c">
+    <div class="row">
+     <div><label for="c-p1">Nova senha da consulta</label><input id="c-p1" type="password" autocomplete="new-password"><p class="hint">Mínimo de 6 caracteres. Quem já está na consulta precisará entrar de novo.</p></div>
+     <div><label for="c-p2">Repita a senha</label><input id="c-p2" type="password" autocomplete="new-password"></div>
+    </div>
+    <label class="chk"><input type="checkbox" id="c-rm"> Deixar a consulta sem senha (não recomendado)</label>
+    <div class="btns"><button class="btn" type="submit">Salvar senha da consulta</button></div>
+    <p class="msg" id="m-c" aria-live="polite"></p>
+   </form>
+  </section>
+
+  <section class="card">
+   <h2>Senha do administrador</h2>
+   <form id="f-a">
+    <div class="row">
+     <div><label for="a-p1">Nova senha do administrador</label><input id="a-p1" type="password" autocomplete="new-password"><p class="hint">Mínimo de 8 caracteres.</p></div>
+     <div><label for="a-p2">Repita a senha</label><input id="a-p2" type="password" autocomplete="new-password"></div>
+    </div>
+    <div class="btns"><button class="btn" type="submit">Trocar senha do administrador</button></div>
+    <p class="msg" id="m-a" aria-live="polite"></p>
+   </form>
+  </section>
+ </div>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl=v=>v==null?'':Number(v).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+let S='';try{S=sessionStorage.getItem('frete.admin')||''}catch(_){}
+const guardar=s=>{S=s;try{s?sessionStorage.setItem('frete.admin',s):sessionStorage.removeItem('frete.admin')}catch(_){}};
+
+async function api(path,opts={}){
+ const r=await fetch(path,{...opts,headers:{'Content-Type':'application/json','X-Sessao':S}});
+ const b=await r.json().catch(()=>({}));
+ if(r.status===401&&S&&!path.includes('login')&&!path.includes('primeiro')){guardar('');mostrar('login');setMsg('m-login','Sua sessão expirou. Entre de novo.','e');throw new Error('401')}
+ if(r.status===429)throw new Error('Muitas tentativas. Aguarde um minuto.');
+ if(!r.ok)throw new Error(b.erro||b.detail||('Erro '+r.status));
+ return b;
+}
+function setMsg(id,t,k){const m=$(id);m.textContent=t;m.className='msg '+(k||'')}
+function mostrar(v){for(const x of ['setup','login','cfg'])$('v-'+x).hidden=x!==v;$('sair').hidden=v!=='cfg'}
+const cepFmt=c=>String(c||'').replace(/(\d{5})(\d{3})/,'$1-$2');
+async function ocupado(btn,fn){btn.disabled=true;try{await fn()}finally{btn.disabled=false}}
+
+function render(c){
+ const me=c.melhorEnvio;
+ $('w-persist').hidden=c.persistenciaOk;
+ for(const r of document.querySelectorAll('input[name=amb]'))r.checked=r.value===me.ambiente;
+ $('me-tok').value='';$('me-rm').checked=false;
+ $('me-tok').placeholder=me.tokenConfigurado?`Configurado (${me.finalToken||'…'}) — deixe vazio para manter`:'Cole aqui o token';
+ $('me-email').value=me.emailContato||'';$('me-cep').value=cepFmt(me.cepOrigem);
+ $('me-status').innerHTML=(me.tokenConfigurado?`<span class="st ok">Token configurado ${esc(me.finalToken||'')}</span>`:'<span class="st no">Sem token</span>')+
+  `<span class="st ${me.ambiente==='production'?'wa':'ok'}">Ambiente: ${me.ambiente==='production'?'produção':'sandbox'}</span>`+
+  (me.emailContato?'':'<span class="st no">Sem email de contato</span>')+
+  (me.fonteToken==='variável de ambiente'?'<span class="st wa">Token vindo da variável do Railway</span>':'')+
+  (c.atualizadoEm?`<br>Última alteração: ${new Date(c.atualizadoEm).toLocaleString('pt-BR')}`:'');
+ $('c-status').innerHTML=c.senhaConsultaDefinida?'<span class="st ok">Consulta protegida por senha</span>':'<span class="st no">Consulta aberta: qualquer pessoa com o link vê os preços</span>';
+ $('c-rm').checked=false;
+}
+async function carregar(){const c=await api('/api/admin/config');mostrar('cfg');render(c)}
+
+$('f-setup').addEventListener('submit',e=>{e.preventDefault();const b=e.submitter;
+ if($('s-p1').value!==$('s-p2').value)return setMsg('m-setup','As senhas não conferem.','e');
+ ocupado(b,async()=>{try{const r=await api('/api/admin/primeiro-acesso',{method:'POST',body:JSON.stringify({codigo:$('s-cod').value,novaSenha:$('s-p1').value})});guardar(r.sessao);await carregar()}catch(err){setMsg('m-setup',err.message,'e')}})});
+
+$('f-login').addEventListener('submit',e=>{e.preventDefault();const b=e.submitter;
+ ocupado(b,async()=>{try{const r=await api('/api/admin/login',{method:'POST',body:JSON.stringify({senha:$('l-p').value})});$('l-p').value='';guardar(r.sessao);setMsg('m-login','');await carregar()}catch(err){if(err.message!=='401')setMsg('m-login',err.message,'e')}})});
+
+async function salvar(corpo,msgId,ok){
+ try{const c=await api('/api/admin/config',{method:'PUT',body:JSON.stringify(corpo)});render(c);setMsg(msgId,ok,'s');return true}
+ catch(err){if(err.message!=='401')setMsg(msgId,err.message,'e');return false}
+}
+$('f-me').addEventListener('submit',e=>{e.preventDefault();const b=e.submitter;
+ const amb=document.querySelector('input[name=amb]:checked')?.value;
+ ocupado(b,()=>salvar({ambiente:amb,token:$('me-tok').value||null,removerToken:$('me-rm').checked,email:$('me-email').value,cepOrigem:$('me-cep').value},'m-me','Configuração do Melhor Envio salva.'))});
+
+$('b-test').addEventListener('click',e=>ocupado(e.currentTarget,async()=>{
+ setMsg('m-me','Testando: 1 caixa de 5 kg do CEP de origem até a Av. Paulista (01310-100)…');$('r-test').innerHTML='';
+ try{const r=await api('/api/admin/testar',{method:'POST'});
+  setMsg('m-me',r.ok?'Conexão funcionando: o Melhor Envio respondeu com cotações.':'Falhou: '+(r.erro||'nenhum serviço retornou preço.'),r.ok?'s':'e');
+  $('r-test').innerHTML=(r.servicos||[]).map(s=>s.erro||s.preco==null?`<li class="x"><span>${esc(s.transportadora)} ${esc(s.servico)}</span><span>${esc(s.erro||'sem preço')}</span></li>`:`<li><span><b>${esc(s.transportadora)}</b> ${esc(s.servico)}${s.prazoDias!=null?' · '+s.prazoDias+' dia(s)':''}</span><span>${brl(s.preco)}</span></li>`).join('');
+ }catch(err){if(err.message!=='401')setMsg('m-me',err.message,'e')}}));
+
+$('f-c').addEventListener('submit',e=>{e.preventDefault();const b=e.submitter,rm=$('c-rm').checked;
+ if(!rm&&!$('c-p1').value)return setMsg('m-c','Digite a nova senha.','e');
+ if(!rm&&$('c-p1').value!==$('c-p2').value)return setMsg('m-c','As senhas não conferem.','e');
+ ocupado(b,async()=>{if(await salvar(rm?{removerSenhaConsulta:true}:{senhaConsulta:$('c-p1').value},'m-c',rm?'A consulta agora está aberta.':'Senha da consulta salva.')){$('c-p1').value='';$('c-p2').value=''}})});
+
+$('f-a').addEventListener('submit',e=>{e.preventDefault();const b=e.submitter;
+ if(!$('a-p1').value)return setMsg('m-a','Digite a nova senha.','e');
+ if($('a-p1').value!==$('a-p2').value)return setMsg('m-a','As senhas não conferem.','e');
+ ocupado(b,async()=>{if(await salvar({novaSenhaAdmin:$('a-p1').value},'m-a','Senha do administrador trocada.')){$('a-p1').value='';$('a-p2').value=''}})});
+
+$('sair').addEventListener('click',async()=>{try{await api('/api/admin/logout',{method:'POST'})}catch(_){}guardar('');mostrar('login')});
+
+fetch('/api/admin/status').then(r=>r.json()).then(async s=>{
+ if(!s.adminConfigurado){mostrar('setup');$('s-cod').focus();return}
+ if(S){try{await carregar();return}catch(_){}}
+ mostrar('login');$('l-p').focus();
+}).catch(()=>setMsg('m-login','Servidor indisponível.','e'));
+}
+</script>
+</body>
+</html>

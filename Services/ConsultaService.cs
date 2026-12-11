@@ -49,7 +49,7 @@ public sealed class ConsultaService(
         if (req.PesoKg > req.LimiteMelhorEnvioKg)
             return new(false, $"Peso acima de {req.LimiteMelhorEnvioKg:0} kg: carga fechada, vale a tabela de parceiros.", amb, null, []);
         if (!meOpt.Configurado)
-            return new(false, "Token do Melhor Envio não configurado no servidor (MELHOR_ENVIO_TOKEN).", amb, null, []);
+            return new(false, "Token do Melhor Envio não configurado. Cadastre na área administrativa (/admin.html).", amb, null, []);
 
         var vol = MelhorEnvioClient.Volumes(req.PesoKg, caixa);
         var (servicos, erro) = await melhorEnvio.CotarAsync(cep, vol, req.ValorDeclarado, ct);

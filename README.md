@@ -23,11 +23,25 @@ wwwroot/index.html              página de consulta (só chama a API)
 scripts/atualizar_base.py       regera Data/fretes.json a partir da planilha
 ```
 
+## Área administrativa (`/admin.html`)
+
+Token, ambiente e email do Melhor Envio, CEP de origem, senha da consulta e senha do administrador são
+cadastrados pela página `/admin.html` e gravados em `DATA_DIR/config.json` (no Railway, volume em `/data`).
+As senhas ficam com hash PBKDF2-SHA256; o token nunca é devolvido inteiro pela API.
+
+- **Primeiro acesso:** enquanto não existe senha de administrador, o servidor escreve nos logs a linha
+  `Código de primeiro acesso: XXXX-XXXX`. Esse código cria a senha do administrador (um novo código a cada reinício).
+- **Prioridade:** valor do painel → variável de ambiente → padrão. As variáveis abaixo continuam valendo como reserva.
+- **Login:** `/api/login` e `/api/admin/login` devolvem uma sessão (cabeçalho `X-Sessao`), 12 h para consulta e 4 h para admin.
+  Limite de 10 tentativas por minuto por IP.
+
 ## Variáveis de ambiente
 
 | Variável | Para quê |
 |---|---|
-| `APP_SENHA` | Senha da página/API. Recomendado: sem ela, os preços dos parceiros ficam abertos. |
+| `DATA_DIR` | Onde gravar `config.json`. Padrão `/data` se existir. |
+| `RAILWAY_RUN_UID` | `0` no Railway, para a imagem .NET (usuário não-root) conseguir gravar no volume. |
+| `APP_SENHA` | Reserva para a senha da consulta (o painel tem prioridade). |
 | `MELHOR_ENVIO_TOKEN` | Token da Área Dev do Melhor Envio. |
 | `MELHOR_ENVIO_ENV` | `sandbox` (padrão) ou `production`. O token tem que ser do mesmo ambiente. |
 | `MELHOR_ENVIO_USER_AGENT` | Obrigatório pelo Melhor Envio: `Nome da aplicação (email@contato)`. |
@@ -43,7 +57,7 @@ scripts/atualizar_base.py       regera Data/fretes.json a partir da planilha
 | `GET /api/cep/{cep}` | Cidade e IBGE pelo ViaCEP. |
 | `POST /api/frete/consultar` | Consulta completa (ver abaixo). |
 
-Todas as rotas exceto `/api/health` exigem o cabeçalho `X-Senha` quando `APP_SENHA` está definida.
+Todas as rotas de consulta exigem o cabeçalho `X-Sessao` (obtido em `POST /api/login`) quando existe senha de consulta. Rotas `/api/admin/*`: `status`, `primeiro-acesso`, `login`, `logout`, `config` (GET/PUT) e `testar`.
 
 ```json
 POST /api/frete/consultar
@@ -70,7 +84,8 @@ dotnet run
 
 ## Deploy (Railway)
 
-O `Dockerfile` na raiz é detectado automaticamente. Defina as variáveis acima no serviço.
+O `Dockerfile` na raiz é detectado automaticamente. Precisa de um volume montado em `/data` e da variável
+`RAILWAY_RUN_UID=0`. Depois do deploy, abra `/admin.html` com o código de primeiro acesso dos logs.
 
 ## Atualizar a tabela de parceiros
 

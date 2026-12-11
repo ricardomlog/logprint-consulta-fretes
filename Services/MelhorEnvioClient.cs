@@ -37,14 +37,14 @@ public sealed class MelhorEnvioClient(HttpClient http, MelhorEnvioOptions opt, I
     }
 
     public async Task<(List<ServicoMelhorEnvio> Servicos, string? Erro)> CotarAsync(
-        string cepDestino, VolumesMelhorEnvio v, decimal valorDeclarado, CancellationToken ct)
+        string cepDestino, VolumesMelhorEnvio v, decimal valorDeclarado, CancellationToken ct, bool usarCache = true)
     {
-        if (!opt.Configurado) return ([], "Token do Melhor Envio não configurado (variável MELHOR_ENVIO_TOKEN).");
+        if (!opt.Configurado) return ([], "Token do Melhor Envio não configurado (área administrativa).");
 
         var inv = CultureInfo.InvariantCulture;
         var chave = string.Join('|', opt.Ambiente, cepDestino, v.Quantidade, v.PesoPorVolumeKg.ToString(inv),
             v.Caixa.ComprimentoCm, v.Caixa.LarguraCm, v.Caixa.AlturaCm, valorDeclarado.ToString(inv));
-        if (cache.TryGetValue(chave, out List<ServicoMelhorEnvio>? emCache) && emCache is not null) return (emCache, null);
+        if (usarCache && cache.TryGetValue(chave, out List<ServicoMelhorEnvio>? emCache) && emCache is not null) return (emCache, null);
 
         var corpo = new
         {
