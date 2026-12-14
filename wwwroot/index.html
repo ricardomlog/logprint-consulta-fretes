@@ -312,7 +312,7 @@ const nf=(v,d=0)=>Number(v).toLocaleString('pt-BR',{minimumFractionDigits:d,maxi
 const pn=t=>{t=String(t??'').trim();if(!t)return NaN;if(t.includes(','))t=t.replace(/\./g,'').replace(',','.');return Number(t)};
 const cepFmt=c=>String(c||'').replace(/(\d{5})(\d{3})/,'$1-$2');
 const CORES=['#1f7bbf','#16a34a','#d97706','#9333ea','#dc2626','#0891b2','#4b5563','#db2777'];
-let SESSAO='';try{SESSAO=sessionStorage.getItem('frete.sessao')||''}catch(_){}
+let TRANSP=[];let SESSAO='';try{SESSAO=sessionStorage.getItem('frete.sessao')||''}catch(_){}
 
 /* ---------- estado ---------- */
 const O={tiragem:1500,pesoComPerda:258.46,perda:1.08,precoEx:9.70,produto:'Livro',formato:'148 × 210 mm',paginas:160,produtoApi:'livros'};
@@ -447,7 +447,8 @@ $('dels').addEventListener('input',e=>{
  const pre=document.getElementById('ped-'+d.id);if(pre)pre.textContent=pedido(d);
  renderSum();
 });
-$('dels').addEventListener('change',e=>{const r=e.target;if(r.name&&r.name.startsWith('esc-')){const d=S.dels.find(x=>x.id==r.name.slice(4));d.esc=r.value;renderSum()}});
+$('dels').addEventListener('change',e=>{const r=e.target;if(r.name&&r.name.startsWith('esc-')){const d=S.dels.find(x=>x.id==r.name.slice(4)),ant=d.esc;d.esc=r.value;
+ if(ant==='man'||r.value==='man'){paintRes(d);if(r.value==='man')document.getElementById('mv-'+d.id)?.focus()}renderSum()}});
 async function buscarCep(d){
  d.cepErr='';
  try{const e=await api('/api/cep/'+d.cep);Object.assign(d,{rua:e.logradouro||d.rua,bairro:e.bairro||d.bairro,cidade:e.cidade,uf:e.uf});
@@ -466,7 +467,7 @@ async function cotar(d){
  const ex=+d.ex,me=++d.req||(d.req=1);d.req=me;d.st='loading';paintRes(d);
  const body={cep:d.cep,pesoKg:+pesoEntrega(ex).toFixed(2),raioKm:30,produto:O.produtoApi,
   caixa:{comprimentoCm:S.emb.c,larguraCm:S.emb.l,alturaCm:S.emb.a,pesoMaxKg:+(S.emb.porCx*S.emb.peso/1000+S.emb.cxKg).toFixed(2)},
-  valorDeclarado:+(S.emb.valor*ex/O.tiragem).toFixed(2),limiteMelhorEnvioKg:300};
+  valorDeclarado:+(S.emb.valor*ex/O.tiragem).toFixed(2),limiteMelhorEnvioKg:30000};
  try{const r=await api('/api/frete/consultar',{method:'POST',body:JSON.stringify(body)});if(d.req!==me)return;
   d.resp=r;d.st='ok';d.erro='';const op=opcoes(d);if(!d.esc||(d.esc!=='man'&&!op.some(o=>o.key===d.esc)))d.esc=op[0]?.key||'man';
  }catch(err){if(d.req!==me)return;d.st='erro';d.erro=err.message==='401'?'Entre de novo para cotar.':err.message}
@@ -475,18 +476,20 @@ async function cotar(d){
 function opcoes(d){
  const r=d.resp;if(!r)return [];const L=[];
  const T=r.tabela,o=T.opcoes.find(x=>x.ibge===T.escolhidaIbge);
- if(o){const c=o.cotacao,v=c.classe.replace(/^\d+ - /,'');
-  L.push({key:'tab',src:'tab',fonte:'Parceiros',titulo:c.transportadoraRecomendada,det:v+(o.distanciaKm>0?` · referência de ${o.cidade}/${o.uf}, a ${nf(o.distanciaKm)} km`:'')+(/BAIXA/.test(c.confiabilidade)?' · 1 cotação':` · ${c.numFornecedores} cotações`),preco:c.melhorPreco,ref:o.distanciaKm>0})}
- r.melhorEnvio.servicos.filter(s=>!s.erro&&s.preco!=null).slice(0,3).forEach(s=>L.push({key:'me-'+s.id,src:'me',fonte:'Melhor Envio',titulo:`${s.transportadora} ${s.servico}`,det:s.prazoDias!=null?`${s.prazoDias} dia(s) úteis`:'',preco:s.preco}));
+ if(o){const c=o.cotacao,v=c.classe.replace(/^\d+ - /,''),ref=o.distanciaKm>0?` · referência de ${o.cidade}/${o.uf}, a ${nf(o.distanciaKm)} km`:'';
+  c.precos.forEach((p,ix)=>{if(p!=null)L.push({key:'tab-'+ix,src:'tab',fonte:'Parceiros',titulo:TRANSP[ix]||c.transportadoraRecomendada,det:v+ref+(o.veiculoAcima?' · veículo acima do necessário':''),preco:p,ref:o.distanciaKm>0})})}
+ r.melhorEnvio.servicos.filter(s=>!s.erro&&s.preco!=null).forEach(s=>L.push({key:'me-'+s.id,src:'me',fonte:'Melhor Envio',titulo:`${s.transportadora} ${s.servico}`,det:s.prazoDias!=null?`${s.prazoDias} dia(s) úteis`:'',preco:s.preco}));
  r.correios.opcoes.filter(c=>c.total!=null&&!c.erro).forEach(c=>L.push({key:'co-'+c.id,src:'co',fonte:'Correios',titulo:c.nome,det:(c.comRegistro?'com registro':'sem registro')+(c.observacao?' · '+c.observacao:''),preco:c.total}));
  return L.sort((a,b)=>a.preco-b.preco);
 }
 function foraHtml(r){
  const L=[];const T=r.tabela;
  if(!T.opcoes.length)L.push(['Parceiros',T.status==='acima'?'peso acima de uma carreta':`sem cidade cotada a até ${r.raioKm} km${T.cotadaMaisProxima?' (mais próxima: '+T.cotadaMaisProxima.cidade+', '+nf(T.cotadaMaisProxima.distanciaKm)+' km)':''}`]);
- if(!r.melhorEnvio.servicos.some(s=>!s.erro&&s.preco!=null))L.push(['Melhor Envio',r.melhorEnvio.motivo||'nenhum serviço atende']);
+ if(!r.melhorEnvio.servicos.some(s=>!s.erro&&s.preco!=null))L.push(['Melhor Envio',r.melhorEnvio.motivo||('nenhum serviço atende'+(r.melhorEnvio.servicos.length?' ('+[...new Set(r.melhorEnvio.servicos.map(s=>s.erro).filter(Boolean))].slice(0,2).join('; ')+')':''))]);
  if(!r.correios.aplicavel)L.push(['Correios',r.correios.motivo]);
- return L.length?`<ul class="fora">${L.map(([a,b])=>`<li><b>${esc(a)}:</b> ${esc(b)}</li>`).join('')}</ul>`:'';
+ const rec=r.melhorEnvio.servicos.filter(s=>s.erro||s.preco==null);
+ return (L.length?`<ul class="fora">${L.map(([a,b])=>`<li><b>${esc(a)}:</b> ${esc(b)}</li>`).join('')}</ul>`:'')+
+  (rec.length&&r.melhorEnvio.servicos.some(s=>!s.erro&&s.preco!=null)?`<details class="fora" style="display:block"><summary style="cursor:pointer">${rec.length} serviço(s) do Melhor Envio não atendem esta entrega</summary><ul class="fora">${rec.map(s=>`<li><b>${esc(s.transportadora)} ${esc(s.servico)}:</b> ${esc(s.erro||'sem preço')}</li>`).join('')}</ul></details>`:'');
 }
 function pedido(d){
  const ex=+d.ex||0;
@@ -498,9 +501,9 @@ function pedido(d){
 }
 function manualHtml(d,checked){
  return `<label class="opt"><input type="radio" name="esc-${d.id}" value="man" ${checked?'checked':''}><span><span class="src s-man">Cotado fora</span><b style="display:inline">Informar valor</b><span style="display:block">Use quando nenhuma opção serve ou para o frete dedicado.</span></span></label>
- <div class="man"><div class="f"><label for="mv-${d.id}">Valor do frete (R$)</label><input id="mv-${d.id}" data-k="mv" inputmode="decimal" value="${esc(d.man.valor)}"></div>
+ ${checked?`<div class="man"><div class="f"><label for="mv-${d.id}">Valor do frete (R$)</label><input id="mv-${d.id}" data-k="mv" inputmode="decimal" value="${esc(d.man.valor)}"></div>
  <div class="f"><label for="mt-${d.id}">Transportadora</label><input id="mt-${d.id}" data-k="mt" value="${esc(d.man.transp)}"></div>
- <div class="f"><label for="mvc-${d.id}">Veículo</label><select id="mvc-${d.id}" data-k="mvc">${['','Utilitário','VUC / 3/4','Toco','Truck','Carreta'].map(v=>`<option ${d.man.veic===v?'selected':''}>${v}</option>`).join('')}</select></div></div>`;
+ <div class="f"><label for="mvc-${d.id}">Veículo</label><select id="mvc-${d.id}" data-k="mvc">${['','Utilitário','VUC / 3/4','Toco','Truck','Carreta'].map(v=>`<option ${d.man.veic===v?'selected':''}>${v}</option>`).join('')}</select></div></div>`:''}`;
 }
 function resHtml(d){
  if(S.pag!=='CIF')return S.pag==='FOB'?'<p class="note" style="margin:0">FOB: o frete desta entrega é do cliente. O endereço vai para a proposta e para a expedição.</p>':'';
@@ -511,7 +514,7 @@ function resHtml(d){
  if(d.st==='erro')return `<p class="note warn" style="margin:0">Não deu para cotar: ${esc(d.erro)}</p>`;
  if(!d.resp)return '';
  const op=opcoes(d),r=d.resp;
- const cab=`<p style="margin:0 0 8px;font-size:13px;color:var(--mute)">${op.length?`${op.length} opção(ões) para ${nf(pesoEntrega(+d.ex),1)} kg, da mais barata para a mais cara:`:''}</p>`;
+ const cab=`<p style="margin:0 0 8px;font-size:13px;color:var(--mute)">${op.length?`${op.length} ${op.length>1?'opções':'opção'} para ${nf(pesoEntrega(+d.ex),1)} kg, da mais barata para a mais cara:`:''}</p>`;
  const sem=!op.length?`<p class="note warn" style="margin:0 0 10px">Sem referência nas três fontes: necessário cotar ${esc(d.cidade)}/${esc(d.uf)}.</p><pre class="ped" id="ped-${d.id}">${esc(pedido(d))}</pre><button class="b" type="button" data-cp="${d.id}">Copiar pedido de cotação</button>`:'';
  return cab+sem+`<div class="ro" style="${sem?'margin-top:12px':''}">${op.map((o,i)=>`<label class="opt"><input type="radio" name="esc-${d.id}" value="${o.key}" ${d.esc===o.key?'checked':''}><span><span class="src s-${o.src}">${o.fonte}</span><b style="display:inline">${esc(o.titulo)}</b>${i===0?'<span class="best">mais barata</span>':''}<span style="display:block">${esc(o.det)}${o.ref?' · confirme com o parceiro':''}</span></span><span class="pr num">${brl(o.preco)}</span></label>`).join('')}${manualHtml(d,d.esc==='man')}</div>${foraHtml(r)}`;
 }
@@ -567,7 +570,7 @@ $('lf').addEventListener('submit',async e=>{e.preventDefault();$('lerr').textCon
 /* ---------- início ---------- */
 document.querySelector(`input[name=ent][value=${S.ent}]`).checked=true;document.querySelector(`input[name=tipo][value=${S.tipo}]`).checked=true;
 renderOrc();fillEmb();renderDels();flow();
-fetch('/api/health').then(r=>r.json()).then(h=>{if(h.senhaObrigatoria&&!SESSAO){$('login').hidden=false;$('pw').focus()}}).catch(()=>toast('Servidor indisponível.'));
+fetch('/api/health').then(r=>r.json()).then(h=>{TRANSP=h.baseFretes.transportadoras||[];if(h.senhaObrigatoria&&!SESSAO){$('login').hidden=false;$('pw').focus()}}).catch(()=>toast('Servidor indisponível.'));
 }
 </script>
 </body>
