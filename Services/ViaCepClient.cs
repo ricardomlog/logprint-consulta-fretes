@@ -2,7 +2,7 @@ using System.Text.Json;
 
 namespace LogPrint.Fretes.Services;
 
-public sealed record EnderecoCep(string Cep, string Cidade, string Uf, int Ibge);
+public sealed record EnderecoCep(string Cep, string Cidade, string Uf, int Ibge, string Logradouro = "", string Bairro = "");
 
 /// <summary>Consulta pública e gratuita do ViaCEP: CEP → cidade, UF e código IBGE.</summary>
 public sealed class ViaCepClient(HttpClient http, IConfiguration cfg)
@@ -25,6 +25,7 @@ public sealed class ViaCepClient(HttpClient http, IConfiguration cfg)
         var r = doc.RootElement;
         if (r.TryGetProperty("erro", out _)) return null;
         if (!int.TryParse(r.GetProperty("ibge").GetString(), out var ibge)) return null;
-        return new EnderecoCep(c, r.GetProperty("localidade").GetString() ?? "", r.GetProperty("uf").GetString() ?? "", ibge);
+        string Txt(string p) => r.TryGetProperty(p, out var v) && v.ValueKind == JsonValueKind.String ? v.GetString() ?? "" : "";
+        return new EnderecoCep(c, Txt("localidade"), Txt("uf"), ibge, Txt("logradouro"), Txt("bairro"));
     }
 }

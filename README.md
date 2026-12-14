@@ -25,7 +25,10 @@ Services/ConfiguracaoService.cs painel: config.json, senhas (hash) e sessões
 Services/Geo.cs                 Haversine e dados da origem (Vinhedo)
 Data/municipios.json            5.571 municípios IBGE com lat/lon
 Data/fretes.json                base da tabela de parceiros
-wwwroot/index.html              página de consulta (só chama a API)
+wwwroot/index.html              simulação da etapa 3 · Logística do LogHub (FOB/CIF, entrega única ou dividida,
+                                fracionado ou dedicado, peso e embalagem, cotação por entrega, resumo)
+wwwroot/consulta.html           consulta avulsa (cidade/CEP + peso)
+wwwroot/admin.html              área administrativa
 scripts/atualizar_base.py       regera Data/fretes.json a partir da planilha
 ```
 

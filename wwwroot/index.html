@@ -3,365 +3,571 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Consulta de fretes</title>
+<meta name="robots" content="noindex">
+<title>Orçamento 41 · Logística (simulação)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#07130d);--ink:light-dark(#0b0b10,#e6f2eb);--mute:light-dark(#56615b,#9fb5a9);--mist:light-dark(#eafaf2,#0d2419);--line:light-dark(#d9e5de,#1e3b2d);--green:#00a862;--gdeep:light-dark(#00804b,#3fd18f);--amber:light-dark(#a86a00,#f2b54a);--ambg:light-dark(#fff4dc,#2a200b);--red:light-dark(#b42318,#ff8a80);--redbg:light-dark(#fdecea,#2b1210);--card:light-dark(#fff,#0a1a12);--blue:light-dark(#1d4ed8,#8ab4ff)}
+:root{color-scheme:light;--ink:#1d2127;--mute:#6b7280;--soft:#9aa1ab;--line:#e4e7eb;--bg:#fff;--side:#fbfbfc;--chip:#f3f4f6;--blue:#1f7bbf;--blued:#17649c;--blue50:#e9f3fb;--red:#c62828;--green:#15803d;--green50:#ecf8f0;--amber:#9a6700;--amber50:#fff7e3}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.num{font-family:"Space Grotesk",Inter,sans-serif;font-weight:500}
-.wrap{max-width:1240px;margin:0 auto;padding-inline:20px}
-button,input{font:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
 [hidden]{display:none!important}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0!important;padding:3px 0!important;padding-inline-start:8em!important;text-align:start!important}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+a{color:var(--blue);text-decoration:none}
+.num{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
-<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 
 <style>
-.top{background:var(--green);color:#04150c;padding:26px 0 28px}
-.top h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 6px;color:#04150c}
-.top p{margin:0 0 14px;max-width:70ch;color:#06301b}
-.chips-st{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
-.st{font-size:13px;font-weight:600;padding:4px 10px;border-radius:99px;background:#04150c;color:#d9ffe9}
-.st.off{background:#fff3;color:#04150c;border:1px solid #04150c}
-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.8fr) minmax(0,1.5fr) minmax(0,.9fr) minmax(0,.7fr) auto;gap:12px;align-items:end}
-.top select{width:100%;height:48px;border:2px solid #04150c;border-radius:10px;padding:0 10px;font-size:16px;background:#fff;color:#0b0b10}
-@media(max-width:960px){form{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.f-city,.f-go,.f-cfg,.f-prod{grid-column:1/-1}}
-label{display:block;font-size:13px;font-weight:600;margin-bottom:4px;color:#04150c}
-.field{position:relative}
-.top input{width:100%;height:48px;border:2px solid #04150c;border-radius:10px;padding:0 14px;font-size:16px;background:#fff;color:#0b0b10}
-input:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:2px}
-.go{height:48px;padding:0 26px;border:0;border-radius:10px;background:#04150c;color:#fff;font-weight:600;cursor:pointer;width:100%}
-.go:hover{background:#163026}.go:disabled{opacity:.6;cursor:wait}
-#sug{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:5;margin:0;padding:4px;list-style:none;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px rgb(0 0 0/.18);display:none}
-#sug li{padding:10px 12px;border-radius:8px;cursor:pointer;display:flex;justify-content:space-between;gap:10px}
-#sug li[aria-selected=true],#sug li:hover{background:var(--mist)}
-#sug small{color:var(--gdeep);font-weight:600;white-space:nowrap}
-.f-cfg{grid-column:1/-1}
-.f-cfg summary{cursor:pointer;font-weight:600;min-height:40px;display:inline-flex;align-items:center;color:#04150c}
-.cfg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:10px;margin-top:6px}
-.cfg input{height:44px}
-.hint{font-size:13px;color:#06301b;margin:4px 0 0}
-#msg{margin:12px 0 0;font-weight:600;min-height:1.4em;color:#04150c}
+.app{display:grid;grid-template-columns:254px minmax(0,1fr);min-height:100vh}
+.side{align-self:start;background:var(--side);border-right:1px solid var(--line);display:flex;flex-direction:column;position:sticky;top:0;height:100vh;padding:14px 12px}
+.mod{display:flex;align-items:center;gap:10px;padding:6px 8px 16px;border:0;background:none;width:100%;text-align:left;cursor:pointer}
+.mod b{display:block;font-size:14px}.mod span{font-size:12px;color:var(--mute)}
+.mod svg:last-child{margin-left:auto;color:var(--soft)}
+.nav{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.nav button{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border:0;border-radius:8px;background:none;cursor:pointer;font-size:14px;text-align:left}
+.nav button:hover{background:var(--chip)}
+.nav button[aria-current]{background:#eef0f3;font-weight:500}
+.nav svg{width:16px;height:16px;flex:none;color:#4b5563}
+.sep{height:1px;background:var(--line);margin:12px 6px}
+.me{margin-top:auto;display:flex;align-items:center;gap:8px;padding:8px;font-size:13px;color:#374151}
+@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr)}.side{display:none}}
 </style>
-<header class="top">
- <div class="wrap">
-  <h1>Consulta de fretes</h1>
-  <p>Informe o CEP ou a cidade, o tipo de produto e o peso. A busca compara a tabela dos parceiros (raio de 30 km), o Melhor Envio e o contrato de impressos dos Correios.</p>
-  <div class="chips-st" id="status"></div>
-  <form id="f" autocomplete="off">
-   <div><label for="cep">CEP de destino</label><input id="cep" inputmode="numeric" maxlength="9" placeholder="00000-000"></div>
-   <div class="field f-city">
-    <label for="city">Cidade de destino</label>
-    <input id="city" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sug" placeholder="Preenchida pelo CEP, ou digite">
-    <ul id="sug" role="listbox"></ul>
-   </div>
-   <div class="f-prod"><label for="prod">Tipo de produto</label><select id="prod"></select></div>
-   <div><label for="peso">Peso (kg)</label><input id="peso" type="number" inputmode="decimal" min="0.1" step="any" placeholder="Ex.: 120"></div>
-   <div><label for="raio">Raio (km)</label><input id="raio" type="number" inputmode="numeric" min="1" max="300" step="1" value="30"></div>
-   <div class="f-go"><button class="go" type="submit" id="go">Buscar frete</button></div>
-   <details class="f-cfg"><summary>Caixa padrão e opções de encomenda</summary>
-    <div class="cfg">
-     <div><label for="cx-c">Comprimento (cm)</label><input id="cx-c" type="number" value="40" min="1"></div>
-     <div><label for="cx-l">Largura (cm)</label><input id="cx-l" type="number" value="30" min="1"></div>
-     <div><label for="cx-a">Altura (cm)</label><input id="cx-a" type="number" value="30" min="1"></div>
-     <div><label for="cx-p">Peso máx. por caixa (kg)</label><input id="cx-p" type="number" value="20" min="0.1" step="any"></div>
-     <div><label for="vd">Valor declarado (R$)</label><input id="vd" type="number" value="0" min="0" step="any"></div>
-     <div><label for="lim">Cotar encomendas até (kg)</label><input id="lim" type="number" value="300" min="1"></div>
+<div class="app">
+<aside class="side" aria-label="Menu do LogHub">
+ <button class="mod sim" type="button">
+  <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 18c7-1 12-5 16-11l2 7 8-1-8 5 3 8-7-5c-4 2-9 2-14-3z" fill="#1f7bbf"/><path d="M19 7l2 7-6 3z" fill="#7fb6df"/></svg>
+  <span><b>Comercial</b><span>LogHub · Log&amp;Print</span></span>
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m7 15 5 5 5-5M7 9l5-5 5 5"/></svg>
+ </button>
+ <ul class="nav">
+  <li><button class="sim" type="button" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>Orçamentos</button></li>
+  <li><button class="sim" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6"/></svg>Executivos</button></li>
+  <li><button class="sim" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>Confirmados</button></li>
+  <li><button class="sim" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 4v16M15 4v10"/></svg>Kanban</button></li>
+ </ul>
+ <div class="sep"></div>
+ <ul class="nav"><li><button class="sim" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.6.9 2.6 2.7 3 5.2"/></svg>Clientes</button></li></ul>
+ <div class="me"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Simulação da etapa Logística · <a href="/admin.html">admin</a></div>
+</aside>
+
+<style>
+main{padding:22px 32px 60px;max-width:1320px;width:100%}
+@media(max-width:700px){main{padding:16px 16px 60px}}
+.crumbs{font-size:13px;line-height:1.45}
+.crumbs a{display:block;width:max-content}.crumbs span{color:var(--mute)}
+.head{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-start;justify-content:space-between;margin-top:14px}
+.head h1{margin:0;font-size:30px;line-height:1.15;font-weight:700;letter-spacing:-.01em;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.badge{font-size:12px;font-weight:500;padding:3px 10px;border-radius:99px;background:var(--blue50);color:var(--blued)}
+.sub{color:var(--mute);margin:4px 0 0}
+.acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.b{height:36px;padding:0 14px;border-radius:7px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:13px;font-weight:500}
+.b:hover{background:var(--chip)}
+.b.pri{background:var(--blue);border-color:var(--blue);color:#fff}.b.pri:hover{background:var(--blued)}
+.b.txt{border:0;color:var(--red);background:none}
+.b:focus-visible,.opt:focus-within,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.simtag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--amber);background:var(--amber50);border:1px solid #f1dca6;border-radius:99px;padding:3px 10px;margin-top:10px}
+</style>
+<main>
+ <nav class="crumbs" aria-label="Caminho"><a class="sim" href="#">Orçamentos</a><a class="sim" href="#">GRUPO-17</a><span>41</span></nav>
+ <div class="head">
+  <div>
+   <h1>Orçamento 41 <span class="badge">Aberto</span></h1>
+   <p class="sub">testewww</p>
+   <span class="simtag">Simulação · nada aqui é salvo no LogHub</span>
+  </div>
+  <div class="acts"><button class="b pri sim" type="button">Reespecificar e reenviar</button><button class="b sim" type="button">Gerar executivo</button><button class="b txt sim" type="button">Perdido</button></div>
+ </div>
+
+<style>
+.steps{display:flex;align-items:flex-start;margin:26px 0 22px;padding:0;list-style:none;overflow-x:auto}
+.steps li{display:flex;flex-direction:column;align-items:center;gap:6px;flex:none;width:150px;text-align:center;white-space:nowrap}
+.steps li.ln{flex:1 1 40px;width:auto;height:2px;background:var(--line);margin-top:15px;min-width:24px}
+.steps li.ln.on{background:var(--blue)}
+.steps button{display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:none;cursor:pointer;color:var(--mute);font-size:13px;padding:0}
+.dot{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:1.5px solid #cfd4da;background:#fff;color:var(--mute);font-weight:600;font-size:13px}
+.done .dot,.cur .dot{background:var(--blue);border-color:var(--blue);color:#fff}
+.cur button{color:var(--ink);font-weight:600}
+.chosen{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;align-items:center;background:#f8f9fa;border:1px solid var(--line);border-radius:8px;padding:10px 14px}
+.chosen small{display:block;color:var(--mute);font-size:12px}
+.chosen b{font-weight:600}
+.chosen .r{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.lnk{border:0;background:none;color:var(--ink);cursor:pointer;font-size:13px;font-weight:500;padding:6px 0}
+.lnk.blue{color:var(--blue)}
+.simorc{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px;padding:12px 14px;border:1px dashed #cfd4da;border-radius:8px}
+</style>
+ <ol class="steps" id="steps"></ol>
+
+ <div class="chosen">
+  <div><small>Escolhido na etapa Escolha da tecnologia</small><b id="o-tir"></b> · Digital · HP PageWide T470</div>
+  <div class="r"><span><small>Produto</small><b id="o-prod"></b></span><button class="lnk blue" type="button" id="o-edit" aria-expanded="false">Simular outro orçamento</button><button class="lnk sim" type="button">Trocar na etapa 2</button></div>
+ </div>
+ <div class="simorc" id="o-form" hidden>
+  <div class="f"><label for="o-tiragem">Tiragem (ex.)</label><input id="o-tiragem" inputmode="numeric"></div>
+  <div class="f"><label for="o-pcp">Peso por exemplar com perda (g)</label><input id="o-pcp" inputmode="decimal"></div>
+  <div class="f"><label for="o-preco">Preço por exemplar (R$)</label><input id="o-preco" inputmode="decimal"></div>
+ </div>
+
+<style>
+.lay{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:22px;align-items:start;margin-top:18px}
+@media(max-width:1180px){.lay{grid-template-columns:minmax(0,1fr)}}
+.qs{display:grid;gap:16px}
+.card{border:1px solid var(--line);border-radius:10px;padding:18px 20px;background:#fff}
+.card h2{margin:0;font-size:16px;font-weight:600;display:flex;gap:10px;align-items:center}
+.qn{width:22px;height:22px;border-radius:50%;background:var(--blue50);color:var(--blued);font-size:12px;display:grid;place-items:center;flex:none}
+.card>p.d{margin:2px 0 14px;color:var(--mute);font-size:13px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:9px;padding:12px 14px;cursor:pointer;background:#fff}
+.opt:hover{border-color:#c5ccd4}
+.opt:has(input:checked){border-color:var(--blue);background:#f6fafe;box-shadow:0 0 0 1px var(--blue) inset}
+.opt input{margin:3px 0 0;accent-color:var(--blue);width:16px;height:16px;flex:none}
+.opt b{display:block;font-weight:600}.opt span{color:var(--mute);font-size:13px}
+.note{background:#f8f9fa;border:1px solid var(--line);border-radius:8px;padding:10px 12px;color:#374151;font-size:13px}
+.note.warn{background:var(--amber50);border-color:#f1dca6;color:#6b4c00}
+.note.ok{background:var(--green50);border-color:#bfe5cc;color:#14532d}
+.g{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:760px){.g2,.g3,.g4{grid-template-columns:minmax(0,1fr)}}
+.f label{display:block;font-size:13px;font-weight:500;margin-bottom:5px}
+.f label i{font-style:normal;color:var(--mute);font-weight:400}
+.f input,.f select,.f textarea{width:100%;height:38px;border:1px solid #d6dbe0;border-radius:7px;padding:0 11px;font-size:14px;background:#fff}
+.f textarea{height:72px;padding:8px 11px;resize:vertical}
+.f input[readonly]{background:#f8f9fa;color:var(--mute)}
+.f .h{font-size:12px;color:var(--mute);margin:4px 0 0}
+.kpis{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.kpi{background:var(--chip);border-radius:7px;padding:6px 10px;font-size:13px}
+.kpi b{font-weight:600}
+.chk{display:flex;gap:8px;align-items:center;font-size:14px;cursor:pointer}
+.chk input{width:16px;height:16px;accent-color:var(--blue)}
+</style>
+ <div class="lay">
+  <div class="qs">
+
+   <section class="card" id="q-pag">
+    <h2><span class="qn">1</span>Quem paga o frete?</h2>
+    <p class="d">Vale para todas as tiragens do orçamento.</p>
+    <div class="opts">
+     <label class="opt"><input type="radio" name="pag" value="FOB"><span><b>FOB: o cliente paga</b><span>O frete fica por conta do cliente e não entra no preço.</span></span></label>
+     <label class="opt"><input type="radio" name="pag" value="CIF"><span><b>CIF: a Log&amp;Print paga</b><span>O frete é cotado aqui, entra no custo e é repassado ao preço, sem margem.</span></span></label>
     </div>
-    <p class="hint">O peso total é dividido em caixas iguais dessa medida (o contrato dos Correios não divide: vale só para envios de até 10 kg). Valores padrão de exemplo: ajuste para a caixa de livros que vocês usam.</p>
-   </details>
-  </form>
-  <p id="msg" aria-live="polite">Carregando…</p>
+    <label class="chk" id="fob-retira" style="margin-top:12px" hidden><input type="checkbox" id="retira"> O cliente retira na Log&amp;Print (sem endereço de entrega)</label>
+   </section>
+
+   <section class="card" id="q-ent" hidden>
+    <h2><span class="qn">2</span>Como será a entrega?</h2>
+    <p class="d">Com mais de um endereço, a tiragem é dividida entre as entregas e cada uma tem o seu frete.</p>
+    <div class="opts">
+     <label class="opt"><input type="radio" name="ent" value="unica"><span><b>Entrega única</b><span>A tiragem inteira vai para um endereço.</span></span></label>
+     <label class="opt"><input type="radio" name="ent" value="multi"><span><b>Mais de um endereço</b><span>Divida os exemplares entre as entregas.</span></span></label>
+    </div>
+   </section>
+
+   <section class="card" id="q-tipo" hidden>
+    <h2><span class="qn">3</span>Tipo de frete</h2>
+    <p class="d">O fracionado é cotado aqui. O dedicado (veículo exclusivo) é cotado fora e você informa o valor.</p>
+    <div class="opts">
+     <label class="opt"><input type="radio" name="tipo" value="fracionado"><span><b>Fracionado</b><span>Compara a tabela dos parceiros, o Melhor Envio e os Correios (impressos).</span></span></label>
+     <label class="opt"><input type="radio" name="tipo" value="dedicado"><span><b>Dedicado</b><span>Veículo exclusivo. Cote fora do LogHub e informe o valor de cada entrega.</span></span></label>
+    </div>
+   </section>
+
+   <section class="card" id="q-emb" hidden>
+    <h2><span class="qn">4</span>Peso e embalagem</h2>
+    <p class="d">O peso que vai para a cotação. O cálculo da etapa 2 usa o peso com perda de papel; para o frete vale o livro pronto, mais as caixas.</p>
+    <div class="g g4">
+     <div class="f"><label for="e-peso">Peso por exemplar (g)</label><input id="e-peso" inputmode="decimal"><p class="h" id="e-peso-h"></p></div>
+     <div class="f"><label for="e-porcx">Exemplares por caixa</label><input id="e-porcx" inputmode="numeric"></div>
+     <div class="f"><label for="e-cxkg">Peso da caixa vazia (kg)</label><input id="e-cxkg" inputmode="decimal"></div>
+     <div class="f"><label for="e-valor">Valor da mercadoria (R$) <i>seguro</i></label><input id="e-valor" inputmode="decimal"></div>
+    </div>
+    <div class="g g4" style="margin-top:12px">
+     <div class="f"><label for="e-c">Caixa: comprimento (cm)</label><input id="e-c" inputmode="numeric"></div>
+     <div class="f"><label for="e-l">Largura (cm)</label><input id="e-l" inputmode="numeric"></div>
+     <div class="f"><label for="e-a">Altura (cm)</label><input id="e-a" inputmode="numeric"></div>
+     <div class="f"><label>Valores de exemplo</label><p class="h" style="margin-top:9px">Caixa e quantidade por caixa: ajuste para o padrão da expedição.</p></div>
+    </div>
+    <div class="kpis" id="e-kpis"></div>
+   </section>
+
+<style>
+.dist{margin:0 0 14px}
+.bar{display:flex;height:10px;border-radius:99px;background:var(--chip);overflow:hidden;margin:8px 0 6px}
+.bar span{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--mute)}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.dl{display:grid;gap:14px}
+.del{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.del-h{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:10px 14px;background:#f8f9fa;border-bottom:1px solid var(--line)}
+.del-h b{font-weight:600;display:flex;align-items:center;gap:8px}
+.del-h b i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.del-b{padding:14px}
+.del .rm{border:0;background:none;color:var(--red);cursor:pointer;font-size:13px}
+.addr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr) minmax(0,.8fr);gap:12px}
+.addr2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.3fr) minmax(0,1.6fr) minmax(0,.5fr);gap:12px;margin-top:12px}
+@media(max-width:760px){.addr,.addr2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.dk{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.res{margin-top:14px}
+.ro{display:grid;gap:8px}
+.ro .opt{align-items:center}
+.ro .opt>span:nth-child(2){flex:1}
+.ro .pr{font-weight:600;font-size:15px;white-space:nowrap}
+.src{font-size:11px;font-weight:600;padding:2px 7px;border-radius:5px;margin-right:6px;white-space:nowrap}
+.s-tab{background:#e8f0fe;color:#1d4ed8}.s-me{background:#f3e8ff;color:#7e22ce}.s-co{background:#fef3c7;color:#92400e}.s-man{background:var(--chip);color:#374151}
+.best{font-size:11px;font-weight:600;color:var(--green);margin-left:6px}
+.fora{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:4px;font-size:12px;color:var(--mute)}
+.fora b{color:#4b5563;font-weight:500}
+.man{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,1fr);gap:10px;margin-top:10px}
+@media(max-width:760px){.man{grid-template-columns:minmax(0,1fr)}}
+.load{color:var(--mute);font-size:13px;display:flex;gap:8px;align-items:center}
+.spin{width:14px;height:14px;border:2px solid #cfd4da;border-top-color:var(--blue);border-radius:50%;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+pre.ped{white-space:pre-wrap;background:#f8f9fa;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font:13px/1.5 Inter,sans-serif;margin:10px 0 8px}
+</style>
+   <section class="card" id="q-end" hidden>
+    <h2><span class="qn" id="q-end-n">5</span><span id="q-end-t">Endereço de entrega</span></h2>
+    <p class="d" id="q-end-d">Comece pelo CEP: o endereço é preenchido sozinho e você completa o número.</p>
+    <div class="dist" id="dist" hidden></div>
+    <div class="dl" id="dels"></div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px" id="del-acts" hidden>
+     <button class="b" type="button" id="add">+ Adicionar endereço</button>
+     <button class="b" type="button" id="igual">Dividir igualmente</button>
+    </div>
+   </section>
+
+   <section class="card" id="q-prazo" hidden>
+    <h2><span class="qn" id="q-prazo-n">6</span>Prazo e condições de recebimento</h2>
+    <p class="d">Vai junto no pedido para a transportadora e ajuda a escolher entre as opções.</p>
+    <div class="g g2">
+     <div class="f"><label for="p-data">Entregar até <i>opcional</i></label><input id="p-data" type="date"></div>
+     <div class="f"><label for="p-obs">Observações para a entrega <i>opcional</i></label><input id="p-obs" placeholder="Ex.: doca 3, falar com a secretaria"></div>
+    </div>
+    <div class="opts" style="margin-top:12px">
+     <label class="chk"><input type="checkbox" name="cond" value="Precisa de agendamento"> Precisa de agendamento</label>
+     <label class="chk"><input type="checkbox" name="cond" value="Horário restrito de recebimento"> Horário restrito de recebimento</label>
+     <label class="chk"><input type="checkbox" name="cond" value="Restrição para veículo grande"> Restrição para veículo grande</label>
+     <label class="chk"><input type="checkbox" name="cond" value="Precisa de ajudante para descarga"> Precisa de ajudante para descarga</label>
+    </div>
+   </section>
+  </div>
+
+<style>
+.sum{align-self:start;position:sticky;top:18px;display:grid;gap:12px}
+.sum .card{padding:16px 18px}
+.sum h3{margin:0 0 10px;font-size:14px;font-weight:600}
+.sl{display:grid;gap:7px;margin:0}
+.sl div{display:flex;justify-content:space-between;gap:10px;font-size:13px}
+.sl dt{color:var(--mute)}.sl dd{margin:0;text-align:right;font-weight:500}
+.tot{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+.tot .v{font-size:26px;font-weight:700;letter-spacing:-.01em}
+.tot small{display:block;color:var(--mute);font-size:12px}
+.imp{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;font-size:13px}
+.imp s{color:var(--soft)}.imp b{color:var(--blued)}
+.pend{margin:0;padding:0 0 0 18px;font-size:13px;color:#6b4c00}
+.pend li{margin:3px 0}
+.dsum{display:grid;gap:6px;margin-top:10px;font-size:13px}
+.dsum div{display:flex;justify-content:space-between;gap:10px}
+.dsum span{color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+</style>
+  <aside class="sum" aria-label="Resumo da logística">
+   <div class="card">
+    <h3>Resumo da logística</h3>
+    <dl class="sl" id="s-list"></dl>
+    <div class="dsum" id="s-dels"></div>
+    <div class="tot" id="s-tot"></div>
+   </div>
+   <div class="card" id="s-pend-c"><h3>Falta para continuar</h3><ul class="pend" id="s-pend"></ul></div>
+  </aside>
  </div>
-</header>
 
 <style>
-#login{padding:40px 0}
-#login .card{max-width:420px}
-#login input{width:100%;height:48px;border:2px solid var(--ink);border-radius:10px;padding:0 14px;font-size:16px;background:var(--card);color:var(--ink);margin:6px 0 12px}
-#login label{color:var(--ink)}
+.foot{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);margin-top:24px;padding-top:16px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1d2127;color:#fff;padding:12px 16px;border-radius:9px;font-size:13px;max-width:min(560px,calc(100vw - 32px));box-shadow:0 10px 30px rgb(0 0 0/.2);z-index:20}
+.modal{position:fixed;inset:0;background:rgb(17 24 39/.45);display:grid;place-items:center;z-index:30;padding:16px}
+.modal form{background:#fff;border-radius:12px;padding:22px;width:min(380px,100%);display:grid;gap:12px}
+.modal h2{margin:0;font-size:18px}
+.modal p{margin:0;color:var(--mute);font-size:13px}
+.err{color:var(--red);font-size:13px;min-height:1.2em}
 </style>
-<section class="wrap" id="login" hidden>
- <form class="card" id="lf"><h2 style="margin-top:0">Acesso</h2><label for="pw">Senha de acesso</label><input id="pw" type="password" autocomplete="current-password"><button class="btn" type="submit">Entrar</button><p class="meta" id="lmsg"></p></form>
-</section>
+ <div class="foot"><button class="b sim" type="button">Voltar</button><button class="b pri" type="button" id="cont" style="height:40px;padding:0 22px">Continuar</button></div>
+</main>
+</div>
 
-<style>
-#res{padding-block:24px 8px}
-.banner{border-radius:12px;padding:14px 18px;margin-bottom:16px;border:1px solid var(--line)}
-.banner h2{margin:0 0 2px;font-size:clamp(22px,3vw,28px);line-height:1.15}
-.banner p{margin:0;color:var(--mute)}
-.b-exata{background:var(--mist);border-color:var(--green)}
-.b-proxima{background:var(--ambg);border-color:var(--amber)}
-.b-cotar{background:var(--redbg);border-color:var(--red)}
-.best{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline;background:#04150c;color:#eafff3;border-radius:14px;padding:16px 20px;margin-bottom:20px}
-.best .lbl{font-size:14px;color:#9ee6bf;width:100%}
-.best .num{font-size:clamp(34px,5vw,46px);line-height:1;color:#4ff0a0}
-.best b{font-size:18px}.best span.o{color:#b9d8c7;font-size:14px}
-.grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;align-items:start}
-@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
-.eyebrow{font-size:14px;color:var(--mute);margin:0}
-.city{font-size:24px;margin:2px 0 10px;line-height:1.15}
-.price{font-size:clamp(40px,6vw,56px);line-height:1;margin:6px 0 4px;color:var(--gdeep)}
-.who{font-weight:600;margin:0 0 10px}
-.pill{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;border:1px solid currentColor}
-.p-baixa{color:var(--amber)}.p-ok{color:var(--gdeep)}
-.meta{color:var(--mute);font-size:14px;margin:10px 0 0}
-.up{background:var(--ambg);border-radius:8px;padding:8px 12px;font-size:14px;margin:10px 0 0}
-.bars{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:8px}
-.bars li{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
-.track{height:12px;background:var(--mist);border-radius:6px;overflow:hidden}
-.fill{display:block;height:100%;border-radius:6px;background:var(--mute)}
-.fill.min{background:var(--green)}.fill.max{background:var(--amber)}
-.none{color:var(--mute);font-style:italic}
-.vals{font-variant-numeric:tabular-nums;white-space:nowrap}
-.copybox{margin-top:16px}
-.copybox pre{white-space:pre-wrap;background:var(--mist);border-radius:10px;padding:12px 14px;font:14px/1.5 Inter,sans-serif;margin:0 0 10px}
-.btn{height:44px;padding:0 18px;border-radius:10px;border:2px solid var(--ink);background:transparent;color:var(--ink);font-weight:600;cursor:pointer}
-.btn:hover{background:var(--mist)}
-figure{margin:0}
-#radar{width:100%;max-width:420px;display:block;margin:0 auto}
-figcaption{font-size:13px;color:var(--mute);text-align:center;margin-top:6px}
-</style>
-<main class="wrap" id="res" aria-live="polite"></main>
-
-<style>
-.me{padding-block:4px 20px}
-.me h3,.opts h3{font-size:22px;margin:8px 0 10px}
-.me-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline}
-.amb{font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--ambg);color:var(--amber)}
-.svc{display:grid;gap:8px;margin:10px 0 0;padding:0;list-style:none}
-.svc li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px 16px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
-.svc li.top1{border-color:var(--green);background:var(--mist)}
-.svc .n{font-weight:600}.svc .s{color:var(--mute);font-size:14px}
-.svc .pz{font-size:14px;color:var(--mute);white-space:nowrap}
-.svc .pr{font-family:"Space Grotesk",sans-serif;font-size:20px;white-space:nowrap;font-variant-numeric:tabular-nums}
-.svc li.err{grid-template-columns:minmax(0,1fr)}
-.svc li.err .s{color:var(--red)}
-.skip{background:var(--mist);border-radius:10px;padding:12px 14px;color:var(--mute)}
-.opts{padding-block:8px 28px}
-table{width:100%;border-collapse:collapse}
-th{font-size:13px;text-align:left;color:var(--mute);font-weight:600;padding:8px 10px;border-bottom:2px solid var(--line)}
-td{padding:10px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
-td.r,th.r{text-align:right}
-tbody tr{cursor:pointer}
-tbody tr:hover,tbody tr.sel{background:var(--mist)}
-.tag{font-size:12px;font-weight:600;color:var(--gdeep);margin-left:6px;white-space:nowrap}
-</style>
-<section class="wrap me" id="me" hidden></section>
-<section class="wrap me" id="cor" hidden></section>
-<section class="wrap opts" id="opts" hidden></section>
-
-<style>
-.how{background:var(--mist);padding:30px 0 36px;margin-top:10px}
-.how h2{font-size:26px;margin:0 0 14px}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin:0;padding:0;list-style:none}
-.steps li{background:var(--card);border-radius:12px;padding:14px 16px;font-size:15px}
-.steps b{display:block;font-family:"Space Grotesk",sans-serif;font-weight:600;margin-bottom:4px}
-.foot{font-size:13px;color:var(--mute);margin-top:16px}
-</style>
-<section class="how">
- <div class="wrap">
-  <h2>Como a busca decide</h2>
-  <ol class="steps">
-   <li><b>Destino</b>O CEP é convertido em cidade e código IBGE pelo ViaCEP. Sem CEP, vale a cidade escolhida na lista.</li>
-   <li><b>Tabela de parceiros</b>Menor faixa de veículo que comporta o peso. Cidade exata; senão cidades cotadas no raio, em linha reta; senão pedido de cotação.</li>
-   <li><b>Melhor Envio</b>Com CEP e peso até o limite, divide o peso nas caixas padrão e cota online (Correios, Jadlog e outras).</li>
-   <li><b>Correios · impressos</b>Contrato para livros, apostilas e afins, em envios de até 10 kg, pela faixa de peso. Outros produtos não entram.</li>
-   <li><b>Melhor opção</b>O menor preço entre as três fontes. Referências de cidades vizinhas aparecem marcadas.</li>
-  </ol>
-  <p class="foot"><span id="foot"></span> <a href="/admin.html" style="color:inherit">Área administrativa</a></p>
- </div>
-</section>
+<div class="toast" id="toast" role="status" hidden></div>
+<div class="modal" id="login" hidden>
+ <form id="lf"><h2>Entrar na simulação</h2><p>Use a senha da consulta de fretes.</p>
+  <div class="f"><label for="pw">Senha</label><input id="pw" type="password" autocomplete="current-password"></div>
+  <p class="err" id="lerr"></p><button class="b pri" type="submit" style="height:40px">Entrar</button></form>
+</div>
 
 <script>
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const brl=v=>v==null?'':Number(v).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
-const kg=v=>Number(v).toLocaleString('pt-BR');
-const norm=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/['’\-]/g,' ').replace(/\s+/g,' ').trim();
-const veic=c=>String(c).replace(/^\d+ - /,'');
+const brl=v=>v==null||isNaN(v)?'—':Number(v).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const nf=(v,d=0)=>Number(v).toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const pn=t=>{t=String(t??'').trim();if(!t)return NaN;if(t.includes(','))t=t.replace(/\./g,'').replace(',','.');return Number(t)};
+const cepFmt=c=>String(c||'').replace(/(\d{5})(\d{3})/,'$1-$2');
+const CORES=['#1f7bbf','#16a34a','#d97706','#9333ea','#dc2626','#0891b2','#4b5563','#db2777'];
 let SESSAO='';try{SESSAO=sessionStorage.getItem('frete.sessao')||''}catch(_){}
-let HEALTH=null,MUN=[],MUNBY=new Map(),UFS=new Set(),chosen=null,cur=null,selIbge=null,active=-1;
 
+/* ---------- estado ---------- */
+const O={tiragem:1500,pesoComPerda:258.46,perda:1.08,precoEx:9.70,produto:'Livro',formato:'148 × 210 mm',paginas:160,produtoApi:'livros'};
+const S={pag:null,retira:false,ent:'unica',tipo:'fracionado',
+ emb:{peso:+(O.pesoComPerda/O.perda).toFixed(1),porCx:40,cxKg:0.35,valor:O.tiragem*O.precoEx,c:40,l:30,a:30},
+ dels:[],prazo:'',obs:'',cond:[]};
+let seq=0;const novaEntrega=ex=>({id:++seq,cep:'',rua:'',num:'',comp:'',bairro:'',cidade:'',uf:'',ex,st:'idle',resp:null,erro:'',esc:null,man:{valor:'',transp:'',veic:''},cepErr:''});
+S.dels=[novaEntrega(O.tiragem)];
+
+/* ---------- utilidades ---------- */
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,4200)}
 async function api(path,opts={}){
- const r=await fetch(path,{...opts,headers:{'Content-Type':'application/json','X-Sessao':SESSAO,...(opts.headers||{})}});
- if(r.status===401&&!path.startsWith('/api/login')){SESSAO='';showLogin('Sua sessão expirou. Entre de novo.');throw new Error('401')}
- const body=await r.json().catch(()=>({}));
- if(!r.ok)throw new Error(body.erro||body.detail||('Erro '+r.status));
- return body;
+ const r=await fetch(path,{...opts,headers:{'Content-Type':'application/json','X-Sessao':SESSAO}});
+ if(r.status===401&&!path.startsWith('/api/login')){SESSAO='';$('login').hidden=false;$('pw').focus();throw new Error('401')}
+ const b=await r.json().catch(()=>({}));if(!r.ok)throw new Error(b.erro||b.detail||('Erro '+r.status));return b;
 }
-const msg=$('msg');
+const pesoEntrega=ex=>ex*S.emb.peso/1000+Math.ceil(ex/Math.max(1,S.emb.porCx))*S.emb.cxKg;
+const caixas=ex=>Math.ceil(ex/Math.max(1,S.emb.porCx));
+const distribuido=()=>S.dels.reduce((a,d)=>a+(+d.ex||0),0);
 
-function renderStatus(){
- const me=HEALTH.melhorEnvio;
- $('prod').innerHTML=HEALTH.correios.produtos.map(p=>`<option value="${esc(p.id)}">${esc(p.nome)}</option>`).join('');
- $('status').innerHTML=`<span class="st">Tabela: ${HEALTH.baseFretes.cotacoes} cotações · ${HEALTH.baseFretes.cidades} cidades</span>`+
-  (me.tokenConfigurado?`<span class="st">Melhor Envio: ${esc(me.ambiente)}</span>`:`<span class="st off">Melhor Envio: token não configurado</span>`);
- $('foot').textContent=`Transportadoras da tabela: ${HEALTH.baseFretes.transportadoras.join(', ')}. Base atualizada em ${HEALTH.baseFretes.atualizadoEm.split('-').reverse().join('/')}. Origem: Log&Print Vinhedo, CEP ${me.cepOrigem.replace(/(\d{5})(\d{3})/,'$1-$2')}.`;
+/* ---------- cabeçalho / stepper ---------- */
+const STEPS=['Especificação','Escolha da tecnologia','Logística','Demonstrativo','Ajuste de proposta','Proposta'];
+$('steps').innerHTML=STEPS.map((n,i)=>{const c=i<2?'done':i===2?'cur':'';
+ const dot=i<2?'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="m5 12 5 5 9-10"/></svg>':i+1;
+ return (i?`<li class="ln ${i<=2?'on':''}" aria-hidden="true"></li>`:'')+`<li class="${c}"><button type="button" class="${i===2?'':'sim'}" ${i===2?'aria-current="step"':''}><span class="dot">${dot}</span>${n}</button></li>`}).join('');
+function renderOrc(){
+ $('o-tir').textContent=nf(O.tiragem)+' ex.';
+ $('o-prod').textContent=`${O.produto} · ${O.formato} · ${O.paginas} pág.`;
+ $('e-peso-h').textContent=`Etapa 2: ${nf(O.pesoComPerda,2)} g com perda de papel (×${nf(O.perda,2)}).`;
 }
-function showLogin(t){$('login').hidden=false;$('lmsg').textContent=t||'';$('pw').focus();msg.textContent=''}
-$('lf').addEventListener('submit',async e=>{e.preventDefault();
- try{const r=await api('/api/login',{method:'POST',body:JSON.stringify({senha:$('pw').value})});SESSAO=r.sessao;try{sessionStorage.setItem('frete.sessao',SESSAO)}catch(_){}$('pw').value='';$('login').hidden=true;await loadMun()}
- catch(err){$('lmsg').textContent=err.message}});
-
-async function loadMun(){
- try{
-  const list=await api('/api/municipios');
-  MUN=list.map(([ibge,nome,uf,cot])=>({ibge,nome,uf,cot:!!cot,k:norm(nome)}));
-  MUNBY=new Map(MUN.map(m=>[m.ibge,m]));UFS=new Set(MUN.map(m=>m.uf));
-  msg.textContent='';
-  let last=null;try{last=JSON.parse(localStorage.getItem('frete.last'))}catch(_){}
-  if(last){restore(last);if(last.ibge||last.cep)submit()}
- }catch(e){if(e.message!=='401')msg.textContent='Não foi possível carregar: '+e.message}
-}
-
-/* ---- autocompletar ---- */
-const city=$('city'),sug=$('sug');
-function parseQ(q){let n=norm(q),uf=null;const mm=n.match(/^(.*?)[\s\/,]+([a-z]{2})$/);if(mm&&UFS.has(mm[2].toUpperCase())){n=mm[1];uf=mm[2].toUpperCase()}return {n,uf}}
-function suggest(q){const {n,uf}=parseQ(q);if(!n)return [];const sc=x=>(x.k===n?0:x.k.startsWith(n)?1:2)-(x.cot?.5:0);
- return MUN.filter(x=>(!uf||x.uf===uf)&&x.k.includes(n)).sort((a,b)=>sc(a)-sc(b)||a.k.localeCompare(b.k)).slice(0,8)}
-const nmu=m=>m.nome+'/'+m.uf;
-function showSug(){const list=suggest(city.value);active=-1;
- sug.innerHTML=list.map((x,j)=>`<li role="option" id="o${j}" data-i="${x.ibge}" aria-selected="false"><span>${esc(nmu(x))}</span>${x.cot?'<small>tem cotação</small>':''}</li>`).join('');
- const on=list.length>0&&document.activeElement===city;sug.style.display=on?'block':'none';city.setAttribute('aria-expanded',on)}
-function choose(ibge){chosen=ibge;const m=MUNBY.get(ibge);if(m)city.value=nmu(m);sug.style.display='none';city.setAttribute('aria-expanded','false')}
-city.addEventListener('input',()=>{chosen=null;$('cep').value='';showSug()});
-city.addEventListener('blur',()=>setTimeout(()=>{sug.style.display='none'},150));
-city.addEventListener('keydown',e=>{const items=[...sug.children];if(sug.style.display!=='block'||!items.length)return;
- if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();active=(active+(e.key==='ArrowDown'?1:-1)+items.length)%items.length;items.forEach((li,j)=>li.setAttribute('aria-selected',j===active));city.setAttribute('aria-activedescendant','o'+active)}
- else if(e.key==='Enter'&&active>=0){e.preventDefault();choose(+items[active].dataset.i)}else if(e.key==='Escape')sug.style.display='none'});
-sug.addEventListener('mousedown',e=>{const li=e.target.closest('li');if(li){e.preventDefault();choose(+li.dataset.i)}});
-function resolveCity(){
- if(chosen!=null&&MUNBY.get(chosen)&&nmu(MUNBY.get(chosen))===city.value)return chosen;
- const {n,uf}=parseQ(city.value),list=suggest(city.value);
- if(!list.length)return {err:'Cidade não encontrada. Confira a grafia ou escolha da lista.'};
- const ex=MUN.filter(x=>x.k===n&&(!uf||x.uf===uf));
- if(ex.length===1)return ex[0].ibge;
- if(ex.length>1)return {err:'Há mais de uma cidade com esse nome. Escolha a cidade com a UF na lista.'};
- if(list.length===1)return list[0].ibge;
- return {err:'Escolha a cidade na lista de sugestões.'};
-}
-
-/* ---- CEP ---- */
-const cepEl=$('cep');
-cepEl.addEventListener('input',()=>{let d=cepEl.value.replace(/\D/g,'').slice(0,8);cepEl.value=d.length>5?d.slice(0,5)+'-'+d.slice(5):d;if(d.length===8)lookupCep(d)});
-async function lookupCep(d){try{const e=await api('/api/cep/'+d);choose(e.ibge);msg.textContent=''}catch(e){if(e.message!=='401')msg.textContent=e.message}}
-
-/* ---- consulta ---- */
-function gather(){
- const n=id=>+$(id).value;
- return {cep:cepEl.value.replace(/\D/g,'')||null,pesoKg:n('peso'),raioKm:n('raio')||30,
-  caixa:{comprimentoCm:n('cx-c'),larguraCm:n('cx-l'),alturaCm:n('cx-a'),pesoMaxKg:n('cx-p')},
-  valorDeclarado:n('vd')||0,limiteMelhorEnvioKg:n('lim')||300,produto:$('prod').value||null};
-}
-function restore(s){if(s.cep){cepEl.value=s.cep.replace(/(\d{5})(\d{3})/,'$1-$2')}if(s.ibge)choose(s.ibge);$('peso').value=s.pesoKg??'';$('raio').value=s.raioKm??30;
- if(s.caixa){$('cx-c').value=s.caixa.comprimentoCm;$('cx-l').value=s.caixa.larguraCm;$('cx-a').value=s.caixa.alturaCm;$('cx-p').value=s.caixa.pesoMaxKg}
- if(s.produto)$('prod').value=s.produto;if(s.valorDeclarado!=null)$('vd').value=s.valorDeclarado;if(s.limiteMelhorEnvioKg)$('lim').value=s.limiteMelhorEnvioKg}
-$('f').addEventListener('submit',e=>{e.preventDefault();submit()});
-async function submit(){
- const q=gather();
- if(!q.cep){const m=resolveCity();if(typeof m==='object'){msg.textContent=m.err;city.focus();showSug();return}q.ibge=m}
- else if(q.cep.length!==8){msg.textContent='CEP inválido: use 8 dígitos.';return}
- if(!(q.pesoKg>0)){msg.textContent='Informe o peso em kg.';$('peso').focus();return}
- $('go').disabled=true;msg.textContent='Consultando…';
- try{
-  cur=await api('/api/frete/consultar',{method:'POST',body:JSON.stringify(q)});
-  q.ibge=cur.destino.ibge;choose(cur.destino.ibge);
-  try{localStorage.setItem('frete.last',JSON.stringify(q))}catch(_){}
-  selIbge=cur.tabela.escolhidaIbge;msg.textContent='';render();
- }catch(e){if(e.message!=='401')msg.textContent=e.message}
- finally{$('go').disabled=false}
-}
-
-/* ---- render ---- */
-function banner(s){
- const t=s.destino.nome+'/'+s.destino.uf,T=s.tabela;
- if(T.status==='exata')return `<div class="banner b-exata"><h2>Tabela de parceiros: cotação para ${esc(t)}</h2><p>${kg(s.pesoKg)} kg → ${esc(veic(T.classeNecessaria))}</p></div>`;
- if(T.status==='proxima'){const o=T.opcoes.find(x=>x.ibge===T.escolhidaIbge);return `<div class="banner b-proxima"><h2>${esc(t)} não tem cotação na tabela — referência: ${esc(o.cidade+'/'+o.uf)}, a ${o.distanciaKm.toFixed(0)} km</h2><p>${T.opcoes.length} ${T.opcoes.length>1?'cidades cotadas':'cidade cotada'} no raio de ${s.raioKm} km para ${kg(s.pesoKg)} kg.${T.cidadeNaBase?' '+esc(t)+' só tem cotação até '+kg(T.capacidadeMaxCidadeKg)+' kg.':''}</p></div>`}
- if(T.status==='acima')return `<div class="banner b-cotar"><h2>Peso acima de uma carreta (27.000 kg)</h2><p>Não há faixa de veículo para ${kg(s.pesoKg)} kg. Necessário cotar ${esc(t)}.</p></div>`;
- return `<div class="banner b-cotar"><h2>Tabela de parceiros: sem referência para ${esc(t)}</h2><p>Nenhuma cidade cotada para ${kg(s.pesoKg)} kg num raio de ${s.raioKm} km.${T.cidadeNaBase?' '+esc(t)+' só tem cotação até '+kg(T.capacidadeMaxCidadeKg)+' kg.':''}${T.cotadaMaisProxima?' A cidade cotada mais próxima é '+esc(T.cotadaMaisProxima.cidade)+', a '+T.cotadaMaisProxima.distanciaKm.toFixed(0)+' km.':''}</p></div>`;
-}
-function best(s){const b=s.melhorOpcao;if(!b)return '';
- return `<div class="best"><span class="lbl">Melhor opção encontrada · ${{tabela:'tabela de parceiros',melhorEnvio:'Melhor Envio',correios:'Correios (contrato de impressos)'}[b.fonte]||esc(b.fonte)}</span><span class="num">${brl(b.preco)}</span><b>${esc(b.descricao)}</b>${b.observacao?`<span class="o">${esc(b.observacao)}</span>`:''}</div>`}
-function copyBox(s){return `<div class="copybox"><pre id="req">${esc(s.tabela.textoPedidoCotacao)}</pre><button class="btn" type="button" id="cp">Copiar pedido de cotação</button></div>`}
-function detail(s,o){
- const r=o.cotacao,ps=r.precos.filter(v=>v!=null),mx=Math.max(...ps),mn=Math.min(...ps),two=ps.length>1;
- const bars=HEALTH.baseFretes.transportadoras.map((c,i)=>{const v=r.precos[i];
-  if(v==null)return `<li><span>${esc(c)}</span><span class="none">sem cotação</span><span></span></li>`;
-  const k=v===mn?'min':two&&v===mx?'max':'';
-  return `<li><span>${esc(c)}</span><span class="track"><span class="fill ${k}" style="width:${(v/mx*100).toFixed(1)}%"></span></span><span class="vals">${brl(v)}</span></li>`}).join('');
- const baixa=/BAIXA/.test(r.confiabilidade);
- return `<article class="card">
-  <p class="eyebrow">${o.distanciaKm===0?'Tabela de parceiros · cotação de':'Tabela de parceiros · referência de'}</p>
-  <h3 class="city">${esc(o.cidade+'/'+o.uf)}${o.distanciaKm>0?` <span class="eyebrow">· a ${o.distanciaKm.toFixed(0)} km de ${esc(s.destino.nome)}</span>`:''}</h3>
-  <p class="eyebrow">${esc(r.classe)}</p>
-  <p class="price num">${brl(r.melhorPreco)}</p>
-  <p class="who">${esc(r.transportadoraRecomendada)}</p>
-  <span class="pill ${baixa?'p-baixa':'p-ok'}">${baixa?'Confiabilidade baixa · 1 cotação':'Aceitável · '+r.numFornecedores+' cotações'}</span>
-  ${o.veiculoAcima?`<p class="up">Sem veículo de ${esc(veic(s.tabela.classeNecessaria))} nessa cidade. Usando o próximo veículo cotado: ${esc(veic(r.classe))}.</p>`:''}
-  <ul class="bars">${bars}</ul>
-  <p class="meta">Média das cotações ${brl(r.media)}${r.distanciaKmTabela!=null?' · '+r.distanciaKmTabela+' km de Vinhedo (tabela)':''}</p>
-  ${s.tabela.status!=='exata'||baixa?copyBox(s):''}
- </article>`;
-}
-function radar(s){
- const R=s.raioKm,t=s.destino,cx=210,cy=200,sc=150/R,co=Math.cos(t.lat*Math.PI/180),placed=[];
- const pts=[...s.tabela.opcoes.map(o=>({ibge:o.ibge,nome:o.cidade,lat:o.lat,lon:o.lon,ok:true})),...s.tabela.outrasNoRaio.map(o=>({ibge:o.ibge,nome:o.cidade.replace(/\/\w\w$/,''),lat:o.lat,lon:o.lon,ok:false}))];
- const dots=pts.filter(p=>p.ibge!==t.ibge).map(p=>{const X=cx+(p.lon-t.lon)*co*111.32*sc,Y=cy-(p.lat-t.lat)*110.57*sc,sel=p.ibge===selIbge;
-  const L=placed.find(q=>Math.abs(q.x-X)<90&&Math.abs(q.y-Y)<13);const LY=L?(Y<L.y?L.y-14:L.y+14):Y+4;placed.push({x:X,y:LY});
-  return `<circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="${sel?8:5}" fill="${p.ok?'var(--green)':'var(--mute)'}" stroke="${sel?'var(--ink)':'none'}" stroke-width="2"/><text x="${(X+9).toFixed(1)}" y="${LY.toFixed(1)}" font-size="12" fill="var(--ink)">${esc(p.nome)}</text>`}).join('');
- return `<figure class="card"><svg id="radar" viewBox="0 0 420 400" role="img" aria-label="Cidades cotadas no raio de ${R} km">
-  <circle cx="${cx}" cy="${cy}" r="150" fill="var(--mist)" stroke="var(--line)"/><circle cx="${cx}" cy="${cy}" r="75" fill="none" stroke="var(--line)" stroke-dasharray="4 4"/>
-  <text x="${cx}" y="${cy-154}" text-anchor="middle" font-size="12" fill="var(--mute)">${R} km</text><text x="${cx}" y="${cy-79}" text-anchor="middle" font-size="12" fill="var(--mute)">${R/2} km</text>
-  ${dots}<circle cx="${cx}" cy="${cy}" r="6" fill="var(--red)"/><text x="${cx}" y="${cy+22}" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">${esc(t.nome)}</text>
- </svg><figcaption>Verde: cotada para esse peso · cinza: cotada só para outros pesos · linha reta</figcaption></figure>`;
-}
-function meSection(s){
- const M=s.melhorEnvio;
- const head=`<div class="me-head"><h3>Melhor Envio · encomendas</h3><span class="amb">ambiente: ${esc(M.ambiente)}</span></div>`;
- if(!M.consultado&&!M.servicos.length)return head+`<p class="skip">${esc(M.motivo)}</p>`;
- const v=M.volumes,ok=M.servicos.filter(x=>!x.erro&&x.preco!=null),bad=M.servicos.filter(x=>x.erro||x.preco==null);
- return head+(v?`<p class="meta" style="margin-top:0">${v.quantidade} caixa(s) de ${v.caixa.comprimentoCm}×${v.caixa.larguraCm}×${v.caixa.alturaCm} cm com ${kg(v.pesoPorVolumeKg)} kg cada · CEP ${esc(s.destino.cep.replace(/(\d{5})(\d{3})/,'$1-$2'))}</p>`:'')+
-  (M.motivo?`<p class="skip">${esc(M.motivo)}</p>`:'')+
-  `<ul class="svc">${ok.map((x,i)=>`<li class="${i===0?'top1':''}"><span><span class="n">${esc(x.transportadora)}</span> <span class="s">${esc(x.servico)}</span></span><span class="pz">${x.prazoDias!=null?x.prazoDias+' dia(s) úteis':''}</span><span class="pr">${brl(x.preco)}</span></li>`).join('')}
-  ${bad.map(x=>`<li class="err"><span><span class="n">${esc(x.transportadora)}</span> <span class="s">${esc(x.servico)} — ${esc(x.erro||'sem preço')}</span></span></li>`).join('')}</ul>`;
-}
-function corSection(s){
- const C=s.correios,vig=C.vigencia.split('-').reverse().join('/');
- const head=`<div class="me-head"><h3>Correios · contrato de impressos</h3><span class="amb">vigência ${esc(vig)}</span></div>`;
- if(!C.aplicavel)return head+`<p class="skip">${esc(C.motivo)}</p>`;
- return head+`<p class="meta" style="margin-top:0">${esc(C.produto)} · envio de ${kg(C.pesoPorObjetoKg)} kg</p><ul class="svc">${
-  C.opcoes.map((o,i)=>o.total==null?`<li class="err"><span><span class="n">${esc(o.nome)}</span> <span class="s">— ${esc(o.erro||'sem preço')}</span></span></li>`
-  :`<li class="${i===0?'top1':''}"><span><span class="n">${esc(o.nome)}</span> <span class="s">${o.comRegistro?'com registro':'sem registro'}${o.observacao?' · '+esc(o.observacao):''}</span></span><span class="pz">${esc(o.codigo)}</span><span class="pr">${brl(o.total)}</span></li>`).join('')}</ul>`;
-}
-function render(){
- const s=cur,T=s.tabela,o=T.opcoes.find(x=>x.ibge===selIbge);
- const left=o?detail(s,o):`<article class="card"><p class="eyebrow">Tabela de parceiros · pedido de cotação</p><h3 class="city">${esc(s.destino.nome+'/'+s.destino.uf)} · ${kg(s.pesoKg)} kg</h3><p class="meta">Destino a cerca de ${s.destino.distanciaVinhedoKm.toFixed(0)} km de Vinhedo em linha reta.</p>${copyBox(s)}</article>`;
- $('res').innerHTML=best(s)+banner(s)+`<div class="grid">${left}${radar(s)}</div>`;
- const me=$('me');me.hidden=false;me.innerHTML=meSection(s);
- const co=$('cor');co.hidden=false;co.innerHTML=corSection(s);
- const op=$('opts');
- if(T.opcoes.length>1||(T.opcoes.length===1&&T.status!=='exata')){op.hidden=false;
-  op.innerHTML=`<h3>Tabela de parceiros · opções no raio de ${s.raioKm} km</h3><table class="stack"><thead><tr><th>Cidade</th><th class="r">Distância</th><th>Veículo</th><th class="r">Melhor preço</th><th>Transportadora</th><th>Cotações</th></tr></thead><tbody>${
-   T.opcoes.map(x=>`<tr data-i="${x.ibge}" tabindex="0" class="${x.ibge===selIbge?'sel':''}"><td>${esc(x.cidade+'/'+x.uf)}${x.ibge===T.maisBarataIbge&&T.opcoes.length>1?'<span class="tag">mais barata</span>':''}</td><td class="r">${x.distanciaKm===0?'exata':x.distanciaKm.toFixed(0)+' km'}</td><td>${esc(veic(x.cotacao.classe))}${x.veiculoAcima?' ↑':''}</td><td class="r">${brl(x.cotacao.melhorPreco)}</td><td>${esc(x.cotacao.transportadoraRecomendada)}</td><td>${x.cotacao.numFornecedores}</td></tr>`).join('')}</tbody></table>${T.opcoes.some(x=>x.veiculoAcima)?'<p class="meta">↑ veículo acima do necessário, porque a faixa exata não foi cotada nessa cidade.</p>':''}`;
- }else{op.hidden=true;op.innerHTML=''}
-}
-document.addEventListener('click',e=>{
- if(e.target.id==='cp'){const b=e.target;navigator.clipboard.writeText($('req').textContent).then(()=>{b.textContent='Copiado'},()=>{const rg=document.createRange();rg.selectNodeContents($('req'));const sl=getSelection();sl.removeAllRanges();sl.addRange(rg);b.textContent='Selecionado — use Ctrl+C'});return}
- const tr=e.target.closest('#opts tbody tr');if(tr){selIbge=+tr.dataset.i;render();$('res').scrollIntoView({block:'start'})}
+$('o-edit').addEventListener('click',e=>{const f=$('o-form');f.hidden=!f.hidden;e.currentTarget.setAttribute('aria-expanded',!f.hidden);
+ $('o-tiragem').value=O.tiragem;$('o-pcp').value=nf(O.pesoComPerda,2);$('o-preco').value=nf(O.precoEx,2)});
+$('o-form').addEventListener('change',()=>{
+ const t=Math.round(pn($('o-tiragem').value)),p=pn($('o-pcp').value),pr=pn($('o-preco').value);
+ if(t>0)O.tiragem=t;if(p>0)O.pesoComPerda=p;if(pr>0)O.precoEx=pr;
+ S.emb.peso=+(O.pesoComPerda/O.perda).toFixed(1);S.emb.valor=O.tiragem*O.precoEx;
+ if(S.ent==='unica')S.dels[0].ex=O.tiragem;
+ fillEmb();renderOrc();renderDels();requoteAll();renderSum();toast('Orçamento simulado atualizado.');
 });
-document.addEventListener('keydown',e=>{if(e.key==='Enter'){const tr=e.target.closest?.('#opts tbody tr');if(tr){selIbge=+tr.dataset.i;render()}}});
 
-fetch('/api/health').then(r=>r.json()).then(h=>{HEALTH=h;renderStatus();
- if(h.senhaObrigatoria&&!SESSAO)showLogin();else loadMun();
-}).catch(()=>{msg.textContent='Servidor indisponível.'});
+/* ---------- perguntas 1 a 3 ---------- */
+document.addEventListener('change',e=>{
+ const t=e.target;
+ if(t.name==='pag'){S.pag=t.value;flow();requoteAll()}
+ else if(t.id==='retira'){S.retira=t.checked;flow()}
+ else if(t.name==='ent'){mudarEntrega(t.value)}
+ else if(t.name==='tipo'){S.tipo=t.value;flow();renderDels();requoteAll()}
+ else if(t.name==='cond'){S.cond=[...document.querySelectorAll('input[name=cond]:checked')].map(x=>x.value);renderSum()}
+ else if(t.id==='p-data'){S.prazo=t.value;renderSum()}
+});
+$('p-obs').addEventListener('input',e=>{S.obs=e.target.value});
+function mudarEntrega(v){
+ S.ent=v;
+ if(v==='multi'&&S.dels.length===1){const a=Math.ceil(O.tiragem/2);S.dels[0].ex=a;S.dels.push(novaEntrega(O.tiragem-a));}
+ if(v==='unica'){S.dels=[S.dels[0]];S.dels[0].ex=O.tiragem}
+ flow();renderDels();requoteAll();
+}
+function flow(){
+ const cif=S.pag==='CIF',fob=S.pag==='FOB';
+ $('fob-retira').hidden=!fob;
+ const semEnd=fob&&S.retira;
+ $('q-ent').hidden=!S.pag||semEnd;
+ $('q-tipo').hidden=!cif;
+ $('q-emb').hidden=!cif;
+ $('q-end').hidden=!S.pag||semEnd;
+ $('q-prazo').hidden=!cif;
+ // numeração das perguntas visíveis
+ let n=1;for(const id of ['q-pag','q-ent','q-tipo','q-emb','q-end','q-prazo']){const s=$(id);if(!s.hidden)s.querySelector('.qn').textContent=n++}
+ const multi=S.ent==='multi';
+ $('q-end-t').textContent=multi?'Endereços de entrega':'Endereço de entrega';
+ $('q-end-d').textContent=multi?'Um bloco por endereço: CEP, número e quantos exemplares vão para cada um.':'Comece pelo CEP: o endereço é preenchido sozinho e você completa o número.';
+ $('del-acts').hidden=!multi;$('dist').hidden=!multi;
+ renderSum();
+}
+
+/* ---------- pergunta 4: peso e embalagem ---------- */
+const EMB=[['e-peso','peso',1],['e-porcx','porCx',0],['e-cxkg','cxKg',2],['e-valor','valor',2],['e-c','c',0],['e-l','l',0],['e-a','a',0]];
+const nfi=(v,d)=>Number(v).toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d,useGrouping:false});
+function fillEmb(){for(const [id,k,d] of EMB)$(id).value=nfi(S.emb[k],d);kpis()}
+let tEmb;
+for(const [id,k] of EMB)$(id).addEventListener('input',e=>{const v=pn(e.target.value);if(v>0||(k==='cxKg'&&v===0)||(k==='valor'&&v>=0)){S.emb[k]=v;kpis();renderDels(true);renderSum();clearTimeout(tEmb);tEmb=setTimeout(requoteAll,700)}});
+function kpis(){
+ const pt=pesoEntrega(O.tiragem),cx=caixas(O.tiragem);
+ $('e-kpis').innerHTML=`<span class="kpi">Tiragem: <b>${nf(pt,1)} kg</b></span><span class="kpi"><b>${nf(cx)}</b> caixas de até <b>${nf(S.emb.porCx*S.emb.peso/1000+S.emb.cxKg,1)} kg</b></span><span class="kpi">Livros: ${nf(O.tiragem*S.emb.peso/1000,1)} kg · caixas: ${nf(cx*S.emb.cxKg,1)} kg</span>`;
+}
+
+/* ---------- pergunta 5: endereços ---------- */
+function renderDels(soNumeros){
+ if(soNumeros){S.dels.forEach((d,i)=>{const k=document.querySelector(`[data-dk="${d.id}"]`);if(k)k.innerHTML=dkHtml(d)});renderDist();return}
+ const multi=S.ent==='multi';
+ $('dels').innerHTML=S.dels.map((d,i)=>`<div class="del" data-id="${d.id}">
+  <div class="del-h"><b>${multi?`<i style="background:${CORES[i%CORES.length]}"></i>Entrega ${i+1}`:'Entrega'}${d.cidade?` · ${esc(d.cidade)}/${esc(d.uf)}`:''}</b>${multi&&S.dels.length>2?`<button class="rm" type="button" data-rm="${d.id}">Remover</button>`:''}</div>
+  <div class="del-b">
+   <div class="addr">
+    <div class="f"><label for="cep-${d.id}">CEP</label><input id="cep-${d.id}" data-k="cep" inputmode="numeric" maxlength="9" placeholder="00000-000" value="${esc(cepFmt(d.cep))}"><p class="h" style="color:var(--red)" data-ce="${d.id}">${esc(d.cepErr)}</p></div>
+    <div class="f"><label for="rua-${d.id}">Rua</label><input id="rua-${d.id}" data-k="rua" value="${esc(d.rua)}"></div>
+    <div class="f"><label for="num-${d.id}">Número</label><input id="num-${d.id}" data-k="num" value="${esc(d.num)}"></div>
+   </div>
+   <div class="addr2">
+    <div class="f"><label for="comp-${d.id}">Complemento <i>opcional</i></label><input id="comp-${d.id}" data-k="comp" value="${esc(d.comp)}"></div>
+    <div class="f"><label for="bai-${d.id}">Bairro</label><input id="bai-${d.id}" data-k="bairro" value="${esc(d.bairro)}"></div>
+    <div class="f"><label for="cid-${d.id}">Cidade</label><input id="cid-${d.id}" value="${esc(d.cidade)}" readonly></div>
+    <div class="f"><label for="uf-${d.id}">UF</label><input id="uf-${d.id}" value="${esc(d.uf)}" readonly></div>
+   </div>
+   ${multi?`<div class="g g4" style="margin-top:12px"><div class="f"><label for="ex-${d.id}">Exemplares nesta entrega</label><input id="ex-${d.id}" data-k="ex" inputmode="numeric" value="${d.ex||''}"></div></div>`:''}
+   <div class="dk" data-dk="${d.id}">${dkHtml(d)}</div>
+   <div class="res" data-res="${d.id}">${resHtml(d)}</div>
+  </div></div>`).join('');
+ renderDist();
+}
+function dkHtml(d){const ex=+d.ex||0;if(!ex)return '';
+ return `<span class="kpi"><b>${nf(ex)}</b> ex.</span><span class="kpi"><b>${nf(pesoEntrega(ex),1)} kg</b></span><span class="kpi"><b>${nf(caixas(ex))}</b> caixas</span>${S.pag==='CIF'?`<span class="kpi">mercadoria ${brl(S.emb.valor*ex/O.tiragem)}</span>`:''}`}
+function renderDist(){
+ if(S.ent!=='multi')return;
+ const tot=distribuido(),rest=O.tiragem-tot;
+ $('dist').innerHTML=`<div style="display:flex;justify-content:space-between;gap:10px;font-size:13px"><span><b>${nf(tot)}</b> de ${nf(O.tiragem)} exemplares distribuídos</span><span style="color:${rest===0?'var(--green)':'var(--amber)'};font-weight:600">${rest===0?'Tiragem toda distribuída':rest>0?`Faltam ${nf(rest)}`:`${nf(-rest)} a mais que a tiragem`}</span></div>
+ <div class="bar">${S.dels.map((d,i)=>`<span style="width:${Math.max(0,Math.min(100,(+d.ex||0)/O.tiragem*100))}%;background:${CORES[i%CORES.length]}"></span>`).join('')}</div>
+ <div class="legend">${S.dels.map((d,i)=>`<span><i style="background:${CORES[i%CORES.length]}"></i>Entrega ${i+1}${d.cidade?' · '+esc(d.cidade):''}: ${nf(+d.ex||0)} ex.</span>`).join('')}</div>`;
+}
+$('add').addEventListener('click',()=>{const r=Math.max(0,O.tiragem-distribuido());S.dels.push(novaEntrega(r));renderDels();renderSum();document.getElementById('cep-'+S.dels.at(-1).id).focus()});
+$('igual').addEventListener('click',()=>{const n=S.dels.length,b=Math.floor(O.tiragem/n);S.dels.forEach((d,i)=>d.ex=b+(i<O.tiragem-b*n?1:0));renderDels();requoteAll();renderSum()});
+$('dels').addEventListener('click',e=>{const rm=e.target.closest('[data-rm]');if(rm){S.dels=S.dels.filter(d=>d.id!=rm.dataset.rm);renderDels();renderSum()}
+ const cp=e.target.closest('[data-cp]');if(cp){const pre=document.getElementById('ped-'+cp.dataset.cp);navigator.clipboard.writeText(pre.textContent).then(()=>toast('Pedido de cotação copiado.'),()=>toast('Selecione o texto e copie com Ctrl+C.'))}});
+const timers={};
+$('dels').addEventListener('input',e=>{
+ const inp=e.target,card=inp.closest('.del');if(!card)return;
+ const d=S.dels.find(x=>x.id==card.dataset.id),k=inp.dataset.k;
+ if(k==='cep'){let v=inp.value.replace(/\D/g,'').slice(0,8);inp.value=cepFmt(v);d.cep=v;if(v.length===8)buscarCep(d)}
+ else if(k==='ex'){d.ex=Math.max(0,Math.round(pn(inp.value))||0);renderDels(true);clearTimeout(timers[d.id]);timers[d.id]=setTimeout(()=>cotar(d),700)}
+ else if(k==='mv'||k==='mt'||k==='mvc'){d.man[{mv:'valor',mt:'transp',mvc:'veic'}[k]]=inp.value;if(k==='mv'&&!d.esc)d.esc='man'}
+ else if(k)d[k]=inp.value;
+ const pre=document.getElementById('ped-'+d.id);if(pre)pre.textContent=pedido(d);
+ renderSum();
+});
+$('dels').addEventListener('change',e=>{const r=e.target;if(r.name&&r.name.startsWith('esc-')){const d=S.dels.find(x=>x.id==r.name.slice(4));d.esc=r.value;renderSum()}});
+async function buscarCep(d){
+ d.cepErr='';
+ try{const e=await api('/api/cep/'+d.cep);Object.assign(d,{rua:e.logradouro||d.rua,bairro:e.bairro||d.bairro,cidade:e.cidade,uf:e.uf});
+  for(const [k,id] of [['rua','rua'],['bairro','bai'],['cidade','cid'],['uf','uf']]){const el=document.getElementById(id+'-'+d.id);if(el)el.value=d[k]}
+  const h=document.querySelector(`.del[data-id="${d.id}"] .del-h b`);if(h)h.innerHTML=(S.ent==='multi'?`<i style="background:${CORES[S.dels.indexOf(d)%CORES.length]}"></i>Entrega ${S.dels.indexOf(d)+1}`:'Entrega')+` · ${esc(d.cidade)}/${esc(d.uf)}`;
+  document.getElementById('num-'+d.id)?.focus();renderDist();cotar(d);
+ }catch(err){if(err.message!=='401'){d.cepErr=err.message;const p=document.querySelector(`[data-ce="${d.id}"]`);if(p)p.textContent=d.cepErr}}
+ renderSum();
+}
+
+/* ---------- cotação de cada entrega ---------- */
+function cotavel(d){return S.pag==='CIF'&&S.tipo==='fracionado'&&d.cep.length===8&&d.cidade&&(+d.ex>0)}
+function requoteAll(){S.dels.forEach(d=>{if(cotavel(d))cotar(d);else{paintRes(d)}})}
+async function cotar(d){
+ if(!cotavel(d)){paintRes(d);renderSum();return}
+ const ex=+d.ex,me=++d.req||(d.req=1);d.req=me;d.st='loading';paintRes(d);
+ const body={cep:d.cep,pesoKg:+pesoEntrega(ex).toFixed(2),raioKm:30,produto:O.produtoApi,
+  caixa:{comprimentoCm:S.emb.c,larguraCm:S.emb.l,alturaCm:S.emb.a,pesoMaxKg:+(S.emb.porCx*S.emb.peso/1000+S.emb.cxKg).toFixed(2)},
+  valorDeclarado:+(S.emb.valor*ex/O.tiragem).toFixed(2),limiteMelhorEnvioKg:300};
+ try{const r=await api('/api/frete/consultar',{method:'POST',body:JSON.stringify(body)});if(d.req!==me)return;
+  d.resp=r;d.st='ok';d.erro='';const op=opcoes(d);if(!d.esc||(d.esc!=='man'&&!op.some(o=>o.key===d.esc)))d.esc=op[0]?.key||'man';
+ }catch(err){if(d.req!==me)return;d.st='erro';d.erro=err.message==='401'?'Entre de novo para cotar.':err.message}
+ paintRes(d);renderSum();
+}
+function opcoes(d){
+ const r=d.resp;if(!r)return [];const L=[];
+ const T=r.tabela,o=T.opcoes.find(x=>x.ibge===T.escolhidaIbge);
+ if(o){const c=o.cotacao,v=c.classe.replace(/^\d+ - /,'');
+  L.push({key:'tab',src:'tab',fonte:'Parceiros',titulo:c.transportadoraRecomendada,det:v+(o.distanciaKm>0?` · referência de ${o.cidade}/${o.uf}, a ${nf(o.distanciaKm)} km`:'')+(/BAIXA/.test(c.confiabilidade)?' · 1 cotação':` · ${c.numFornecedores} cotações`),preco:c.melhorPreco,ref:o.distanciaKm>0})}
+ r.melhorEnvio.servicos.filter(s=>!s.erro&&s.preco!=null).slice(0,3).forEach(s=>L.push({key:'me-'+s.id,src:'me',fonte:'Melhor Envio',titulo:`${s.transportadora} ${s.servico}`,det:s.prazoDias!=null?`${s.prazoDias} dia(s) úteis`:'',preco:s.preco}));
+ r.correios.opcoes.filter(c=>c.total!=null&&!c.erro).forEach(c=>L.push({key:'co-'+c.id,src:'co',fonte:'Correios',titulo:c.nome,det:(c.comRegistro?'com registro':'sem registro')+(c.observacao?' · '+c.observacao:''),preco:c.total}));
+ return L.sort((a,b)=>a.preco-b.preco);
+}
+function foraHtml(r){
+ const L=[];const T=r.tabela;
+ if(!T.opcoes.length)L.push(['Parceiros',T.status==='acima'?'peso acima de uma carreta':`sem cidade cotada a até ${r.raioKm} km${T.cotadaMaisProxima?' (mais próxima: '+T.cotadaMaisProxima.cidade+', '+nf(T.cotadaMaisProxima.distanciaKm)+' km)':''}`]);
+ if(!r.melhorEnvio.servicos.some(s=>!s.erro&&s.preco!=null))L.push(['Melhor Envio',r.melhorEnvio.motivo||'nenhum serviço atende']);
+ if(!r.correios.aplicavel)L.push(['Correios',r.correios.motivo]);
+ return L.length?`<ul class="fora">${L.map(([a,b])=>`<li><b>${esc(a)}:</b> ${esc(b)}</li>`).join('')}</ul>`:'';
+}
+function pedido(d){
+ const ex=+d.ex||0;
+ return ['Solicitação de cotação de frete'+(S.tipo==='dedicado'?' (dedicado)':''),'Origem: Log&Print Vinhedo – Rua Joana Foresto Storani, 676 – Vinhedo/SP – CEP 13288-169',
+  `Destino: ${[d.rua,d.num].filter(Boolean).join(', ')}${d.bairro?' – '+d.bairro:''} – ${d.cidade||'?'}/${d.uf||'?'} – CEP ${cepFmt(d.cep)||'?'}`,
+  `Carga: ${nf(ex)} livros em ${nf(caixas(ex))} caixas de ${S.emb.c}×${S.emb.l}×${S.emb.a} cm · ${nf(pesoEntrega(ex),1)} kg`,
+  `Valor da mercadoria: ${brl(S.emb.valor*ex/O.tiragem)}`,
+  S.prazo?`Entregar até: ${S.prazo.split('-').reverse().join('/')}`:'',S.cond.length?'Condições: '+S.cond.join(', '):'',S.obs?'Obs.: '+S.obs:''].filter(Boolean).join('\n');
+}
+function manualHtml(d,checked){
+ return `<label class="opt"><input type="radio" name="esc-${d.id}" value="man" ${checked?'checked':''}><span><span class="src s-man">Cotado fora</span><b style="display:inline">Informar valor</b><span style="display:block">Use quando nenhuma opção serve ou para o frete dedicado.</span></span></label>
+ <div class="man"><div class="f"><label for="mv-${d.id}">Valor do frete (R$)</label><input id="mv-${d.id}" data-k="mv" inputmode="decimal" value="${esc(d.man.valor)}"></div>
+ <div class="f"><label for="mt-${d.id}">Transportadora</label><input id="mt-${d.id}" data-k="mt" value="${esc(d.man.transp)}"></div>
+ <div class="f"><label for="mvc-${d.id}">Veículo</label><select id="mvc-${d.id}" data-k="mvc">${['','Utilitário','VUC / 3/4','Toco','Truck','Carreta'].map(v=>`<option ${d.man.veic===v?'selected':''}>${v}</option>`).join('')}</select></div></div>`;
+}
+function resHtml(d){
+ if(S.pag!=='CIF')return S.pag==='FOB'?'<p class="note" style="margin:0">FOB: o frete desta entrega é do cliente. O endereço vai para a proposta e para a expedição.</p>':'';
+ if(S.tipo==='dedicado')return `<p class="note" style="margin:0 0 10px">Dedicado: cote fora do LogHub com o pedido abaixo e informe o valor.</p><pre class="ped" id="ped-${d.id}">${esc(pedido(d))}</pre><button class="b" type="button" data-cp="${d.id}">Copiar pedido de cotação</button><div class="ro" style="margin-top:12px">${manualHtml(d,true)}</div>`;
+ if(!(d.cep.length===8&&d.cidade))return '<p class="load">Informe o CEP para cotar.</p>';
+ if(!(+d.ex>0))return '<p class="load">Informe os exemplares desta entrega.</p>';
+ if(d.st==='loading')return '<p class="load"><span class="spin"></span>Cotando nas três fontes…</p>';
+ if(d.st==='erro')return `<p class="note warn" style="margin:0">Não deu para cotar: ${esc(d.erro)}</p>`;
+ if(!d.resp)return '';
+ const op=opcoes(d),r=d.resp;
+ const cab=`<p style="margin:0 0 8px;font-size:13px;color:var(--mute)">${op.length?`${op.length} opção(ões) para ${nf(pesoEntrega(+d.ex),1)} kg, da mais barata para a mais cara:`:''}</p>`;
+ const sem=!op.length?`<p class="note warn" style="margin:0 0 10px">Sem referência nas três fontes: necessário cotar ${esc(d.cidade)}/${esc(d.uf)}.</p><pre class="ped" id="ped-${d.id}">${esc(pedido(d))}</pre><button class="b" type="button" data-cp="${d.id}">Copiar pedido de cotação</button>`:'';
+ return cab+sem+`<div class="ro" style="${sem?'margin-top:12px':''}">${op.map((o,i)=>`<label class="opt"><input type="radio" name="esc-${d.id}" value="${o.key}" ${d.esc===o.key?'checked':''}><span><span class="src s-${o.src}">${o.fonte}</span><b style="display:inline">${esc(o.titulo)}</b>${i===0?'<span class="best">mais barata</span>':''}<span style="display:block">${esc(o.det)}${o.ref?' · confirme com o parceiro':''}</span></span><span class="pr num">${brl(o.preco)}</span></label>`).join('')}${manualHtml(d,d.esc==='man')}</div>${foraHtml(r)}`;
+}
+function paintRes(d){const el=document.querySelector(`[data-res="${d.id}"]`);if(el)el.innerHTML=resHtml(d)}
+function valorEntrega(d){
+ if(S.pag!=='CIF')return 0;
+ if(d.esc==='man'||S.tipo==='dedicado'){const v=pn(d.man.valor);return v>=0?v:null}
+ const o=opcoes(d).find(x=>x.key===d.esc);return o?o.preco:null;
+}
+function rotulo(d){if(S.tipo==='dedicado'||d.esc==='man')return d.man.transp?`${d.man.transp}${d.man.veic?' · '+d.man.veic:''}`:'cotado fora';const o=opcoes(d).find(x=>x.key===d.esc);return o?`${o.fonte} · ${o.titulo}`:'—'}
+
+/* ---------- resumo ---------- */
+function pendencias(){
+ const P=[];
+ if(!S.pag){P.push('Escolha quem paga o frete.');return P}
+ if(S.pag==='FOB'&&S.retira)return P;
+ if(S.ent==='multi'&&distribuido()!==O.tiragem)P.push(`Distribua a tiragem: ${nf(distribuido())} de ${nf(O.tiragem)} exemplares.`);
+ S.dels.forEach((d,i)=>{const n=S.ent==='multi'?`Entrega ${i+1}`:'Entrega';
+  if(d.cep.length!==8||!d.cidade)P.push(`${n}: informe o CEP.`);else if(!d.num)P.push(`${n}: informe o número.`);
+  if(S.ent==='multi'&&!(+d.ex>0))P.push(`${n}: informe os exemplares.`);
+  if(S.pag==='CIF'&&d.cidade&&+d.ex>0&&valorEntrega(d)==null)P.push(`${n}: ${S.tipo==='dedicado'||d.esc==='man'?'informe o valor do frete':'escolha uma opção de frete'}.`)});
+ return P;
+}
+function renderSum(){
+ const cif=S.pag==='CIF',tot=cif?S.dels.reduce((a,d)=>a+(valorEntrega(d)||0),0):0,peso=pesoEntrega(O.tiragem);
+ const row=(a,b)=>`<div><dt>${a}</dt><dd>${b}</dd></div>`;
+ $('s-list').innerHTML=row('Tiragem',nf(O.tiragem)+' ex.')+row('Quem paga',S.pag?(cif?'CIF · Log&amp;Print':'FOB · cliente'):'—')+
+  (S.pag==='FOB'&&S.retira?row('Entrega','cliente retira'):(S.pag?row('Entregas',S.ent==='multi'?`${S.dels.length} endereços`:'1 endereço'):''))+
+  (cif?row('Tipo',S.tipo==='dedicado'?'dedicado':'fracionado')+row('Peso total',nf(peso,1)+' kg')+row('Caixas',nf(caixas(O.tiragem))):'')+
+  (cif&&S.prazo?row('Entregar até',S.prazo.split('-').reverse().join('/')):'');
+ $('s-dels').innerHTML=cif?S.dels.map((d,i)=>`<div><span>${S.ent==='multi'?`<i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${CORES[i%CORES.length]};margin-right:6px"></i>`:''}${esc(d.cidade||'sem CEP')} · ${esc(rotulo(d))}</span><b class="num">${brl(valorEntrega(d))}</b></div>`).join(''):'';
+ const porEx=tot/O.tiragem;
+ $('s-tot').innerHTML=!S.pag?'<small>Responda as perguntas para ver o frete.</small>':cif?`<small>Frete CIF da tiragem</small><div class="v num">${brl(tot)}</div><small>${brl(porEx)} por exemplar · entra no custo, sem margem</small>
+  <div class="imp"><span>Preço por exemplar:</span><s>${brl(O.precoEx)}</s><span>→</span><b>${brl(O.precoEx+porEx)}</b></div><small style="margin-top:4px">Estimativa: o Demonstrativo recalcula com o frete.</small>`:'<small>Frete FOB</small><div class="v">R$ 0,00</div><small>Por conta do cliente; não entra no preço.</small>';
+ const P=pendencias();
+ $('s-pend').innerHTML=P.map(p=>`<li>${esc(p)}</li>`).join('');
+ $('s-pend-c').hidden=!P.length;
+}
+
+/* ---------- navegação simulada ---------- */
+document.addEventListener('click',e=>{if(e.target.closest('.sim')){e.preventDefault();toast('Simulação: só a etapa Logística funciona aqui. Na migração, o resto continua sendo o LogHub.')}});
+$('cont').addEventListener('click',()=>{
+ const P=pendencias();if(P.length){toast('Falta: '+P[0]);return}
+ const tot=S.pag==='CIF'?S.dels.reduce((a,d)=>a+(valorEntrega(d)||0),0):0;
+ toast(S.pag==='CIF'?`No LogHub, seguiria para o Demonstrativo com frete CIF de ${brl(tot)} (${brl(tot/O.tiragem)} por exemplar) em ${S.dels.length} entrega(s).`:'No LogHub, seguiria para o Demonstrativo com frete FOB (fora do preço).');
+});
+
+/* ---------- login ---------- */
+$('lf').addEventListener('submit',async e=>{e.preventDefault();$('lerr').textContent='';
+ try{const r=await api('/api/login',{method:'POST',body:JSON.stringify({senha:$('pw').value})});SESSAO=r.sessao;try{sessionStorage.setItem('frete.sessao',SESSAO)}catch(_){}$('pw').value='';$('login').hidden=true;requoteAll()}
+ catch(err){$('lerr').textContent=err.message}});
+
+/* ---------- início ---------- */
+document.querySelector(`input[name=ent][value=${S.ent}]`).checked=true;document.querySelector(`input[name=tipo][value=${S.tipo}]`).checked=true;
+renderOrc();fillEmb();renderDels();flow();
+fetch('/api/health').then(r=>r.json()).then(h=>{if(h.senhaObrigatoria&&!SESSAO){$('login').hidden=false;$('pw').focus()}}).catch(()=>toast('Servidor indisponível.'));
 }
 </script>
 </body>
