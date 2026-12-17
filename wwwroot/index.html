@@ -142,6 +142,21 @@ main{padding:22px 32px 60px;max-width:1320px;width:100%}
 .kpi{background:var(--chip);border-radius:7px;padding:6px 10px;font-size:13px}
 .kpi b{font-weight:600}
 .chk{display:flex;gap:8px;align-items:center;font-size:14px;cursor:pointer}
+.tipos{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
+.tipos-h{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin-bottom:10px}.tipos-h span{color:var(--mute);font-size:12px}
+.vrow{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(5,minmax(0,1fr)) 34px;gap:8px;align-items:end;padding:8px 0;border-bottom:1px solid #f0f2f4}
+.vrow.v5{grid-template-columns:repeat(5,minmax(0,1fr)) 34px}
+.vrow .f label{font-size:12px;color:var(--mute);font-weight:500;margin-bottom:3px}
+.vrow .f input{height:34px}
+.lixo{width:34px;height:34px;border:0;background:none;color:var(--red);cursor:pointer;border-radius:6px;display:grid;place-items:center}
+.lixo:hover{background:#fdecec}.lixo:disabled{color:#d4d8dd;cursor:default;background:none}
+@media(max-width:760px){.vrow,.vrow.v5{grid-template-columns:repeat(2,minmax(0,1fr)) 34px}}
+.vols{margin-top:12px;border:1px solid var(--line);border-radius:9px;padding:10px 12px;background:#fcfcfd}
+.vols-h{display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:space-between;align-items:center}
+.vols-h b{font-size:12px;letter-spacing:.02em;color:#374151}
+.vols ul{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:4px;font-size:13px}
+.vols li{display:flex;justify-content:space-between;gap:10px}.vols li span{color:var(--mute)}
+.vn{font-size:11px;font-weight:600;color:var(--blued);text-transform:uppercase;letter-spacing:.03em;margin:4px 0 -2px}
 .chk input{width:16px;height:16px;accent-color:var(--blue)}
 </style>
  <div class="lay">
@@ -180,15 +195,12 @@ main{padding:22px 32px 60px;max-width:1320px;width:100%}
     <p class="d">O peso que vai para a cotação. O cálculo da etapa 2 usa o peso com perda de papel; para o frete vale o livro pronto, mais as caixas.</p>
     <div class="g g4">
      <div class="f"><label for="e-peso">Peso por exemplar (g)</label><input id="e-peso" inputmode="decimal"><p class="h" id="e-peso-h"></p></div>
-     <div class="f"><label for="e-porcx">Exemplares por caixa</label><input id="e-porcx" inputmode="numeric"></div>
-     <div class="f"><label for="e-cxkg">Peso da caixa vazia (kg)</label><input id="e-cxkg" inputmode="decimal"></div>
      <div class="f"><label for="e-valor">Valor da mercadoria (R$) <i>seguro</i></label><input id="e-valor" inputmode="decimal"></div>
     </div>
-    <div class="g g4" style="margin-top:12px">
-     <div class="f"><label for="e-c">Caixa: comprimento (cm)</label><input id="e-c" inputmode="numeric"></div>
-     <div class="f"><label for="e-l">Largura (cm)</label><input id="e-l" inputmode="numeric"></div>
-     <div class="f"><label for="e-a">Altura (cm)</label><input id="e-a" inputmode="numeric"></div>
-     <div class="f"><label>Valores de exemplo</label><p class="h" style="margin-top:9px">Caixa e quantidade por caixa: ajuste para o padrão da expedição.</p></div>
+    <div class="tipos">
+     <div class="tipos-h"><b>Tipos de caixa</b><span>Cada entrega monta os volumes com estas caixas: enche a maior e usa a menor que comporta o que sobra.</span></div>
+     <div id="e-tipos"></div>
+     <button class="b" type="button" id="e-addtipo" style="margin-top:10px">+ Adicionar tipo de caixa</button>
     </div>
     <div class="kpis" id="e-kpis"></div>
    </section>
@@ -317,9 +329,9 @@ let TRANSP=[];let SESSAO='';try{SESSAO=sessionStorage.getItem('frete.sessao')||'
 /* ---------- estado ---------- */
 const O={tiragem:1500,pesoComPerda:258.46,perda:1.08,precoEx:9.70,produto:'Livro',formato:'148 × 210 mm',paginas:160,produtoApi:'livros'};
 const S={pag:null,retira:false,ent:'unica',tipo:'fracionado',
- emb:{peso:+(O.pesoComPerda/O.perda).toFixed(1),porCx:40,cxKg:0.35,valor:O.tiragem*O.precoEx,c:40,l:30,a:30},
+ emb:{peso:+(O.pesoComPerda/O.perda).toFixed(1),valor:O.tiragem*O.precoEx,tipos:[{id:1,nome:'Caixa A',c:40,l:30,a:30,porCx:40,vazia:0.35}]},
  dels:[],prazo:'',obs:'',cond:[]};
-let seq=0;const novaEntrega=ex=>({id:++seq,cep:'',rua:'',num:'',comp:'',bairro:'',cidade:'',uf:'',ex,st:'idle',resp:null,erro:'',esc:null,man:{valor:'',transp:'',veic:''},cepErr:''});
+let seq=0,tseq=1;const novaEntrega=ex=>({id:++seq,vols:null,cep:'',rua:'',num:'',comp:'',bairro:'',cidade:'',uf:'',ex,st:'idle',resp:null,erro:'',esc:null,man:{valor:'',transp:'',veic:''},cepErr:''});
 S.dels=[novaEntrega(O.tiragem)];
 
 /* ---------- utilidades ---------- */
@@ -329,8 +341,21 @@ async function api(path,opts={}){
  if(r.status===401&&!path.startsWith('/api/login')){SESSAO='';$('login').hidden=false;$('pw').focus();throw new Error('401')}
  const b=await r.json().catch(()=>({}));if(!r.ok)throw new Error(b.erro||b.detail||('Erro '+r.status));return b;
 }
-const pesoEntrega=ex=>ex*S.emb.peso/1000+Math.ceil(ex/Math.max(1,S.emb.porCx))*S.emb.cxKg;
-const caixas=ex=>Math.ceil(ex/Math.max(1,S.emb.porCx));
+/* volumes: enche a maior caixa; o que sobra vai na menor caixa que comporta */
+function autoVol(ex){
+ const T=S.emb.tipos.filter(t=>t.porCx>0&&t.c>0&&t.l>0&&t.a>0);if(!T.length||!(ex>0))return [];
+ const desc=[...T].sort((a,b)=>b.porCx-a.porCx),big=desc[0],out=[];
+ const add=(t,q,n)=>{const kg=+(n*S.emb.peso/1000+(+t.vazia||0)).toFixed(2);const g=out.find(o=>o.t===t.id&&o.n===n);if(g)g.q+=q;else out.push({t:t.id,nome:t.nome,c:t.c,l:t.l,a:t.a,kg,q,n})};
+ const cheias=Math.floor(ex/big.porCx),rest=ex-cheias*big.porCx;
+ if(cheias)add(big,cheias,big.porCx);
+ if(rest){const t=[...T].sort((a,b)=>a.porCx-b.porCx).find(x=>x.porCx>=rest)||big;add(t,1,rest)}
+ return out;
+}
+const volumes=d=>d.vols||autoVol(+d.ex||0);
+const pesoVols=vs=>vs.reduce((a,v)=>a+(+v.kg||0)*(+v.q||0),0);
+const qtdVols=vs=>vs.reduce((a,v)=>a+(+v.q||0),0);
+const pesoDel=d=>pesoVols(volumes(d));
+const descVols=vs=>vs.map(v=>`${nf(v.q)} × ${nf(v.c)}×${nf(v.l)}×${nf(v.a)} cm (${nf(v.kg,2)} kg)`).join(' + ');
 const distribuido=()=>S.dels.reduce((a,d)=>a+(+d.ex||0),0);
 
 /* ---------- cabeçalho / stepper ---------- */
@@ -389,19 +414,36 @@ function flow(){
 }
 
 /* ---------- pergunta 4: peso e embalagem ---------- */
-const EMB=[['e-peso','peso',1],['e-porcx','porCx',0],['e-cxkg','cxKg',2],['e-valor','valor',2],['e-c','c',0],['e-l','l',0],['e-a','a',0]];
+const EMB=[['e-peso','peso',1],['e-valor','valor',2]];
 const nfi=(v,d)=>Number(v).toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d,useGrouping:false});
-function fillEmb(){for(const [id,k,d] of EMB)$(id).value=nfi(S.emb[k],d);kpis()}
+const LIXO='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>';
+function renderTipos(){
+ const T=S.emb.tipos;
+ $('e-tipos').innerHTML=T.map((t,i)=>`<div class="vrow" data-tid="${t.id}">
+  <div class="f"><label for="tn-${t.id}">Nome</label><input id="tn-${t.id}" data-tk="nome" value="${esc(t.nome)}"></div>
+  <div class="f"><label for="tc-${t.id}">Comprimento (cm)</label><input id="tc-${t.id}" data-tk="c" inputmode="decimal" value="${nfi(t.c,0)}"></div>
+  <div class="f"><label for="tl-${t.id}">Largura (cm)</label><input id="tl-${t.id}" data-tk="l" inputmode="decimal" value="${nfi(t.l,0)}"></div>
+  <div class="f"><label for="ta-${t.id}">Altura (cm)</label><input id="ta-${t.id}" data-tk="a" inputmode="decimal" value="${nfi(t.a,0)}"></div>
+  <div class="f"><label for="tp-${t.id}">Exemplares por caixa</label><input id="tp-${t.id}" data-tk="porCx" inputmode="numeric" value="${t.porCx}"></div>
+  <div class="f"><label for="tv-${t.id}">Caixa vazia (kg)</label><input id="tv-${t.id}" data-tk="vazia" inputmode="decimal" value="${nfi(t.vazia,2)}"></div>
+  <button class="lixo" type="button" data-tr="${t.id}" aria-label="Remover ${esc(t.nome)}" ${T.length<2?'disabled':''}>${LIXO}</button></div>`).join('');
+}
+function fillEmb(){for(const [id,k,d] of EMB)$(id).value=nfi(S.emb[k],d);renderTipos();kpis()}
 let tEmb;
-for(const [id,k] of EMB)$(id).addEventListener('input',e=>{const v=pn(e.target.value);if(v>0||(k==='cxKg'&&v===0)||(k==='valor'&&v>=0)){S.emb[k]=v;kpis();renderDels(true);renderSum();clearTimeout(tEmb);tEmb=setTimeout(requoteAll,700)}});
+function embMudou(){kpis();renderDels(true);renderSum();clearTimeout(tEmb);tEmb=setTimeout(requoteAll,700)}
+for(const [id,k] of EMB)$(id).addEventListener('input',e=>{const v=pn(e.target.value);if(v>0||(k==='valor'&&v>=0)){S.emb[k]=v;embMudou()}});
+$('e-tipos').addEventListener('input',e=>{const row=e.target.closest('[data-tid]');if(!row)return;const t=S.emb.tipos.find(x=>x.id==row.dataset.tid),k=e.target.dataset.tk;
+ if(k==='nome')t.nome=e.target.value;else{const v=pn(e.target.value);if(!(v>0||(k==='vazia'&&v===0)))return;t[k]=k==='porCx'?Math.round(v):v}embMudou()});
+$('e-tipos').addEventListener('click',e=>{const b=e.target.closest('[data-tr]');if(!b||S.emb.tipos.length<2)return;S.emb.tipos=S.emb.tipos.filter(t=>t.id!=b.dataset.tr);renderTipos();embMudou()});
+$('e-addtipo').addEventListener('click',()=>{const n=String.fromCharCode(64+S.emb.tipos.length+1);S.emb.tipos.push({id:++tseq,nome:'Caixa '+n,c:30,l:20,a:20,porCx:15,vazia:0.2});renderTipos();embMudou();document.getElementById('tn-'+tseq).focus()});
 function kpis(){
- const pt=pesoEntrega(O.tiragem),cx=caixas(O.tiragem);
- $('e-kpis').innerHTML=`<span class="kpi">Tiragem: <b>${nf(pt,1)} kg</b></span><span class="kpi"><b>${nf(cx)}</b> caixas de até <b>${nf(S.emb.porCx*S.emb.peso/1000+S.emb.cxKg,1)} kg</b></span><span class="kpi">Livros: ${nf(O.tiragem*S.emb.peso/1000,1)} kg · caixas: ${nf(cx*S.emb.cxKg,1)} kg</span>`;
+ const vs=autoVol(O.tiragem),pt=pesoVols(vs),q=qtdVols(vs),cx=vs.reduce((a,v)=>a+v.q*(+S.emb.tipos.find(t=>t.id===v.t)?.vazia||0),0);
+ $('e-kpis').innerHTML=`<span class="kpi">Tiragem: <b>${nf(pt,1)} kg</b></span><span class="kpi"><b>${nf(q)}</b> volumes: ${vs.map(v=>`${nf(v.q)} × ${esc(v.nome)}`).join(' + ')||'—'}</span><span class="kpi">Livros: ${nf(O.tiragem*S.emb.peso/1000,1)} kg · caixas: ${nf(cx,1)} kg</span>`;
 }
 
 /* ---------- pergunta 5: endereços ---------- */
 function renderDels(soNumeros){
- if(soNumeros){S.dels.forEach((d,i)=>{const k=document.querySelector(`[data-dk="${d.id}"]`);if(k)k.innerHTML=dkHtml(d)});renderDist();return}
+ if(soNumeros){S.dels.forEach(d=>{const k=document.querySelector(`[data-dk="${d.id}"]`);if(k)k.innerHTML=dkHtml(d);const v=document.querySelector(`[data-vol="${d.id}"]`);if(v){v.hidden=!(+d.ex>0);if(!d.vols)v.innerHTML=volHtml(d);else{const t=v.querySelector('.vtot');if(t)t.innerHTML=volTot(d)}}});renderDist();return}
  const multi=S.ent==='multi';
  $('dels').innerHTML=S.dels.map((d,i)=>`<div class="del" data-id="${d.id}">
   <div class="del-h"><b>${multi?`<i style="background:${CORES[i%CORES.length]}"></i>Entrega ${i+1}`:'Entrega'}${d.cidade?` · ${esc(d.cidade)}/${esc(d.uf)}`:''}</b>${multi&&S.dels.length>2?`<button class="rm" type="button" data-rm="${d.id}">Remover</button>`:''}</div>
@@ -419,12 +461,30 @@ function renderDels(soNumeros){
    </div>
    ${multi?`<div class="g g4" style="margin-top:12px"><div class="f"><label for="ex-${d.id}">Exemplares nesta entrega</label><input id="ex-${d.id}" data-k="ex" inputmode="numeric" value="${d.ex||''}"></div></div>`:''}
    <div class="dk" data-dk="${d.id}">${dkHtml(d)}</div>
+   <div class="vols" data-vol="${d.id}"${+d.ex>0?'':' hidden'}>${volHtml(d)}</div>
    <div class="res" data-res="${d.id}">${resHtml(d)}</div>
   </div></div>`).join('');
  renderDist();
 }
-function dkHtml(d){const ex=+d.ex||0;if(!ex)return '';
- return `<span class="kpi"><b>${nf(ex)}</b> ex.</span><span class="kpi"><b>${nf(pesoEntrega(ex),1)} kg</b></span><span class="kpi"><b>${nf(caixas(ex))}</b> caixas</span>${S.pag==='CIF'?`<span class="kpi">mercadoria ${brl(S.emb.valor*ex/O.tiragem)}</span>`:''}`}
+function dkHtml(d){const ex=+d.ex||0;if(!ex)return '';const vs=volumes(d);
+ return `<span class="kpi"><b>${nf(ex)}</b> ex.</span><span class="kpi"><b>${nf(pesoVols(vs),1)} kg</b></span><span class="kpi"><b>${nf(qtdVols(vs))}</b> volumes</span>${S.pag==='CIF'?`<span class="kpi">mercadoria ${brl(S.emb.valor*ex/O.tiragem)}</span>`:''}`}
+const volTot=d=>{const vs=volumes(d);return `Total: <b>${nf(qtdVols(vs))}</b> volumes · <b>${nf(pesoVols(vs),1)} kg</b>`};
+function volHtml(d){
+ if(!d.vols){const vs=autoVol(+d.ex||0);
+  return `<div class="vols-h"><b>DADOS DOS VOLUMES · AUTOMÁTICO</b><button class="lnk blue" type="button" data-ve="${d.id}">Editar volumes</button></div>
+  <ul>${vs.map(v=>`<li><span>${nf(v.q)} × ${esc(v.nome)} · ${nf(v.c)}×${nf(v.l)}×${nf(v.a)} cm · ${nf(v.n)} ex.</span><b class="num">${nf(v.kg,2)} kg cada</b></li>`).join('')||'<li><span>Cadastre um tipo de caixa na pergunta anterior.</span></li>'}</ul>`}
+ return `<div class="vols-h"><b>DADOS DOS VOLUMES</b><span style="display:flex;gap:14px"><span class="vtot" style="font-size:13px">${volTot(d)}</span><button class="lnk blue" type="button" data-vauto="${d.id}">Voltar ao automático</button></span></div>
+  <p class="h" style="margin:4px 0 0;font-size:12px;color:var(--mute)">Como no Melhor Envio: medidas e peso de cada volume. Editados à mão, os volumes não acompanham mudanças de quantidade ou de caixa.</p>
+  ${d.vols.map((v,i)=>`<p class="vn">Volume ${i+1}</p><div class="vrow v5" data-vi="${i}">
+   <div class="f"><label for="va-${d.id}-${i}">Altura (cm)</label><input id="va-${d.id}-${i}" data-vk="a" inputmode="decimal" value="${nfi(v.a,0)}"></div>
+   <div class="f"><label for="vl-${d.id}-${i}">Largura (cm)</label><input id="vl-${d.id}-${i}" data-vk="l" inputmode="decimal" value="${nfi(v.l,0)}"></div>
+   <div class="f"><label for="vc-${d.id}-${i}">Comprimento (cm)</label><input id="vc-${d.id}-${i}" data-vk="c" inputmode="decimal" value="${nfi(v.c,0)}"></div>
+   <div class="f"><label for="vk-${d.id}-${i}">Peso (kg)</label><input id="vk-${d.id}-${i}" data-vk="kg" inputmode="decimal" value="${nfi(v.kg,2)}"></div>
+   <div class="f"><label for="vq-${d.id}-${i}">Quantidade</label><input id="vq-${d.id}-${i}" data-vk="q" inputmode="numeric" value="${v.q}"></div>
+   <button class="lixo" type="button" data-vr="${i}" aria-label="Remover volume ${i+1}" ${d.vols.length<2?'disabled':''}>${LIXO}</button></div>`).join('')}
+  <button class="b" type="button" data-vadd="${d.id}" style="margin-top:10px">+ Adicionar volume</button>`;
+}
+function paintVol(d){const v=document.querySelector(`[data-vol="${d.id}"]`);if(v)v.innerHTML=volHtml(d);const k=document.querySelector(`[data-dk="${d.id}"]`);if(k)k.innerHTML=dkHtml(d)}
 function renderDist(){
  if(S.ent!=='multi')return;
  const tot=distribuido(),rest=O.tiragem-tot;
@@ -434,12 +494,20 @@ function renderDist(){
 }
 $('add').addEventListener('click',()=>{const r=Math.max(0,O.tiragem-distribuido());S.dels.push(novaEntrega(r));renderDels();renderSum();document.getElementById('cep-'+S.dels.at(-1).id).focus()});
 $('igual').addEventListener('click',()=>{const n=S.dels.length,b=Math.floor(O.tiragem/n);S.dels.forEach((d,i)=>d.ex=b+(i<O.tiragem-b*n?1:0));renderDels();requoteAll();renderSum()});
-$('dels').addEventListener('click',e=>{const rm=e.target.closest('[data-rm]');if(rm){S.dels=S.dels.filter(d=>d.id!=rm.dataset.rm);renderDels();renderSum()}
+$('dels').addEventListener('click',e=>{
+ const card=e.target.closest('.del'),d=card&&S.dels.find(x=>x.id==card.dataset.id);
+ if(d){const ve=e.target.closest('[data-ve]'),va=e.target.closest('[data-vauto]'),vd=e.target.closest('[data-vadd]'),vr=e.target.closest('[data-vr]');
+  if(ve){d.vols=autoVol(+d.ex||0).map(v=>({c:v.c,l:v.l,a:v.a,kg:v.kg,q:v.q}));if(!d.vols.length)d.vols=[{c:40,l:30,a:30,kg:1,q:1}];paintVol(d);return}
+  if(va){d.vols=null;paintVol(d);volMudou(d);return}
+  if(vd){const u=d.vols.at(-1);d.vols.push({c:u.c,l:u.l,a:u.a,kg:u.kg,q:1});paintVol(d);volMudou(d);document.getElementById(`va-${d.id}-${d.vols.length-1}`)?.focus();return}
+  if(vr&&d.vols.length>1){d.vols.splice(+vr.dataset.vr,1);paintVol(d);volMudou(d);return}}
+ const rm=e.target.closest('[data-rm]');if(rm){S.dels=S.dels.filter(d=>d.id!=rm.dataset.rm);renderDels();renderSum()}
  const cp=e.target.closest('[data-cp]');if(cp){const pre=document.getElementById('ped-'+cp.dataset.cp);navigator.clipboard.writeText(pre.textContent).then(()=>toast('Pedido de cotação copiado.'),()=>toast('Selecione o texto e copie com Ctrl+C.'))}});
 const timers={};
 $('dels').addEventListener('input',e=>{
  const inp=e.target,card=inp.closest('.del');if(!card)return;
  const d=S.dels.find(x=>x.id==card.dataset.id),k=inp.dataset.k;
+ if(inp.dataset.vk&&d.vols){const v=d.vols[+inp.closest('[data-vi]').dataset.vi],vk=inp.dataset.vk,n=pn(inp.value);if(n>0){v[vk]=vk==='q'?Math.round(n):n;const t=card.querySelector('.vtot');if(t)t.innerHTML=volTot(d);const kd=card.querySelector('[data-dk]');if(kd)kd.innerHTML=dkHtml(d);volMudou(d)}return}
  if(k==='cep'){let v=inp.value.replace(/\D/g,'').slice(0,8);inp.value=cepFmt(v);d.cep=v;if(v.length===8)buscarCep(d)}
  else if(k==='ex'){d.ex=Math.max(0,Math.round(pn(inp.value))||0);renderDels(true);clearTimeout(timers[d.id]);timers[d.id]=setTimeout(()=>cotar(d),700)}
  else if(k==='mv'||k==='mt'||k==='mvc'){d.man[{mv:'valor',mt:'transp',mvc:'veic'}[k]]=inp.value;if(k==='mv'&&!d.esc)d.esc='man'}
@@ -460,13 +528,16 @@ async function buscarCep(d){
 }
 
 /* ---------- cotação de cada entrega ---------- */
+function volMudou(d){renderSum();clearTimeout(timers['v'+d.id]);timers['v'+d.id]=setTimeout(()=>cotar(d),800)}
 function cotavel(d){return S.pag==='CIF'&&S.tipo==='fracionado'&&d.cep.length===8&&d.cidade&&(+d.ex>0)}
 function requoteAll(){S.dels.forEach(d=>{if(cotavel(d))cotar(d);else{paintRes(d)}})}
 async function cotar(d){
  if(!cotavel(d)){paintRes(d);renderSum();return}
  const ex=+d.ex,me=++d.req||(d.req=1);d.req=me;d.st='loading';paintRes(d);
- const body={cep:d.cep,pesoKg:+pesoEntrega(ex).toFixed(2),raioKm:30,produto:O.produtoApi,
-  caixa:{comprimentoCm:S.emb.c,larguraCm:S.emb.l,alturaCm:S.emb.a,pesoMaxKg:+(S.emb.porCx*S.emb.peso/1000+S.emb.cxKg).toFixed(2)},
+ const vs=volumes(d),pk=pesoVols(vs);if(!vs.length){d.st='erro';d.erro='Cadastre ao menos um tipo de caixa ou volume.';paintRes(d);return}
+ const body={cep:d.cep,pesoKg:+pk.toFixed(2),raioKm:30,produto:O.produtoApi,
+  volumes:vs.map(v=>({comprimentoCm:+v.c,larguraCm:+v.l,alturaCm:+v.a,pesoKg:+(+v.kg).toFixed(2),quantidade:+v.q})),
+  caixa:{comprimentoCm:+vs[0].c,larguraCm:+vs[0].l,alturaCm:+vs[0].a,pesoMaxKg:Math.max(...vs.map(v=>+v.kg))},
   valorDeclarado:+(S.emb.valor*ex/O.tiragem).toFixed(2),limiteMelhorEnvioKg:30000};
  try{const r=await api('/api/frete/consultar',{method:'POST',body:JSON.stringify(body)});if(d.req!==me)return;
   d.resp=r;d.st='ok';d.erro='';const op=opcoes(d);if(!d.esc||(d.esc!=='man'&&!op.some(o=>o.key===d.esc)))d.esc=op[0]?.key||'man';
@@ -495,7 +566,7 @@ function pedido(d){
  const ex=+d.ex||0;
  return ['Solicitação de cotação de frete'+(S.tipo==='dedicado'?' (dedicado)':''),'Origem: Log&Print Vinhedo – Rua Joana Foresto Storani, 676 – Vinhedo/SP – CEP 13288-169',
   `Destino: ${[d.rua,d.num].filter(Boolean).join(', ')}${d.bairro?' – '+d.bairro:''} – ${d.cidade||'?'}/${d.uf||'?'} – CEP ${cepFmt(d.cep)||'?'}`,
-  `Carga: ${nf(ex)} livros em ${nf(caixas(ex))} caixas de ${S.emb.c}×${S.emb.l}×${S.emb.a} cm · ${nf(pesoEntrega(ex),1)} kg`,
+  `Carga: ${nf(ex)} livros em ${nf(qtdVols(volumes(d)))} volumes · ${nf(pesoDel(d),1)} kg`,`Volumes: ${descVols(volumes(d))}`,
   `Valor da mercadoria: ${brl(S.emb.valor*ex/O.tiragem)}`,
   S.prazo?`Entregar até: ${S.prazo.split('-').reverse().join('/')}`:'',S.cond.length?'Condições: '+S.cond.join(', '):'',S.obs?'Obs.: '+S.obs:''].filter(Boolean).join('\n');
 }
@@ -514,7 +585,7 @@ function resHtml(d){
  if(d.st==='erro')return `<p class="note warn" style="margin:0">Não deu para cotar: ${esc(d.erro)}</p>`;
  if(!d.resp)return '';
  const op=opcoes(d),r=d.resp;
- const cab=`<p style="margin:0 0 8px;font-size:13px;color:var(--mute)">${op.length?`${op.length} ${op.length>1?'opções':'opção'} para ${nf(pesoEntrega(+d.ex),1)} kg, da mais barata para a mais cara:`:''}</p>`;
+ const cab=`<p style="margin:0 0 8px;font-size:13px;color:var(--mute)">${op.length?`${op.length} ${op.length>1?'opções':'opção'} para ${nf(pesoDel(d),1)} kg, da mais barata para a mais cara:`:''}</p>`;
  const sem=!op.length?`<p class="note warn" style="margin:0 0 10px">Sem referência nas três fontes: necessário cotar ${esc(d.cidade)}/${esc(d.uf)}.</p><pre class="ped" id="ped-${d.id}">${esc(pedido(d))}</pre><button class="b" type="button" data-cp="${d.id}">Copiar pedido de cotação</button>`:'';
  return cab+sem+`<div class="ro" style="${sem?'margin-top:12px':''}">${op.map((o,i)=>`<label class="opt"><input type="radio" name="esc-${d.id}" value="${o.key}" ${d.esc===o.key?'checked':''}><span><span class="src s-${o.src}">${o.fonte}</span><b style="display:inline">${esc(o.titulo)}</b>${i===0?'<span class="best">mais barata</span>':''}<span style="display:block">${esc(o.det)}${o.ref?' · confirme com o parceiro':''}</span></span><span class="pr num">${brl(o.preco)}</span></label>`).join('')}${manualHtml(d,d.esc==='man')}</div>${foraHtml(r)}`;
 }
@@ -539,11 +610,11 @@ function pendencias(){
  return P;
 }
 function renderSum(){
- const cif=S.pag==='CIF',tot=cif?S.dels.reduce((a,d)=>a+(valorEntrega(d)||0),0):0,peso=pesoEntrega(O.tiragem);
+ const cif=S.pag==='CIF',tot=cif?S.dels.reduce((a,d)=>a+(valorEntrega(d)||0),0):0,vsT=cif?S.dels.flatMap(volumes):autoVol(O.tiragem),peso=pesoVols(vsT);
  const row=(a,b)=>`<div><dt>${a}</dt><dd>${b}</dd></div>`;
  $('s-list').innerHTML=row('Tiragem',nf(O.tiragem)+' ex.')+row('Quem paga',S.pag?(cif?'CIF · Log&amp;Print':'FOB · cliente'):'—')+
   (S.pag==='FOB'&&S.retira?row('Entrega','cliente retira'):(S.pag?row('Entregas',S.ent==='multi'?`${S.dels.length} endereços`:'1 endereço'):''))+
-  (cif?row('Tipo',S.tipo==='dedicado'?'dedicado':'fracionado')+row('Peso total',nf(peso,1)+' kg')+row('Caixas',nf(caixas(O.tiragem))):'')+
+  (cif?row('Tipo',S.tipo==='dedicado'?'dedicado':'fracionado')+row('Peso total',nf(peso,1)+' kg')+row('Volumes',nf(qtdVols(vsT))):'')+
   (cif&&S.prazo?row('Entregar até',S.prazo.split('-').reverse().join('/')):'');
  $('s-dels').innerHTML=cif?S.dels.map((d,i)=>`<div><span>${S.ent==='multi'?`<i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${CORES[i%CORES.length]};margin-right:6px"></i>`:''}${esc(d.cidade||'sem CEP')} · ${esc(rotulo(d))}</span><b class="num">${brl(valorEntrega(d))}</b></div>`).join(''):'';
  const porEx=tot/O.tiragem;

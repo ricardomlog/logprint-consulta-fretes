@@ -55,6 +55,17 @@ public sealed class ConsultaService(
         if (!meOpt.Configurado)
             return new(false, "Token do Melhor Envio não configurado. Cadastre na área administrativa (/admin.html).", amb, null, []);
 
+        if (req.Volumes is { Count: > 0 } lista)
+        {
+            if (lista.Count > 100 || lista.Any(x => x.ComprimentoCm <= 0 || x.LarguraCm <= 0 || x.AlturaCm <= 0 || x.PesoKg <= 0 || x.Quantidade < 1))
+                return new(false, "Volumes inválidos: cada volume precisa de medidas, peso e quantidade maiores que zero.", amb, null, []);
+            var qtd = lista.Sum(x => x.Quantidade);
+            var resumo = new VolumesMelhorEnvio(qtd, Math.Round(lista.Sum(x => x.PesoKg * x.Quantidade) / qtd, 2),
+                new Caixa(lista[0].ComprimentoCm, lista[0].LarguraCm, lista[0].AlturaCm, lista.Max(x => x.PesoKg)), lista);
+            var (sv, er) = await melhorEnvio.CotarVolumesAsync(cep, lista, req.ValorDeclarado, ct);
+            return new(er is null, er, amb, resumo, sv);
+        }
+
         var vol = MelhorEnvioClient.Volumes(req.PesoKg, caixa);
         var (servicos, erro) = await melhorEnvio.CotarAsync(cep, vol, req.ValorDeclarado, ct);
         return new(erro is null, erro, amb, vol, servicos);

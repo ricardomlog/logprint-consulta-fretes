@@ -36,33 +36,40 @@ public sealed class MelhorEnvioClient(HttpClient http, MelhorEnvioOptions opt, I
         return new VolumesMelhorEnvio(qtd, Math.Round(pesoKg / qtd, 2), caixa);
     }
 
-    public async Task<(List<ServicoMelhorEnvio> Servicos, string? Erro)> CotarAsync(
-        string cepDestino, VolumesMelhorEnvio v, decimal valorDeclarado, CancellationToken ct, bool usarCache = true)
+    public Task<(List<ServicoMelhorEnvio> Servicos, string? Erro)> CotarAsync(
+        string cepDestino, VolumesMelhorEnvio v, decimal valorDeclarado, CancellationToken ct, bool usarCache = true) =>
+        CotarVolumesAsync(cepDestino,
+            v.Lista ?? [new VolumeRequest(v.Caixa.ComprimentoCm, v.Caixa.LarguraCm, v.Caixa.AlturaCm, v.PesoPorVolumeKg, v.Quantidade)],
+            valorDeclarado, ct, usarCache);
+
+    /// <summary>Cota uma lista de volumes (cada um com medidas, peso e quantidade), como a tela de volumes do Melhor Envio.</summary>
+    public async Task<(List<ServicoMelhorEnvio> Servicos, string? Erro)> CotarVolumesAsync(
+        string cepDestino, List<VolumeRequest> volumes, decimal valorDeclarado, CancellationToken ct, bool usarCache = true)
     {
         if (!opt.Configurado) return ([], "Token do Melhor Envio não configurado (área administrativa).");
 
         var inv = CultureInfo.InvariantCulture;
-        var chave = string.Join('|', opt.Ambiente, cepDestino, v.Quantidade, v.PesoPorVolumeKg.ToString(inv),
-            v.Caixa.ComprimentoCm, v.Caixa.LarguraCm, v.Caixa.AlturaCm, valorDeclarado.ToString(inv));
+        var chave = string.Join('|', opt.Ambiente, cepDestino, valorDeclarado.ToString(inv),
+            string.Join(';', volumes.Select(x => string.Join(',', x.ComprimentoCm.ToString(inv), x.LarguraCm.ToString(inv),
+                x.AlturaCm.ToString(inv), x.PesoKg.ToString(inv), x.Quantidade))));
         if (usarCache && cache.TryGetValue(chave, out List<ServicoMelhorEnvio>? emCache) && emCache is not null) return (emCache, null);
 
+        var pesoTotal = volumes.Sum(x => x.PesoKg * x.Quantidade);
         var corpo = new
         {
             from = new { postal_code = opt.CepOrigem },
             to = new { postal_code = cepDestino },
-            products = new[]
+            products = volumes.Select((x, i) => new
             {
-                new
-                {
-                    id = "caixa-padrao",
-                    width = v.Caixa.LarguraCm,
-                    height = v.Caixa.AlturaCm,
-                    length = v.Caixa.ComprimentoCm,
-                    weight = v.PesoPorVolumeKg,
-                    insurance_value = Math.Round(valorDeclarado / v.Quantidade, 2),
-                    quantity = v.Quantidade,
-                }
-            },
+                id = $"volume-{i + 1}",
+                width = x.LarguraCm,
+                height = x.AlturaCm,
+                length = x.ComprimentoCm,
+                weight = x.PesoKg,
+                // seguro rateado pelo peso de cada volume
+                insurance_value = pesoTotal > 0 ? Math.Round(valorDeclarado * x.PesoKg / pesoTotal, 2) : 0,
+                quantity = x.Quantidade,
+            }).ToArray(),
             options = new { receipt = false, own_hand = false },
         };
 

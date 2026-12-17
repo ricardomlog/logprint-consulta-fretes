@@ -77,7 +77,11 @@ POST /api/frete/consultar
   "caixa": { "comprimentoCm": 40, "larguraCm": 30, "alturaCm": 30, "pesoMaxKg": 20 },
   "valorDeclarado": 1500,
   "limiteMelhorEnvioKg": 300,
-  "produto": "livros"            // livros | didaticos | revistas | catalogos | guias | formularios | prospectos | outro
+  "produto": "livros",           // livros | didaticos | revistas | catalogos | guias | formularios | prospectos | outro
+  "volumes": [                   // opcional: volumes como no Melhor Envio (substitui a caixa padrão)
+    { "comprimentoCm": 40, "larguraCm": 30, "alturaCm": 30, "pesoKg": 9.92, "quantidade": 37 },
+    { "comprimentoCm": 30, "larguraCm": 20, "alturaCm": 20, "pesoKg": 4.99, "quantidade": 1 }
+  ]
 }
 ```
 

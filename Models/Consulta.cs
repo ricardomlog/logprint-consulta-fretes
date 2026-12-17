@@ -4,6 +4,9 @@ namespace LogPrint.Fretes.Models;
 
 public sealed record Caixa(decimal ComprimentoCm = 40, decimal LarguraCm = 30, decimal AlturaCm = 30, decimal PesoMaxKg = 20);
 
+/// <summary>Um volume como no Melhor Envio: medidas, peso de cada caixa e quantas caixas iguais.</summary>
+public sealed record VolumeRequest(decimal ComprimentoCm, decimal LarguraCm, decimal AlturaCm, decimal PesoKg, int Quantidade = 1);
+
 public sealed record ConsultaRequest(
     int? Ibge,
     string? Cep,
@@ -12,7 +15,8 @@ public sealed record ConsultaRequest(
     Caixa? Caixa = null,
     decimal ValorDeclarado = 0,
     decimal LimiteMelhorEnvioKg = 300,
-    string? Produto = "livros");
+    string? Produto = "livros",
+    List<VolumeRequest>? Volumes = null);
 
 // ---------- Saída ----------
 
@@ -42,7 +46,7 @@ public sealed record ResultadoTabela(
 
 public sealed record ServicoMelhorEnvio(int? Id, string Transportadora, string Servico, decimal? Preco, int? PrazoDias, string? Erro);
 
-public sealed record VolumesMelhorEnvio(int Quantidade, decimal PesoPorVolumeKg, Caixa Caixa);
+public sealed record VolumesMelhorEnvio(int Quantidade, decimal PesoPorVolumeKg, Caixa Caixa, List<VolumeRequest>? Lista = null);
 
 public sealed record ResultadoMelhorEnvio(
     bool Consultado,
