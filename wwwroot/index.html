@@ -108,6 +108,7 @@ main{padding:22px 32px 60px;max-width:1320px;width:100%}
   <div class="f"><label for="o-tiragem">Tiragem (ex.)</label><input id="o-tiragem" inputmode="numeric"></div>
   <div class="f"><label for="o-pcp">Peso por exemplar com perda (g)</label><input id="o-pcp" inputmode="decimal"></div>
   <div class="f"><label for="o-preco">Preço por exemplar (R$)</label><input id="o-preco" inputmode="decimal"></div>
+  <div class="f"><label for="o-margem">Margem do orçamento (%)</label><input id="o-margem" inputmode="decimal"></div>
  </div>
 
 <style>
@@ -142,6 +143,18 @@ main{padding:22px 32px 60px;max-width:1320px;width:100%}
 .kpi{background:var(--chip);border-radius:7px;padding:6px 10px;font-size:13px}
 .kpi b{font-weight:600}
 .chk{display:flex;gap:8px;align-items:center;font-size:14px;cursor:pointer}
+.mg{display:grid;grid-template-columns:200px minmax(0,1fr);gap:18px;align-items:end;margin-top:16px}
+@media(max-width:760px){.mg{grid-template-columns:minmax(0,1fr)}}
+.mg-in{display:flex;align-items:center;gap:6px}.mg-in input{width:110px!important;font-weight:600;text-align:right}.mg-in span{color:var(--mute)}
+.mg-r input{width:100%;accent-color:var(--blue);height:24px}
+.mg-esc{display:flex;justify-content:space-between;font-size:12px;color:var(--mute)}
+#mg-h{font-size:12px;color:var(--mute);margin:6px 0 0}#mg-h.err{color:var(--red)}
+.prev{margin-top:14px;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.prev h4{margin:0;padding:8px 12px;background:#f8f9fa;border-bottom:1px solid var(--line);font-size:12px;font-weight:600;color:#374151;letter-spacing:.02em}
+.prev table{width:100%;border-collapse:collapse;font-size:13px}
+.prev td{padding:8px 12px;border-bottom:1px solid #f0f2f4}.prev td.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.prev tr.t td{font-weight:600;border-bottom:0;background:#fcfcfd}
+.prev .calc{padding:8px 12px;font-size:12px;color:var(--mute);border-top:1px solid var(--line)}
 .tipos{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
 .tipos-h{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin-bottom:10px}.tipos-h span{color:var(--mute);font-size:12px}
 .vrow{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(5,minmax(0,1fr)) 34px;gap:8px;align-items:end;padding:8px 0;border-bottom:1px solid #f0f2f4}
@@ -264,6 +277,22 @@ pre.ped{white-space:pre-wrap;background:#f8f9fa;border:1px solid var(--line);bor
      <label class="chk"><input type="checkbox" name="cond" value="Precisa de ajudante para descarga"> Precisa de ajudante para descarga</label>
     </div>
    </section>
+
+   <section class="card" id="q-prop" hidden>
+    <h2><span class="qn">7</span>Logística na proposta</h2>
+    <p class="d">Como o valor da logística aparece para o cliente e quanto se coloca sobre o frete de terceiros (manuseio interno, gestão da entrega, risco).</p>
+    <div class="opts">
+     <label class="opt"><input type="radio" name="modo" value="ratear"><span><b>Ratear no preço do produto</b><span>A logística entra no preço por exemplar. A proposta mostra um preço só.</span></span></label>
+     <label class="opt"><input type="radio" name="modo" value="separado"><span><b>Mostrar separado</b><span>A proposta mostra o produto e a logística em linhas diferentes.</span></span></label>
+    </div>
+    <div class="mg">
+     <div class="f"><label for="mg-n">Margem sobre a logística</label>
+      <div class="mg-in"><input id="mg-n" inputmode="decimal" aria-describedby="mg-h"><span>%</span></div></div>
+     <div class="mg-r"><input id="mg-r" type="range" step="0.5" aria-label="Margem sobre a logística"><div class="mg-esc"><span id="mg-min"></span><span id="mg-max"></span></div></div>
+    </div>
+    <p class="h" id="mg-h"></p>
+    <div class="prev" id="prop-prev"></div>
+   </section>
   </div>
 
 <style>
@@ -327,8 +356,8 @@ const CORES=['#1f7bbf','#16a34a','#d97706','#9333ea','#dc2626','#0891b2','#4b556
 let TRANSP=[];let SESSAO='';try{SESSAO=sessionStorage.getItem('frete.sessao')||''}catch(_){}
 
 /* ---------- estado ---------- */
-const O={tiragem:1500,pesoComPerda:258.46,perda:1.08,precoEx:9.70,produto:'Livro',formato:'148 × 210 mm',paginas:160,produtoApi:'livros'};
-const S={pag:null,retira:false,ent:'unica',tipo:'fracionado',
+const O={margem:25,tiragem:1500,pesoComPerda:258.46,perda:1.08,precoEx:9.70,produto:'Livro',formato:'148 × 210 mm',paginas:160,produtoApi:'livros'};
+const S={prop:{modo:'ratear',margem:null},pag:null,retira:false,ent:'unica',tipo:'fracionado',
  emb:{peso:+(O.pesoComPerda/O.perda).toFixed(1),valor:O.tiragem*O.precoEx,tipos:[{id:1,nome:'Caixa A',c:40,l:30,a:30,porCx:40,vazia:0.35}]},
  dels:[],prazo:'',obs:'',cond:[]};
 let seq=0,tseq=1;const novaEntrega=ex=>({id:++seq,vols:null,cep:'',rua:'',num:'',comp:'',bairro:'',cidade:'',uf:'',ex,st:'idle',resp:null,erro:'',esc:null,man:{valor:'',transp:'',veic:''},cepErr:''});
@@ -369,10 +398,10 @@ function renderOrc(){
  $('e-peso-h').textContent=`Etapa 2: ${nf(O.pesoComPerda,2)} g com perda de papel (×${nf(O.perda,2)}).`;
 }
 $('o-edit').addEventListener('click',e=>{const f=$('o-form');f.hidden=!f.hidden;e.currentTarget.setAttribute('aria-expanded',!f.hidden);
- $('o-tiragem').value=O.tiragem;$('o-pcp').value=nf(O.pesoComPerda,2);$('o-preco').value=nf(O.precoEx,2)});
+ $('o-tiragem').value=O.tiragem;$('o-pcp').value=nf(O.pesoComPerda,2);$('o-preco').value=nf(O.precoEx,2);$('o-margem').value=nf(O.margem,1)});
 $('o-form').addEventListener('change',()=>{
  const t=Math.round(pn($('o-tiragem').value)),p=pn($('o-pcp').value),pr=pn($('o-preco').value);
- if(t>0)O.tiragem=t;if(p>0)O.pesoComPerda=p;if(pr>0)O.precoEx=pr;
+ if(t>0)O.tiragem=t;if(p>0)O.pesoComPerda=p;if(pr>0)O.precoEx=pr;const mg=pn($('o-margem').value);if(mg>0&&mg<90){O.margem=mg;S.prop.margem=null;renderMargem()}
  S.emb.peso=+(O.pesoComPerda/O.perda).toFixed(1);S.emb.valor=O.tiragem*O.precoEx;
  if(S.ent==='unica')S.dels[0].ex=O.tiragem;
  fillEmb();renderOrc();renderDels();requoteAll();renderSum();toast('Orçamento simulado atualizado.');
@@ -404,8 +433,9 @@ function flow(){
  $('q-emb').hidden=!cif;
  $('q-end').hidden=!S.pag||semEnd;
  $('q-prazo').hidden=!cif;
+ $('q-prop').hidden=!cif;
  // numeração das perguntas visíveis
- let n=1;for(const id of ['q-pag','q-ent','q-tipo','q-emb','q-end','q-prazo']){const s=$(id);if(!s.hidden)s.querySelector('.qn').textContent=n++}
+ let n=1;for(const id of ['q-pag','q-ent','q-tipo','q-emb','q-end','q-prazo','q-prop']){const s=$(id);if(!s.hidden)s.querySelector('.qn').textContent=n++}
  const multi=S.ent==='multi';
  $('q-end-t').textContent=multi?'Endereços de entrega':'Endereço de entrega';
  $('q-end-d').textContent=multi?'Um bloco por endereço: CEP, número e quantos exemplares vão para cada um.':'Comece pelo CEP: o endereço é preenchido sozinho e você completa o número.';
@@ -597,6 +627,37 @@ function valorEntrega(d){
 }
 function rotulo(d){if(S.tipo==='dedicado'||d.esc==='man')return d.man.transp?`${d.man.transp}${d.man.veic?' · '+d.man.veic:''}`:'cotado fora';const o=opcoes(d).find(x=>x.key===d.esc);return o?`${o.fonte} · ${o.titulo}`:'—'}
 
+/* ---------- logística na proposta ---------- */
+const MG_MIN=10;
+const mgMax=()=>Math.max(MG_MIN,O.margem);
+const margemLog=()=>Math.min(mgMax(),Math.max(MG_MIN,S.prop.margem??O.margem));
+const freteTerceiros=()=>S.pag==='CIF'?S.dels.reduce((a,d)=>a+(valorEntrega(d)||0),0):0;
+// mesma regra de margem do orçamento: preço = custo ÷ (1 − margem)
+const comMargem=v=>v/(1-margemLog()/100);
+function renderMargem(msg){
+ const m=margemLog(),r=$('mg-r');
+ r.min=MG_MIN;r.max=mgMax();r.value=m;
+ if(document.activeElement!==$('mg-n'))$('mg-n').value=nfi(m,m%1?1:0);
+ $('mg-min').textContent=`mínimo ${MG_MIN}%`;$('mg-max').textContent=`margem do orçamento ${nf(O.margem,O.margem%1?1:0)}%`;
+ const h=$('mg-h');h.className=msg?'err':'';
+ h.textContent=msg||(m<O.margem?`Abaixo da margem do orçamento (${nf(O.margem,O.margem%1?1:0)}%). O mínimo é ${MG_MIN}%.`:`Vem com a margem do orçamento. Pode baixar até ${MG_MIN}%.`);
+}
+document.addEventListener('change',e=>{if(e.target.name==='modo'){S.prop.modo=e.target.value;renderSum()}});
+$('mg-r').addEventListener('input',e=>{S.prop.margem=+e.target.value;renderMargem();renderSum()});
+$('mg-n').addEventListener('input',e=>{const v=pn(e.target.value);if(isNaN(v))return;
+ if(v<MG_MIN||v>mgMax()){renderMargem(v<MG_MIN?`O mínimo é ${MG_MIN}%.`:`O máximo é a margem do orçamento (${nf(O.margem,O.margem%1?1:0)}%).`);return}
+ S.prop.margem=v;renderMargem();renderSum()});
+$('mg-n').addEventListener('blur',()=>{$('mg-n').value=nfi(margemLog(),margemLog()%1?1:0);renderMargem()});
+function renderProp(){
+ const f=freteTerceiros(),L=comMargem(f),m=margemLog(),prod=O.tiragem*O.precoEx,porEx=L/O.tiragem;
+ const ent=`${S.dels.length} ${S.dels.length>1?'entregas':'entrega'}`;
+ const calc=`<div class="calc">Frete de terceiros ${brl(f)} ÷ (1 − ${nf(m,m%1?1:0)}%) = <b>${brl(L)}</b> · ${brl(L-f)} sobre o frete. Mesma regra de margem do orçamento.</div>`;
+ $('prop-prev').innerHTML=!f?'<h4>COMO FICA NA PROPOSTA</h4><div class="calc">Escolha ou informe o frete das entregas para ver a prévia.</div>':
+  S.prop.modo==='ratear'
+  ?`<h4>COMO FICA NA PROPOSTA · LOGÍSTICA RATEADA</h4><table><tr><td>Produto com logística · ${nf(O.tiragem)} ex. × ${brl(O.precoEx+porEx)}</td><td class="r">${brl(prod+L)}</td></tr><tr class="t"><td>Total da proposta</td><td class="r">${brl(prod+L)}</td></tr></table><div class="calc">Preço por exemplar: ${brl(O.precoEx)} do produto + ${brl(porEx)} de logística.</div>${calc}`
+  :`<h4>COMO FICA NA PROPOSTA · LOGÍSTICA SEPARADA</h4><table><tr><td>Produto · ${nf(O.tiragem)} ex. × ${brl(O.precoEx)}</td><td class="r">${brl(prod)}</td></tr><tr><td>Logística · frete CIF, ${ent}</td><td class="r">${brl(L)}</td></tr><tr class="t"><td>Total da proposta</td><td class="r">${brl(prod+L)}</td></tr></table>${calc}`;
+}
+
 /* ---------- resumo ---------- */
 function pendencias(){
  const P=[];
@@ -617,9 +678,13 @@ function renderSum(){
   (cif?row('Tipo',S.tipo==='dedicado'?'dedicado':'fracionado')+row('Peso total',nf(peso,1)+' kg')+row('Volumes',nf(qtdVols(vsT))):'')+
   (cif&&S.prazo?row('Entregar até',S.prazo.split('-').reverse().join('/')):'');
  $('s-dels').innerHTML=cif?S.dels.map((d,i)=>`<div><span>${S.ent==='multi'?`<i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${CORES[i%CORES.length]};margin-right:6px"></i>`:''}${esc(d.cidade||'sem CEP')} · ${esc(rotulo(d))}</span><b class="num">${brl(valorEntrega(d))}</b></div>`).join(''):'';
- const porEx=tot/O.tiragem;
- $('s-tot').innerHTML=!S.pag?'<small>Responda as perguntas para ver o frete.</small>':cif?`<small>Frete CIF da tiragem</small><div class="v num">${brl(tot)}</div><small>${brl(porEx)} por exemplar · entra no custo, sem margem</small>
-  <div class="imp"><span>Preço por exemplar:</span><s>${brl(O.precoEx)}</s><span>→</span><b>${brl(O.precoEx+porEx)}</b></div><small style="margin-top:4px">Estimativa: o Demonstrativo recalcula com o frete.</small>`:'<small>Frete FOB</small><div class="v">R$ 0,00</div><small>Por conta do cliente; não entra no preço.</small>';
+ const L=comMargem(tot),m=margemLog(),porEx=L/O.tiragem;
+ $('s-tot').innerHTML=!S.pag?'<small>Responda as perguntas para ver o frete.</small>':cif?`<small>Frete de terceiros</small><div class="num" style="font-size:15px;font-weight:600">${brl(tot)}</div>
+  <small style="margin-top:8px">Logística na proposta · margem ${nf(m,m%1?1:0)}%</small><div class="v num">${brl(L)}</div>
+  ${S.prop.modo==='ratear'?`<small>Rateada no produto: ${brl(porEx)} por exemplar</small><div class="imp"><span>Preço por exemplar:</span><s>${brl(O.precoEx)}</s><span>→</span><b>${brl(O.precoEx+porEx)}</b></div>`
+   :`<small>Separada do produto na proposta</small><div class="imp"><span>Produto ${brl(O.tiragem*O.precoEx)} + logística</span><b>${brl(L)}</b></div>`}`
+  :'<small>Frete FOB</small><div class="v">R$ 0,00</div><small>Por conta do cliente; não entra no preço.</small>';
+ if(cif)renderProp();
  const P=pendencias();
  $('s-pend').innerHTML=P.map(p=>`<li>${esc(p)}</li>`).join('');
  $('s-pend-c').hidden=!P.length;
@@ -629,8 +694,8 @@ function renderSum(){
 document.addEventListener('click',e=>{if(e.target.closest('.sim')){e.preventDefault();toast('Simulação: só a etapa Logística funciona aqui. Na migração, o resto continua sendo o LogHub.')}});
 $('cont').addEventListener('click',()=>{
  const P=pendencias();if(P.length){toast('Falta: '+P[0]);return}
- const tot=S.pag==='CIF'?S.dels.reduce((a,d)=>a+(valorEntrega(d)||0),0):0;
- toast(S.pag==='CIF'?`No LogHub, seguiria para o Demonstrativo com frete CIF de ${brl(tot)} (${brl(tot/O.tiragem)} por exemplar) em ${S.dels.length} entrega(s).`:'No LogHub, seguiria para o Demonstrativo com frete FOB (fora do preço).');
+ const tot=freteTerceiros(),L=comMargem(tot);
+ toast(S.pag==='CIF'?`No LogHub, seguiria para o Demonstrativo com logística de ${brl(L)} (frete ${brl(tot)} + margem de ${nf(margemLog(),1)}%), ${S.prop.modo==='ratear'?'rateada no preço do produto':'separada do produto na proposta'}.`:'No LogHub, seguiria para o Demonstrativo com frete FOB (fora do preço).');
 });
 
 /* ---------- login ---------- */
@@ -639,7 +704,7 @@ $('lf').addEventListener('submit',async e=>{e.preventDefault();$('lerr').textCon
  catch(err){$('lerr').textContent=err.message}});
 
 /* ---------- início ---------- */
-document.querySelector(`input[name=ent][value=${S.ent}]`).checked=true;document.querySelector(`input[name=tipo][value=${S.tipo}]`).checked=true;
+document.querySelector(`input[name=ent][value=${S.ent}]`).checked=true;document.querySelector(`input[name=modo][value=${S.prop.modo}]`).checked=true;renderMargem();document.querySelector(`input[name=tipo][value=${S.tipo}]`).checked=true;
 renderOrc();fillEmb();renderDels();flow();
 fetch('/api/health').then(r=>r.json()).then(h=>{TRANSP=h.baseFretes.transportadoras||[];if(h.senhaObrigatoria&&!SESSAO){$('login').hidden=false;$('pw').focus()}}).catch(()=>toast('Servidor indisponível.'));
 }
